@@ -1,1 +1,1 @@
-* [LD section](LF section): Describes the low frequency functionality to wake up the mobile unit.
+* [LF section](LF section): Describes the low frequency functionality to wake up the mobile unit.
