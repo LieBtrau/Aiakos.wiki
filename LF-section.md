@@ -1,3 +1,5 @@
+You can find more info [here](http://www.digikey.com/en/articles/techzone/2011/mar/low-frequency-radio-in-active-rfid-systems) about the reasons why an LF-section is desired.
+
 # Base station
 ## Antenna driver
 Using integrated solution, such as ATA5279 was no option because these chips are hard to get.  Building a discrete H-bridge the other option.
