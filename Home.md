@@ -3,6 +3,10 @@
 * The FMP (find me protocol) could be most useful to verify that the dongle is still in range.
 
 ## Manufacturers
+* Olimex MOD-nRF8001
+ * €10
+ * many other modules for hobbyists also feature the Nordic nRF8001.
+ * [SDK from Nordic with Arduino example](https://github.com/NordicSemiconductor/ble-sdk-arduino)
 * BlueCreation BC118
  * 1mm pitch
 * SiliconLabs BLE112-A-V1
