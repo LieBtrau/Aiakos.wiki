@@ -3,7 +3,8 @@
 * The FMP (find me protocol) could be most useful to verify that the dongle is still in range.
 
 ## Manufacturers
-* Microchip RN4020
+* CSR CSR1012
+ * Microchip RN4020
  * module to module communication possible
  * possible quite some work to port the library to Atmel MCU
  * no need to reprogram module firmware, just setup the parameters
