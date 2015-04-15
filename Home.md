@@ -1,6 +1,6 @@
 # Bluetooth Low Energy Module
 * If we wake it once every 900ms, up to 1 year battery life on a coin cell should be possible
-* The FMP (find me protocol) could be most useful to verify that the dongle is still in range.
+* The [Proximity Profile](https://developer.bluetooth.org/TechnologyOverview/Pages/PXP.aspx) could be most useful to verify that the dongle is still in range.
 
 ## Manufacturers
 * CSR CSR1012
