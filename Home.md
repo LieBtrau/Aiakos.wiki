@@ -2,6 +2,25 @@
 * If we wake it once every 900ms, up to 1 year battery life on a coin cell should be possible
 * The [Proximity Profile](https://developer.bluetooth.org/TechnologyOverview/Pages/PXP.aspx) could be most useful to verify that the dongle is still in range.
 
+## Bluetooth trackers
+* [TinyFinder from TrackOn](http://trackon.nl/bluetooth-tracker/)
+ * Cheap: €13.5 (+sending=€20)
+ * Uses Nordic 51822
+ * iOS + Android
+* [Bluetooth Honey from PebbleBee](https://pebblebee.com/product/bluetooth-honey/)
+ * Expensive: €28.5
+ * Uses CSR1010
+ * Android application doesn't seem to work well
+* Kensington Proximo: €22
+ * iOS only
+ * Uses TI CC2541 (see [FCC](http://fccid.net/number.php?fcc=GV3M01159&id=980842#axzz3XsboQJsy))
+* Duet Protag: €33
+ * Android + iOS
+ * Uses CSR1010 (see [FCC](http://fccid.net/document.php?id=2510672))
+* Gigaset G-Tag: €20
+ * Android + iOS
+ * not FCC compliant
+
 ## Manufacturers
 * CSR CSR1012
  * Microchip RN4020
