@@ -5,7 +5,7 @@
 ## Bluetooth trackers
 * [TinyFinder from TrackOn](http://trackon.nl/bluetooth-tracker/)
  * Cheap: €13.5 (+sending=€20)
- * Uses Nordic 51822
+ * Uses Nordic nrf51822
  * iOS + Android
 * [Bluetooth Honey from PebbleBee](https://pebblebee.com/product/bluetooth-honey/)
  * Expensive: €28.5
