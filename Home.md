@@ -10,16 +10,20 @@
 * [Bluetooth Honey from PebbleBee](https://pebblebee.com/product/bluetooth-honey/)
  * Expensive: €28.5
  * Uses CSR1010
+ * battery life: up to 3 years (CR2032 or CR2430)
  * Android application doesn't seem to work well
-* Kensington Proximo: €22
- * iOS only
- * Uses TI CC2541 (see [FCC](http://fccid.net/number.php?fcc=GV3M01159&id=980842#axzz3XsboQJsy))
+ * BT services: battery level, immediate alert, link loss, tx power
 * Duet Protag: €33
  * Android + iOS
  * Uses CSR1010 (see [FCC](http://fccid.net/document.php?id=2510672))
+ * battery life: 6months (CR2016)
 * Gigaset G-Tag: €20
  * Android + iOS
  * not FCC compliant
+ * BT services: battery level
+* Kensington Proximo: €22
+ * iOS only
+ * Uses TI CC2541 (see [FCC](http://fccid.net/number.php?fcc=GV3M01159&id=980842#axzz3XsboQJsy))
 
 ## Manufacturers
 * CSR CSR1012
