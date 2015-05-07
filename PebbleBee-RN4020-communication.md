@@ -29,11 +29,12 @@ Make connection with the PebbleBee
     Connection End
 
 The PebbleBee returns the following parameters:
-* connection interval = time between connection events = 0.5s
+* connection interval = time between connection events = 0x190 * 1.25ms = 0.5s
 * slave latency = the number of events that can be skipped by the peripheral (e.g. to save power)
-* supervision timeout = after this timeout the connection is considered lost if nothing has been received = 10s
+* supervision timeout = after this timeout the connection is considered lost if nothing has been received = 1000 *10ms = 10s
 
 Start a new connection to the PebbleBee
+
     E
 
 The "LC" command requests the services that the peripheral serves
