@@ -11,7 +11,7 @@ Set the RN4020 in central role
 Start scanning for peripherals
 
     F
-    AOK                                                                             
+    AOK
     0E0A14092414,0,-35
 
 Stop scanning
@@ -22,10 +22,10 @@ Stop scanning
 Make connection with the PebbleBee
 
     E,0,0E0A14092414
-    AOK                                                                
-    Bonded                                                                          
-    Connected                                                                       
-    ConnParam: 0190,0000,03E8                                                       
+    AOK
+    Bonded
+    Connected
+    ConnParam: 0190,0000,03E8
     Connection End
 
 The PebbleBee returns the following parameters:
@@ -48,12 +48,12 @@ The "LC" command requests the services that the peripheral serves
     180F                                //Battery Service
       2A19,0014,02                      //Battery Level: read
       2A19,0015,10                      //Battery Level: notify
-    180A                                //Device information                        
+    180A                                //Device information
       2A25,0018,02                      //Serial number: read
       2A26,001C,02                      //Firmware revision: read
       2A27,001A,02                      //Hardware version: read
       2A28,001E,02                      //Software revision: read
-      2A29,0020,02                      //Manufacturer name: read 
+      2A29,0020,02                      //Manufacturer name: read
       2A50,0022,02                      //PnP_ID: read
-    END                                                                             
+    END
     ConnParam: 0190,0000,03E8
