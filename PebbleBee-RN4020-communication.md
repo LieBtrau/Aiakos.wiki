@@ -1,14 +1,16 @@
 ## Hardware setup
 
-Following connections made from TTL-232R-3V3-WE to communicate with RN4020
+Following connections made from TTL-232R-3V3-WE to communicate with RN4020.
+The TTL-232R-3V3-WE must be in its factory state, so don't write the EEPROM to invert RTS or CTS signals.
 
 * _232R.Red_ to 5V to 3V3 converter to RN4020.P23
 * _232R.Black_ to RN4020.P1 and RN4020.P24
 * _232R.Orange_ to RN4020.P6
 * _232R.Yellow_ to RN4020.P5
 * Flow control lines:
- * RN4020.14 (CTS-input) must be pulled low by _232R.Green_ to allow data to come into the RN4020.  Up to now, that didn't work out.
+ * RN4020.14 (CTS-input) must be pulled low by _232R.Green_ to allow data to come into the RN4020.  
  * RN4020.18 (RTS-output) will be held low by module (when sending or not sending data)
+ * After programming firmware 1.20, the power of the RN4020 must be cycled before the RTS-output works as it should.
 
 ## Module communication
 
