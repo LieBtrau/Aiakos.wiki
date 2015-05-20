@@ -98,9 +98,9 @@ Reading some information from the PebbleBee.  The hex-strings can be converted b
     CHR,001E
     R,4170706C69636174696F6E2076657273696F6E20322E. //Application version 2.
     CHR,0020
-    AOK              
-    R,43616D6272696467652053696C69636F6E2052616469. //Cambridge Silicon Radi                              
-    AOK                                                                             
+    AOK
+    R,43616D6272696467652053696C69636F6E2052616469. //Cambridge Silicon Radi
+    AOK
 
 Short press on the PebbleBee button, while a valid connection exists, generates a notify event on the RN4020
 
