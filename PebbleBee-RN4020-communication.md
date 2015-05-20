@@ -11,7 +11,7 @@ The TTL-232R-3V3-WE must be in its factory state, so don't write the EEPROM to i
 * Flow control lines:
  * RN4020.14 (CTS-input) must be pulled low by _232R.Green_ to allow data to come into the RN4020.  
  * RN4020.18 (RTS-output) will be held low by module (when sending or not sending data)
- * After programming firmware 1.20, the power of the RN4020 must be cycled before the RTS-output works as it should.
+ * After programming firmware 1.20, the power of the RN4020 must be cycled (or do reset by sending "R,1") before the RTS-output works as it should.
 
 ## Module communication
 
@@ -25,12 +25,14 @@ Set the RN4020 in central role, flow control enabled
     SR,82000000
     AOK
 
-Start scanning for peripherals
+Start scanning for peripherals.
+Push the button on the PebbleBee until you hear two short bleeps.
 
     F
     AOK
-    0E0A14092414,0,-35
+    0E0A14092414,0,,1803|1802|1804|180F,-21
 
+Response from the PebbleBee: <BTADDR>,<PRIVATE>,<BTName>,<UUID>,<RSSI>
 Stop scanning
 
     X
@@ -50,9 +52,15 @@ The PebbleBee returns the following parameters:
 * slave latency = the number of events that can be skipped by the peripheral (e.g. to save power)
 * supervision timeout = after this timeout the connection is considered lost if nothing has been received = 1000 *10ms = 10s
 
+Verify that the RN4020 is bonded to the PebbleBee
+
+    Q,1
+    0E0A14092414,0
+
 Start a new connection to the PebbleBee
 
     E
+    LC
 
 The "LC" command requests the services that the peripheral serves
 
@@ -68,10 +76,32 @@ The "LC" command requests the services that the peripheral serves
       2A19,0015,10                      //Battery Level: notify
     180A                                //Device information
       2A25,0018,02                      //Serial number: read
-      2A26,001C,02                      //Firmware revision: read
       2A27,001A,02                      //Hardware version: read
+      2A26,001C,02                      //Firmware revision: read
       2A28,001E,02                      //Software revision: read
       2A29,0020,02                      //Manufacturer name: read
       2A50,0022,02                      //PnP_ID: read
     END
     ConnParam: 0190,0000,03E8
+
+Reading some information from the PebbleBee.  The hex-strings can be converted by an [online hex to ascii converter](http://www.stringfunction.com/hex-string.html).
+
+    CHR,0018
+    R,424C452D5345435552495459205441472D303031.     //BLE-SECURITY TAG-001
+    AOK
+    CHR,001A
+    R,4353523130317820413035.                       //CSR101x A05
+    AOK
+    CHR,001C
+    R,4353522075456E657267792053444B20322E332E30.   //CSR uEnergy SDK 2.3.0
+    AOK
+    CHR,001E
+    R,4170706C69636174696F6E2076657273696F6E20322E. //Application version 2.
+    CHR,0020
+    AOK              
+    R,43616D6272696467652053696C69636F6E2052616469. //Cambridge Silicon Radi                              
+    AOK                                                                             
+
+Short press on the PebbleBee button, while a valid connection exists, generates a notify event on the RN4020
+
+    Notify,000B,AB.
