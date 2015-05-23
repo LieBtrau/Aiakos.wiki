@@ -30,9 +30,11 @@ Push the button on the PebbleBee until you hear two short bleeps.
 
     F
     AOK
-    0E0A14092414,0,,1803|1802|1804|180F,-21
 
-Response from the PebbleBee: <BTADDR>,<PRIVATE>,<BTName>,<UUID>,<RSSI>
+Response from the PebbleBee: 
+
+    0E0A14092414,0,,1803|1802|1804|180F,-21    //<BTADDR>,<PRIVATE>,<BTName>,<UUID>,<RSSI>
+
 Stop scanning
 
     X
@@ -85,7 +87,8 @@ The "LC" command requests the services that the peripheral serves
     ConnParam: 0190,0000,03E8
 
 Reading some information from the PebbleBee.  The hex-strings can be converted by an [online hex to ascii converter](http://www.stringfunction.com/hex-string.html).
-
+    CHR,0014                                        //read battery level
+    R,57
     CHR,0018
     R,424C452D5345435552495459205441472D303031.     //BLE-SECURITY TAG-001
     AOK
