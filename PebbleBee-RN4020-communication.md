@@ -11,7 +11,6 @@ The TTL-232R-3V3-WE must be in its factory state, so don't write the EEPROM to i
 * Flow control lines:
  * RN4020.14 (CTS-input) must be pulled low by _232R.Green_ to allow data to come into the RN4020.  
  * RN4020.18 (RTS-output) will be held low by module (when sending or not sending data)
- * After programming firmware 1.20, the power of the RN4020 must be cycled (or do reset by sending "R,1") before the RTS-output works as it should.
 
 ## Module communication
 
@@ -24,6 +23,10 @@ Set the RN4020 in central role, flow control enabled
 
     SR,82000000
     AOK
+
+Reboot the RN4020 to make the changes take effect
+
+    R,1
 
 Start scanning for peripherals.
 Push the button on the PebbleBee until you hear two short bleeps.
