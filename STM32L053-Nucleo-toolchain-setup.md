@@ -13,6 +13,8 @@ Check that the following packages are installed on your system.
 
 # Set up OpenOCD 0.9.0 (or later)
 ## Installation
+Don't waste your time trying the STM32L053 with OpenOCD 0.8.0 or earlier versions.  This component is not yet supported in those versions.
+
 Check your installation with:
 
     :~$ openocd -v
