@@ -32,7 +32,7 @@ Restart your system now to make all above changes take effect.
 ## Testing OpenOCD 
 
 1. Connect the STM32L053 to your computer.
-2. Open a terminal and run the following command:
+2. Open a terminal and run the following command
 
     openocd -f interface/stlink-v2-1.cfg -f target/stm32l0.cfg
 
@@ -42,9 +42,9 @@ The output should end with:
 
 If that is not the case, run the openocd command with debugging info enabled and see if you can find where it goes wrong.
 
-    openocd -f interface/stlink-v2-1.cfg -f target/stm32l0.cfg
+    openocd -f interface/stlink-v2-1.cfg -f target/stm32l0.cfg -d
 
-3. Open another terminal window and test the following commands.
+3. If you get the above fixed, then open another terminal window and test the following commands.
 
     telnet localhost 4444
     > poll
