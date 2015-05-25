@@ -28,8 +28,8 @@ Reboot the RN4020 to make the changes take effect
 
     R,1
 
-Start scanning for peripherals.
-Push the button on the PebbleBee until you hear two short bleeps.
+Tell the RN4020 to start scanning for peripherals.
+Make sure the PebbleBee is ON.  Push the button on the PebbleBee until you hear two short bleeps.
 
     F
     AOK
@@ -55,12 +55,8 @@ Make connection with the PebbleBee
 The PebbleBee returns the following parameters:
 * connection interval = time between connection events = 0x190 * 1.25ms = 0.5s
 * slave latency = the number of events that can be skipped by the peripheral (e.g. to save power)
-* supervision timeout = after this timeout the connection is considered lost if nothing has been received = 1000 *10ms = 10s
-
-Verify that the RN4020 is bonded to the PebbleBee
-
-    Q,1
-    0E0A14092414,0
+* supervision timeout = after this timeout the connection is considered lost if nothing has been received = 1000 *10ms = 10s.
+The PebbleBee automatically closes the connection after a few seconds.  That's because it didn't detect the PebbleBee Hive-app.  The following explanation will show you how to force the PebbleBee to keep the connection open.
 
 Start a new connection to the PebbleBee
 
@@ -89,7 +85,24 @@ The "LC" command requests the services that the peripheral serves
     END
     ConnParam: 0190,0000,03E8
 
+To keep the connection open, the "immediate alert" level and the "link loss alert" must be set to 0xAA
+
+    CHW,000B,AA  
+    CHW,000E,AA  
+
+Verify that the RN4020 is bonded to the PebbleBee
+
+    Q,1
+    0E0A14092414,0
+
+Setting some parameters of the PebbleBee to set the balance between performance and power consumption.  There are three levels.  I didn't test yet what value belongs to what performance level.  The PebbleBee will react with a double bleep when this setting has been changed.
+
+    CHW,000B,AB  
+    CHW,000B,AC  
+    CHW,000B,AD   
+
 Reading some information from the PebbleBee.  The hex-strings can be converted by an [online hex to ascii converter](http://www.stringfunction.com/hex-string.html).
+
     CHR,0014                                        //read battery level
     R,57
     CHR,0018
@@ -111,3 +124,15 @@ Reading some information from the PebbleBee.  The hex-strings can be converted b
 Short press on the PebbleBee button, while a valid connection exists, generates a notify event on the RN4020
 
     Notify,000B,AB.
+
+Flash the LED on the PebbleBee
+
+    CHW,000E,01  
+
+Sound the buzzer on the PebbleBee
+
+    CHW,000E,02  
+
+Get the RSSI (Received Signal Strength Indicator) from the PebbleBee.  This can be useful to find the PebbleBee when it's out of audible range for the buzzer.  This is not very accurate.  As the name says, it's only an indication, not a precise measurement.
+
+    M   
