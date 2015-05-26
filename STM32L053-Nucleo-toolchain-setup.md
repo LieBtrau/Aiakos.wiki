@@ -1,15 +1,14 @@
 # Installing toolchain
-On Fedora 21, let's stick to the packages that are provided by the FSF.  This toolchain is from Codesourcery.
-Check that the following packages are installed on your system.
+Compiling code didn't seem to work with the built-in Fedora gcc (4.9.2), so the [toolchain from Launchpad.net](https://launchpad.net/gcc-arm-embedded) was chosen instead.
+Download it and extract it to a directory.
 
-    :~$ yum list installed arm-none-eabi-*  
-    Loaded plugins: langpacks  
-    Installed Packages  
-    arm-none-eabi-binutils-cs.x86_64           2014.05.28-3.fc21            @updates  
-    arm-none-eabi-gcc-cs.x86_64                1:4.9.2-3.fc21               @updates  
-    arm-none-eabi-gcc-cs-c++.x86_64            1:4.9.2-3.fc21               @updates  
-    arm-none-eabi-gdb.x86_64                   7.6.2-2.fc21                 @fedora   
-    arm-none-eabi-newlib.noarch                2.2.0_1-1.fc21               @updates  
+# Getting the libraries and an example project
+* Register yourself to [mbed](https://developer.mbed.org/).
+* Select your board
+* Create an example project
+* Export it to Gcc Make
+* Open the makefile of that project and set the GCC_BIN variable to point to the directory of your toolchain.
+* Run make ...  It should build without generating errors.
 
 # Set up OpenOCD 0.9.0 (or later)
 ## Installation
@@ -79,3 +78,8 @@ Run the gdb version of your toolchain.  The following commands should work witho
     (gdb) mon reg  
     (gdb) info frame  
     (gdb) quit
+
+# QtCreator setup
+File -> New File or Project... -> Import Project -> Import Existing project
+-> Fill in a project name
+-> Browse to the directory where your sources are
