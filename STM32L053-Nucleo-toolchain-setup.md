@@ -1,13 +1,12 @@
 # Installing toolchain
-Compiling code didn't seem to work with the built-in Fedora gcc (4.9.2), so the [toolchain from Launchpad.net](https://launchpad.net/gcc-arm-embedded) was chosen instead.
-Download it and extract it to a directory.
+Compiling code didn't seem to work with the built-in Fedora gcc (4.9.2), so the [toolchain from Launchpad.net](https://launchpad.net/gcc-arm-embedded) was chosen instead.  From the website you can download pre-compiled libraries (32bit) for Linux or other OS's.
 
 # Getting the libraries and an example project
 * Register yourself to [mbed](https://developer.mbed.org/).
 * Select your board
 * Create an example project
 * Export it to Gcc Make
-* Open the makefile of that project and set the GCC_BIN variable to point to the directory of your toolchain.
+* Open the makefile of that project and set the GCC_BIN variable to point to the /bin-directory of your toolchain.
 * Run make ...  It should build without generating errors.
 
 # Set up OpenOCD 0.9.0 (or later)
@@ -48,12 +47,9 @@ Restart your system now to make all above changes take effect.
 1. Connect the STM32L053 to your computer.
 2. Open a terminal and run the following command
 
-    :~$ openocd -f interface/stlink-v2-1.cfg -f target/stm32l0.cfg  
+    :~$ openocd -f board/stm32l0discovery.cfg  
 
-The output should end with:
-
-    Info : stm32l0.cpu: hardware has 4 breakpoints, 2 watchpoints  
-
+The output should show some messages starting with "Info :"  
 If that is not the case, run the openocd command with debugging info enabled and see if you can find where it goes wrong.
 
     :~$ openocd -f interface/stlink-v2-1.cfg -f target/stm32l0.cfg -d  
@@ -71,7 +67,7 @@ If you get the above fixed, then open another terminal window and test the follo
      > exit  
 
 ### Check with gdb
-Run the gdb version of your toolchain.  The following commands should work without errors occurring.
+Run the gdb version of your toolchain or the one from Fedora.  The following commands should work without generating errors.
 
     :~$ arm-none-eabi-gdb  
     (gdb) target remote :3333  
@@ -80,6 +76,44 @@ Run the gdb version of your toolchain.  The following commands should work witho
     (gdb) quit
 
 # QtCreator setup
-File -> New File or Project... -> Import Project -> Import Existing project
--> Fill in a project name
--> Browse to the directory where your sources are
+You need at least QtCreator 3.4.0
+
+## Creating a project
+* File -> New File or Project... -> Import Project -> Import Existing project
+* -> Project Name: Fill in a self-chosen project name
+* -> Location: Browse to the folder where the project (e.g. some C sources and a makefile) reside
+* The next steps in this process are self-explanatory.
+
+##Enabling the BareMetal plugin
+Help -> About Plugins... -> Device Support -> BareMetal  
+This is a plugin developed by Tim Sander.  If you want to see that guy in action, watch the [FOSDEM video](http://video.fosdem.org/2015/devroom-embedded/uc_qtcreator.mp4).
+
+##Creating a Kit
+###Compiler setup
+I don't think this is really necessary, as the compiler path has been defined in the makefile.  
+Tools -> Options -> Build&Run -> Compilers -> Add -> GCC  
+We use the compiler from the launchpad toolchain, not the one from Fedora.  
+[Screenshot of setting up the compiler](https://drive.google.com/open?id=0B5_mAlpV8IjvbmQ0S0lWSmJGcWM&authuser=0)  
+###Debugger setup
+Tools -> Options -> Build&Run -> Add  
+Pay attention here, this is the **gdb from Fedora, not the one from the launchpad toolchain**.  The launchpad toolchain is built in 32bit mode, the gdb of that toolchain want to use 32bit Python.  As we're running on a Fedora 64bit machine, this doesn't work (in a straightforward) way.  
+[Screenshot of "debugger" setup](https://drive.google.com/open?id=0B5_mAlpV8IjvOFVKV3B0ampLWWs&authuser=0)  
+###BareMetal setup
+Tools -> Options -> BareMetal -> Add -> OpenOCD  
+The configuration file is the one that you would use in the "-f" argument of OpenOCD.  For the STM32L053 Nucleo, "/usr/share/openocd/scripts/board/stm32l0discovery.cfg" can be used.  
+[Screenshot of "BareMetal" setup](https://drive.google.com/open?id=0B5_mAlpV8IjvSUlYdUlIZXFEVGs&authuser=0)
+###Devices setup
+Tools -> Options -> Devices -> Add -> Bare Metal Device -> Start Wizard -> GDB server provider: OpenOCD  
+[Screenshot of "Devices"-setup](https://drive.google.com/open?id=0B5_mAlpV8IjvQkdaUmdGeG9pYWs&authuser=0)
+###Kit setup
+Tools -> Options -> Build&Run -> Kits -> Add  
+This step ties all of the above steps together  
+[Screenshot of "Kit"-setup](https://drive.google.com/open?id=0B5_mAlpV8IjvY3BmdDB0V3p3ak0&authuser=0)
+###Attaching the kit to your project
+Press Ctrl+5 -> Add Kit (or change the current Kit by clicking on the current kit)
+####Build settings
+[Build settings, top of window](https://drive.google.com/open?id=0B5_mAlpV8IjvSVRFX1M4emZhYU0&authuser=0)  
+[Build settings: bottom of window](https://drive.google.com/open?id=0B5_mAlpV8IjvaTRqTzRwd3NlVnM&authuser=0)  
+####Run settings
+[Run settings: top of window](https://drive.google.com/open?id=0B5_mAlpV8IjvTk5rTjFLZmpUdVE&authuser=0)  
+[Run settings: bottom of window](https://drive.google.com/open?id=0B5_mAlpV8IjvYkowcmZQblh2bm8&authuser=0)  
