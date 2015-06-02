@@ -121,4 +121,5 @@ Press Ctrl+5 -> Add Kit (or change the current Kit by clicking on the current ki
 #Libraries
 1. [mbed](https://developer.mbed.org/): code supported also for MCUs of other vendors: examples, GCC support, easiest to use
 2. [STM32CubeL0](http://www.st.com/web/en/catalog/tools/PF260508): Official code from ST: examples (also FreeRTOS), no GCC support
-3. [LibOpenCM3](http://libopencm3.org/wiki/Main_Page): open source project: no examples, no support
+3. [STM32SnippetsL0](http://www.st.com/web/en/catalog/tools/PF260788): Example Code snippets covering STM32 L0 serie
+4. [LibOpenCM3](http://libopencm3.org/wiki/Main_Page): open source project: no examples, no support
