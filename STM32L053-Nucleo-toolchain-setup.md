@@ -117,3 +117,8 @@ Press Ctrl+5 -> Add Kit (or change the current Kit by clicking on the current ki
 ####Run settings
 [Run settings: top of window](https://drive.google.com/open?id=0B5_mAlpV8IjvTk5rTjFLZmpUdVE&authuser=0)  
 [Run settings: bottom of window](https://drive.google.com/open?id=0B5_mAlpV8IjvYkowcmZQblh2bm8&authuser=0)  
+
+#Libraries
+1. [mbed](https://developer.mbed.org/): code supported also for MCUs of other vendors: examples, GCC support, easiest to use
+2. [STM32CubeL0](http://www.st.com/web/en/catalog/tools/PF260508): Official code from ST: examples (also FreeRTOS), no GCC support
+3. [LibOpenCM3](http://libopencm3.org/wiki/Main_Page): open source project: no examples, no support
