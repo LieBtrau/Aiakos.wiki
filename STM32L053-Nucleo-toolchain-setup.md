@@ -7,7 +7,9 @@ Compiling code didn't seem to work with the built-in Fedora gcc (4.9.2), so the 
 * Create an example project
 * Export it to Gcc Make
 * Open the makefile of that project and set the GCC_BIN variable to point to the /bin-directory of your toolchain.
-* Run make ...  It should build without generating errors.
+* Run make ...  It should build without generating errors.  
+
+By exporting to GCC, mbed has been so kind to pre-compile their SDK.  If you want to see the source files of the mbed library, you'll have to clone the [mbed-SDK](https://github.com/mbedmicro/mbed) and setup the build system yourself.
 
 # Set up OpenOCD 0.9.0 (or later)
 ## Installation
