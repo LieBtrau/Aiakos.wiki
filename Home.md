@@ -26,6 +26,8 @@
  * Uses TI CC2541 (see [FCC](http://fccid.net/number.php?fcc=GV3M01159&id=980842#axzz3XsboQJsy))
 
 ## Manufacturers
+* CSR CSR8510
+ * Used on the LairdTech BT800 (USB only)
 * CSR CSR1012
  * Microchip RN4020
  * Used on the [PebbleBee Bluetooth Honey](https://pebblebee.com/product/bluetooth-honey/)
@@ -50,6 +52,7 @@
  * Modules
   * [BLEduino](http://bleduino.cc/)
 * BlueCreation BC118
+ * Only the custom MelodySmart and Mesh profiles, so can't be used with COTS bluetooth trackers
  * 1mm pitch
 * SiliconLabs BLE113
  * Modules
