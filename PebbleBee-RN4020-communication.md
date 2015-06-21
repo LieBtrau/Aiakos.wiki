@@ -47,7 +47,7 @@ Stop scanning
     X
     AOK
 
-Make connection with the PebbleBee
+Make connection with the PebbleBee.  This will initiate a bonding operation and a connecting operation.
 
     E,0,0E0A14092414
     AOK
@@ -59,10 +59,21 @@ Make connection with the PebbleBee
 The PebbleBee returns the following parameters:
 * connection interval = time between connection events = 0x190 * 1.25ms = 0.5s
 * slave latency = the number of events that can be skipped by the peripheral (e.g. to save power)
-* supervision timeout = after this timeout the connection is considered lost if nothing has been received = 1000 *10ms = 10s.
-The PebbleBee automatically closes the connection after a few seconds.  That's because it didn't detect the PebbleBee Hive-app.  The following explanation will show you how to force the PebbleBee to keep the connection open.
+* supervision timeout = after this timeout the connection is considered lost if nothing has been received = 1000 *10ms = 10s.  
 
-Start a new connection to the PebbleBee
+The PebbleBee automatically closes the connection after a few seconds.  That's because it didn't detect the PebbleBee Hive-app.  Further on it will be explained how we can avoid that the PebbleBee closes the connection.  
+Check that there's no connection
+
+    Q
+    No Connection
+
+Check that the RN4020 there's a bond between the PebbleBee and the RN4020.
+
+    Q,1
+    0E0A14092414,0
+
+The following explanation will show you how to force the PebbleBee to keep the connection open.  
+Start a new connection to the PebbleBee.  The address doesn't need to be passed as argument because there's an existing bond.
 
     E
     LC
@@ -93,11 +104,6 @@ To keep the connection open, the "immediate alert" level and the "link loss aler
 
     CHW,000B,AA  
     CHW,000E,AA  
-
-Verify that the RN4020 is bonded to the PebbleBee
-
-    Q,1
-    0E0A14092414,0
 
 Setting some parameters of the PebbleBee to set the balance between performance and power consumption.  There are three levels.  I didn't test yet what value belongs to what performance level.  The PebbleBee will react with a double bleep when this setting has been changed.
 
