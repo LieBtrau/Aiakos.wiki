@@ -24,7 +24,7 @@ Set the RN4020 in central role, flow control enabled
     SR,82000000
     AOK
 
-Reboot the RN4020 to make the changes take effect
+Reboot the RN4020 to make the changes take effect.  If there was a connection to the PebbleBee at this point, it will be closed.
 
     R,1
 
@@ -32,7 +32,7 @@ Unbond the RN4020, otherwise no new devices can be found.
 
     U
 
-Unbounding doens't close the current connection.  To close a connection execute:
+Unbounding doesn't close the current connection.  To close a connection execute:
 
     K
 
