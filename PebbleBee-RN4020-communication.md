@@ -32,6 +32,10 @@ Unbond the RN4020, otherwise no new devices can be found.
 
     U
 
+Unbounding doens't close the current connection.  To close a connection execute:
+
+    K
+
 Tell the RN4020 to start scanning for peripherals.
 Make sure the PebbleBee is ON.  Push the button on the PebbleBee until you hear two short bleeps.
 
