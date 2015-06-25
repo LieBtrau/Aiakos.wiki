@@ -28,7 +28,7 @@ Reboot the RN4020 to make the changes take effect.  If there was a connection to
 
     R,1
 
-Unbond the RN4020, otherwise no new devices can be found.
+Rebooting or power cycling the module doesn't break the bond.  Unbond the RN4020, otherwise it can not be found during scanning.
 
     U
 
@@ -65,7 +65,7 @@ The PebbleBee returns the following parameters:
 * slave latency = the number of events that can be skipped by the peripheral (e.g. to save power)
 * supervision timeout = after this timeout the connection is considered lost if nothing has been received = 1000 *10ms = 10s.  
 
-The PebbleBee automatically closes the connection after a few seconds.  That's because it didn't detect the PebbleBee Hive-app.  Further on it will be explained how we can avoid that the PebbleBee closes the connection.  
+The PebbleBee automatically closes the connection and removes the bonding after a few seconds.  That's because it didn't detect the PebbleBee Hive-app.  Further on it will be explained how we can avoid that the PebbleBee closes the connection.  
 Check that there's no connection
 
     Q
@@ -79,10 +79,26 @@ Check that the RN4020 there's a bond between the PebbleBee and the RN4020.
 The following explanation will show you how to force the PebbleBee to keep the connection open.  
 Start a new connection to the PebbleBee.  The address doesn't need to be passed as argument because there's an existing bond.
 
-    E
-    LC
+    E    
+
+This command doesn't seem to have a timeout.  You can send 
+
+    Z  
+    AOK  
+
+to stop connecting.    
+When the PebbleBee comes into range after the "E" command has been running for some minutes, then "Connection End" will be sent, indicating that the connection process failed.  At that point running the "E" command again should be establish a connection.
+
+To keep the connection open, the "immediate alert" level and the "link loss alert" must be set to 0xAA.  You'll have to do this at the start of every connection.  The timing of sending these commands is quite critical, too early or too late and it will not work.  It works well with a program that scan the UART data for the "ConnParam" line at the end of the connection establishing process. When that line is detected, the program should immediately send the following two lines.
+
+    CHW,000B,AA  
+    AOK
+    CHW,000E,AA  
+    AOK
 
 The "LC" command requests the services that the peripheral serves
+
+    LC
 
     1803                                //Linkloss Alert
       2A06,000B,0A                      //Alert level: read+write
@@ -104,10 +120,11 @@ The "LC" command requests the services that the peripheral serves
     END
     ConnParam: 0190,0000,03E8
 
-To keep the connection open, the "immediate alert" level and the "link loss alert" must be set to 0xAA
+To read the battery level of the PebbleBee
 
-    CHW,000B,AA  
-    CHW,000E,AA  
+    CHR,0014
+    R,4E.
+    AOK
 
 Setting some parameters of the PebbleBee to set the balance between performance and power consumption.  There are three levels.  I didn't test yet what value belongs to what performance level.  The PebbleBee will react with a double bleep when this setting has been changed.
 
