@@ -167,3 +167,7 @@ Sound the buzzer on the PebbleBee
 Get the RSSI (Received Signal Strength Indicator) from the PebbleBee.  This can be useful to find the PebbleBee when it's out of audible range for the buzzer.  This is not very accurate.  As the name says, it's only an indication, not a precise measurement.
 
     M   
+
+After a few months, the battery died.  However PebbleBee mentions a battery life of 3 years.
+I tried to power it with a lab power supply, but I accidentally swapped the polarity, which fried the device instantly...
+I'm not planning to buy a new PebbleBee, because honestly, it's not worth the money.
