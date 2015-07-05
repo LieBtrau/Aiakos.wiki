@@ -19,7 +19,7 @@ The mobile unit should be responding to remote commands without the user having 
 * ATA5282, only 2.8mV sensitivity
 
 ## Antenna
-The magnetic field in three directions must be detected.  Either you choose separate coils (X, Y coils are identical but mounted at a right angle, Z coil is another type).  Or you could choose for an integrated 3D antenna.  The integrated antenna is both cheaper and takes less PCB space than a discrete solution.
+The receiver must be able to detect magnetic field changes in three directions.  Either you choose separate coils (X, Y coils are identical but mounted at a right angle, Z coil is another type).  Or you could choose for an integrated 3D antenna.  The integrated antenna is both cheaper and takes less PCB space than a discrete solution.
 * Sumida CAS143-47, available at Digikey
 
 ## Antenna tune circuit
