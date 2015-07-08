@@ -18,6 +18,7 @@ is present.  That's too much too make it live for a year on a button cell.  The 
 # Battery
 The RN4020 consumes much less power on 1.8V than on 3.3V.  Some MCU's operate from 1.8V onwards (e.g. ATTiny).
 For rechargeable batteries, the best energy cost ratio is for AAA: 1.2V * 850mAh / €2.58 = 1.4KJ/€.  The downside is that two of them would be needed, which take up a lot of space.
+
 | Option | Rechargeable  | Total voltage  | Cost | Energy | Energy cost ratio |
 |---|---|---|---|---|---|
 | 2xAAA | yes | 2.4V-2.8V | €5.16 | 7.3KJ | 1.4KJ/€ |
