@@ -16,11 +16,17 @@ is present.  That's too much too make it live for a year on a button cell.  The 
 * [LF section](LF section): Describes the low frequency functionality to wake up the mobile unit.
 
 # Battery
-The RN4020 consumes much less power on 1.8V than on 3.3V.  Some MCU's operate from 1.8V onwards (e.g. ATTiny).
+## Supply voltage
+The RN4020 consumes much less power on 1.8V than on 3.3V.  Some MCU's operate from 1.8V onwards (e.g. ATTiny).  The LF wake up receiver needs at least 2.4V.  Which leads to choosing a supply voltage around 3V.
+## Energy needed
+The fob should work at least a year on a single charge.
+## Battery options
 For rechargeable batteries, the best energy cost ratio is for AAA: 1.2V * 850mAh / €2.58 = 1.4KJ/€.  The downside is that two of them would be needed, which take up a lot of space.
 
-| Option | Rechargeable  | Total voltage  | Cost | Energy | Energy cost ratio |
-|---|---|---|---|---|---|
-| 2xAAA | yes | 2.4V-2.8V | €5.16 | 7.3KJ | 1.4KJ/€ |
-| VL-3032/VCN | yes | 3V | €4.35  | 1.1KJ | 0.5KJ/€ |
-|   |   |   |   |   |
+| Option | Size | Rechargeable  | Total voltage  | Cost | Energy | Energy cost ratio |
+|---|---|---|---|---|---|---|
+| 2x GP85AAAHC | AAA | yes | 2.4V-2.8V | €5.16 | 7.3KJ | 1.4KJ/€ |
+| 2x GP210AAHCB-C4 | AA | yes |  2.4V-2.8V | €9.04 | 20.2KJ | 2.2KJ/€ |
+| 2x Varta V4003 | AAA  | no | 3V | €1.56 |  13.0KJ | 8.3KJ/€ |
+| 2x Varta V4006 | AA | no | 3V | €1.64 | 28.1KJ | 17.1KJ/€ |
+| CR-2032/BN | 2032 | no | 3V | €0.92 | 2.4KJ | 2.6KJ/€ |
