@@ -30,3 +30,10 @@ For rechargeable batteries, the best energy cost ratio is for AAA: 1.2V * 850mAh
 | 2x Varta V4003 | AAA  | no | 3V | €1.56 |  13.0KJ | 8.3KJ/€ |
 | 2x Varta V4006 | AA | no | 3V | €1.64 | 28.1KJ | 17.1KJ/€ |
 | CR-2032/BN | 2032 | no | 3V | €0.92 | 2.4KJ | 2.6KJ/€ |
+
+#Processor
+The RN4020 can execute scripts so for some applications additional intelligence is not really needed.  The RN4020 however can not wake itself from sleep.
+##Options
+Let's limit the options to microcontrollers that I'm familiar with.
+* Atmel AVR family: Arduino compatible, small SOIC package, many libraries on the internet, simple to program
+* ST STL32M0 family: easy to debug, cheap development kit, complex, package (0.5mm pitch) hard to solder on low quality PCB, big package
