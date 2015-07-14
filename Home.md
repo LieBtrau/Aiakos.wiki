@@ -33,12 +33,15 @@ For rechargeable batteries, the best energy cost ratio is for AAA: 1.2V * 850mAh
 
 #Processor
 The RN4020 can execute scripts so for some applications additional intelligence is not really needed.  The RN4020 however can not wake itself from sleep.
+##Requirements
+* Number of pins: 7 for LF wake up receiver, 6 for bluetooth module, 2 for power, 1 for reset
+
 ##Options
 Let's limit the options to microcontrollers that I'm familiar with.
 * Atmel AVR family: Arduino compatible, small SOIC package, many libraries on the internet, simple to program
+** ATTiny85: not enough pins
 * ST STL32M0 family: easy to debug, cheap development kit, complex, package (0.5mm pitch) hard to solder on low quality PCB, big package.
 
 ##Choice
-Atmel AVR ATTINY85
-* [Digistump Digispark debugging](http://digistump.com/wiki/digispark/tutorials/debugging)
-* [Adafruit Trinket](https://www.adafruit.com/products/1500)
+ATmega328P:
+* [Adafruit Pro Trinket 3V3](https://www.adafruit.com/products/2010)
