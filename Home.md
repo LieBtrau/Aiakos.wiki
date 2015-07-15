@@ -39,7 +39,7 @@ The RN4020 can execute scripts so for some applications additional intelligence 
 ##Options
 Let's limit the options to microcontrollers that I'm familiar with.
 * Atmel AVR family: Arduino compatible, small SOIC package, many libraries on the internet, simple to program
-** ATTiny85: not enough pins
+ * ATTiny85: not enough pins
 * ST STL32M0 family: easy to debug, cheap development kit, complex, package (0.5mm pitch) hard to solder on low quality PCB, big package.
 
 ##Choice
