@@ -8,3 +8,12 @@
 | after disconnecting SW-pin  |  1.1uA |  |
 
 Current drops almost accordingly to dropping the voltage to 1.8V.
+
+# Firmware version
+The modules are delivered with firmware version 1.10.  They need to be updated to make them fully functional.
+This can be done:
+* before assembling the RN4020 on the PCB, using some fixture
+* after PCB assembly, test points are needed, MCU-pins of key fob must be in HiZ state.
+
+The RN4020 is default working at 115200 baud, before trying to upgrade, make sure flow control is on and verify that it's working properly.
+Upgrading can be done by easily by [sending binary files using minicom](http://www.dannysung.com/wmain/linux/tips/sending-binary-files-via-minicom/).
