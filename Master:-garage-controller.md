@@ -49,19 +49,6 @@ All the devices contain the following before being released to customers:
 		* signature (signs all of the forementioned using the private key of CA)
 * Info of remotes can be stored in a ["database"](http://playground.arduino.cc/Code/DatabaseLibrary).
 
-#RFID
-## General
-The key of my bike has an attached EM4100-compatible RFID-tag.
-## Hardware
-The RDM630 doesn't work on 3V3, 5V is absolutely needed.
-## Firmware
-Checking validity of RFID: store hashed version of key value in secure EEPROM.  Upon detecting key, calculate hash of the read key
-and compare with the hashed version in the EEPROM
-## Links
-* [Buy link](http://www.banggood.com/125KHz-EM4100-RFID-Card-Read-Module-RDM630-UART-Compatible-Arduino-p-921141.html)
-* [Datasheet](http://seeedstudio.com/depot/datasheet/RDM630-Spec..pdf)
-* [Source code](http://marioboehmer.blogspot.be/2011/01/rfid-with-arduino.html)
-
 #Authenticated key agreement protocol
 The implementation is loosely based on the [AVR411 application note from Atmel](http://www.atmel.com/Images/Atmel-2600-AVR411-Secure-Rolling-Code-Algorithm-for-Wireless-Link_Application-Note.pdf).  The application note uses symmetric keys for establishing the local secret key.  In this implementation asymmetric keys will be used to establish the local secret key.
 In the AVR411, setting up the local secret key goes out from the assumption that both devices already share a secret key.
