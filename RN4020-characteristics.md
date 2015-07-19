@@ -7,7 +7,9 @@
 | after executing "O" command, SW-pin high  | 3.3uA  |  |
 | after disconnecting SW-pin  |  1.1uA |  |
 
-Current drops almost accordingly to dropping the voltage to 1.8V.
+Current drops almost accordingly to dropping the voltage to 1.8V.  This won't be tested for now, because the RN4020 won't be powered on 1.8V because:
+* batteries with a clamp voltage in the range of 1.8V are uncommon
+* the LF-wake up circuitry needs at least 3V, adding a step-down for the RN4020 and/or MCU will not be very efficient.
 
 # Firmware version
 The modules are delivered with firmware version 1.10.  They need to be updated to make them fully functional.
