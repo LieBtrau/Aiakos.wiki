@@ -1,4 +1,14 @@
-#Radio transmitter module
+The remote is the device that allows owners to gain access to their property.  The device functions as a battery-operated wireless key.  Every key is unique, but multiple keys can be assigned to a single property.
+The remote has a number of security features to prevent unauthorized access to the property:
+
+* Every transmitted message should be unique.  This prevents replay-attacks.
+* When a transmitted message is known, it should be virtually impossible to predict the next transmitted message.
+* Every device can uniquely be identified (e.g. using a serial number)
+
+## Functionality
+* Normal operation: Sleep until woken by an RF-field, provide authentication info after wake-up
+* Secure pairing with garage controller
+
 ## Requirements
 * It must be small
 * Preferably using standard protocols so that it's easier to use it later on in other projects and make it talk to COTS hardware.
@@ -46,3 +56,13 @@ Let's limit the options to microcontrollers that I'm familiar with.
 ##Choice
 ATmega328P:
 * [Adafruit Pro Trinket 3V3](https://www.adafruit.com/products/2010)
+
+###Needed memory
+* symmetric secret key (256bit = 16bytes)
+* private keyring: contains private key of the remote (192bit = 24bytes)
+* public keyring: 
+	* CA's public key, write protected (=2*24bytes)
+	* 1 certificate per verified remotey, signed by CA = 105bytes
+		* unique serial number (72bit = 9bytes)
+		* public key of the remote (2*24bytes)
+		* signature (signs all of the forementioned using the private key of CA)=2*24bytes
