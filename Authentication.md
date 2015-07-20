@@ -34,7 +34,9 @@ A two factor authentication is needed (e.g. see Bluetooth Secure Simple Pairing)
 	Be careful that ECDH doesn't include authentication.  So it's vulnerable to man in the middle attacks.
 * [Possibilities](http://dl.acm.org/citation.cfm?id=1303974): B-SPEKE, SRP, AMP, PAK-RY, PAK-X, SKA, LR-AKE and EC-SRP
 * [Conference Paper](http://www.researchgate.net/publication/4171674_An_efficient_elliptic_curve_cryptography_based_authenticated_key_agreement_protocol_for_wireless_LAN_security)
+
 ###Authenticated key agreement protocol
+
 ####Parties & Objects
 3 Parties:
 * Alice (remote)
