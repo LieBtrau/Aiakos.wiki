@@ -19,3 +19,13 @@ This can be done:
 
 The RN4020 is default working at 115200 baud, before trying to upgrade, make sure flow control is on and verify that it's working properly.
 Upgrading can be done by easily by [sending binary files using minicom](http://www.dannysung.com/wmain/linux/tips/sending-binary-files-via-minicom/).
+
+#Setting up MLDP communication
+    Central: SR,12000000  
+    Peripheral: SR,12000000
+    Peripheral: A
+    Central: F
+    Central: X
+    Central: E,0,xxxxxxxxxxxx
+    Central: I
+    Peripheral: I
