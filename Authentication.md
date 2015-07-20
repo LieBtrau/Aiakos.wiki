@@ -68,11 +68,12 @@ B knows now that A also got Ks
 	* Better documentation
 	* Build Instructions Relic Toolkit
 
-    sudo apt-get install gcc-avr avr-libc
-	unzip relic-master.zip to folder relic-master
-	mkdir -p relic-build/
-	cd relic-build
-	../relic-master/preset/avr-ecc-80k.sh ../relic-master/
-	make
-	make doc
-	sudo make install
+
+        sudo apt-get install gcc-avr avr-libc    
+	unzip relic-master.zip to folder relic-master    
+	mkdir -p relic-build/    
+	cd relic-build    
+	../relic-master/preset/avr-ecc-80k.sh ../relic-master/    
+	make    
+	make doc    
+	sudo make install    
