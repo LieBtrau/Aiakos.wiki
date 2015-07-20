@@ -31,3 +31,5 @@ Upgrading can be done by easily by [sending binary files using minicom](http://w
     Central: E,0,xxxxxxxxxxxx
     Central: I
     Peripheral: I
+
+To switch back to CMD mode, toggle pin 8 high and then low again.
