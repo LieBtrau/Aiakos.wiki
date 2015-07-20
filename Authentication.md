@@ -3,37 +3,7 @@ The implementation is loosely based on the [AVR411 application note from Atmel](
 In the AVR411, setting up the local secret key goes out from the assumption that both devices already share a secret key.
 How to get that shared secret key in these devices?  If we give all devices the same factory default shared secret key, then the compromise of one device will compromise all the others as well.  This is what's called "low resiliency".
 The shared secret key is only used in setting up the local secret key between two distinct devices.  The Hoermann implementation circumvents this weakness by limiting the radiated power of the remote when setting up the local secret key.  
-The AVR411 application note uses rolling code to prevent replay attacks, but the code scheme is still vulnerable to [jam-and-replay attacks](http://spencerwhyte.blogspot.be/2014/03/delay-attack-jam-intercept-and-replay.html).  In our implementation, the 2PAP authentication scheme below will be used to avoid this vulnerability.  The drawback is that the remote as well as the garage door controllers need to be transponder devices (i.e. capable of receiving and transmitting).  More messages will be sent, which will increase current consumption (especially important for the remote).
-##Authentication protocol: ECDSA
-![Atmel use of ECDSA](http://atmelcorporation.files.wordpress.com/2013/06/atmelencryptionkeyimage.png)
-This algorithm permits to authenticate parties, but it doesn't permit to set up a shared secret key.
-There's also a caveat here.  What if someone buys a legitimate key (signature will be ok), and forces a man in the middle attack?
-A two factor authentication is needed (e.g. see Bluetooth Secure Simple Pairing):
-* Keypad & display -> lot of hardware needed, big size, requires a lot of user interaction.
-* speaker & microphone (using DTMF)? -> maybe hard to decode DTMF reliably.
-* IR communication (using IrDA)? -> should be easy to implement, cheap, standard hardware, I guess.
-    * 4 pin compatible devices found: 
-        * [Vishay TFBS4650](http://www.vishay.com/docs/84672/tfbs4650.pdf)
-        * [Lite-On HSDL-3208](http://media.digikey.com/pdf/Data%20Sheets/Lite-On%20PDFs/HSDL-3208-021.pdf)
-        * [Rohm	rpm841](http://rohmfs.rohm.com/en/products/databook/datasheet/opto/irda_module/rpm841-h16.pdf)
-        * [Panasonic CND0214A & CND0215A (Vio only 1.8V)](http://www.semicon.panasonic.co.jp/ds4/CND0215A_BEK_discon.pdf)
-    * Implementation
-        * [Reading electricity meter with IrDA](http://www.rotwang.co.uk/docs/elec_meter.ino)
-        * [AVR Assembler](http://www.duris.de/psh/irdavr/irdavr.htm)
-        * [TI MSP430 Implementation](http://www.ti.com/lit/an/slaa202a/slaa202a.pdf)
-        * [Microchip IrDA](http://ww1.microchip.com/downloads/en/AppNotes/01071a.pdf)
-    * Standards:
-        * [IrDA - IrPHY standard](http://berk.tc/intercon/irda/IrPHY_1p4.pdf)
-        * [IrDA transceiver](http://ww1.microchip.com/downloads/en/DeviceDoc/21655C.pdf)
-        * [IrDAlite](http://www.irdalite.com/bk-chap2.html)
-* UART connection with phone jack connection -> requires a cable and two extra connectors (what about the cable when not pairing?  It will get lost, so not possible to add keys later on).
-* NFC, either 13.5MHz or 125kHz. -> 125kHz is already available on one key, but it's not standard to do two way communication.  The coils also take up a lot of space.
-
-##Key agreement protocol
-* [ECDH](https://en.wikipedia.org/wiki/Elliptic_curve_Diffie%E2%80%93Hellman)
-	Be careful that ECDH doesn't include authentication.  So it's vulnerable to man in the middle attacks.
-* [Possibilities](http://dl.acm.org/citation.cfm?id=1303974): B-SPEKE, SRP, AMP, PAK-RY, PAK-X, SKA, LR-AKE and EC-SRP
-* [Conference Paper](http://www.researchgate.net/publication/4171674_An_efficient_elliptic_curve_cryptography_based_authenticated_key_agreement_protocol_for_wireless_LAN_security)
+The AVR411 application note uses rolling code to prevent replay attacks, but the code scheme is still vulnerable to [jam-and-replay attacks](http://spencerwhyte.blogspot.be/2014/03/delay-attack-jam-intercept-and-replay.html).  In our implementation, the authenticated key agreement scheme explained below will be used to avoid this vulnerability.  The drawback is that the remote as well as the garage door controllers need to be transponder devices (i.e. capable of receiving and transmitting).  More messages will be sent, which will increase current consumption (especially important for the remote).
 
 ###Authenticated key agreement protocol
 
@@ -49,31 +19,30 @@ Setting up a session key between Alice & Bob (Computer Networks, §8.7.5):
 * Ks = shared session key
 * cert(x) = certificate of subject x
 
-
-	A -> B : cert(B)?
+	A -> B : cert(B)?    
 
 A wants to get Eb
 
-	A <- B : cert(B)
+	A <- B : cert(B)    
 
 A checks with the CA's public key if cert(B) is valid 
 A generates a nonce Ra
 A encrypts its identity and the nonce using the public key of B.
 
-	A -> B : Eb(A,Ra), cert(A)
+	A -> B : Eb(A,Ra), cert(A)    
 
 B decrypts Eb(A,Ra) with its private key.
 B checks with the CA's public key if cert(A) is valid.
 If it is, then B generates a message for A that includes the nonce of Ra, a nonce generated by B: Rb and
 a truly randomly generated secret symmetric key: Ks.  All of this will be encrypted with A's public key.
 
-	A <- B : Ea(Ra,Rb,Ks)
+	A <- B : Ea(Ra,Rb,Ks)    
 
 A decrypts with its private key.
 A checks if Ra is the same.
 A encrypts Rb with the secret symmetric key.
 
-	A -> B : Ks(Rb)
+	A -> B : Ks(Rb)    
 
 B knows now that A also got Ks
 
@@ -99,7 +68,6 @@ B knows now that A also got Ks
 	* Better documentation
 	* Build Instructions Relic Toolkit
 
-
     sudo apt-get install gcc-avr avr-libc
 	unzip relic-master.zip to folder relic-master
 	mkdir -p relic-build/
@@ -108,81 +76,3 @@ B knows now that A also got Ks
 	make
 	make doc
 	sudo make install
-
-
-###Algorithm implementation on specialized microcontrollers
-* ATSHA204A 
-    * 3V3 or 5V power supply
-	* older ATSHA204 not recommended for new designs
-	* securely store secrets, 
-	* generate true random numbers, 
-	* perform SHA-256 cryptographic hashes
-	* unique non-modifiable serial number
-	* Setting up a shared secret can be done with a diversified key: diversified key=MAC(rootkey, serialnumber client).  The client only stores the unique 	diversified key, not the rootkey.  Compromise of this key will only affect one unit.  The host needs to store the rootkey.  In the garage system, all hosts need to share the same root key.  Only compromising a host device will lead to problems, that's less than 50% of the devices.
-	* Setup Procedure:
-	   * Write config
-	   * Lock configzone
-	   * Write data (data zone can be freely written, no limitations apply)
-	   * Lock data zone (Slot configuration settings become active)
-	* Libraries:
-	   * [Nuskunetworks ATSHA204 library](https://github.com/nuskunetworks/arduino_sha204)
-	       * Arduino library
-	       * also supports I²C-commands (ahem, at least some of them.  The creator had not fixed the 32byte message limit of the Arduino Wire library).
-	   * [SparkFun ATSHA204 library](https://github.com/jimblom/sha204-Breakout/tree/master/sha204_library)
-	       * Arduino library
-	       * only single wire interface (SWI)
-	   * [Hashlet](https://github.com/cryptotronix/hashlet)
-	       * Linux driver
-	       * The only library that describes writing configuration
-	   * [Gist ATSHA204 library](https://gist.github.com/ghedo/6751045)
-	       * Arduino library
-	       * only single wire interface (SWI)
-	       * Only low level library functions, no useful examples
-* ATECC108-SSH Atmel secure EEPROM + CoCPU uses ECC (available at Digikey)
-    * This chip implements all of the ATSHA204 commands including ECDSA commands.  This chip will not be used because we also need to create a shared secret key based on the public/private ECC-keys.  The ECDH-protocol will be used for that.  This chip doesn't support that.  It's by design impossible to read the private key from the ATECC108, which is needed for the ECDH.
-	* Backward compatible to the ATSHA204 ([according to Atmel](http://atmelcorporation.wordpress.com/2013/06/27/a-closer-look-at-atmels-atecc108-asymmetric-vs-symmetric/))
-	   * Not fully compatible: configuration zone size is 128bytes for ATECC108 and 88bytes for ATSHA204.  For locking the configuration zone, a CRC-calculation of that zone is needed.  This CRC-calculation depends on the size of the configuration zone.
-	* Full documentation only available under NDA.  Full documentation is not needed for implementation.
-	* EEPROM for 16keys (private key, public key, signature components)
-	* possibility to lock sections of EEPROM
-	* 72bit unique serial number
-	* I²C interface
-	* Truly random number generator
-	* Lower risk for private key exposure than cryptographic calculation in standard MCU.
-	* Generate private key inside the device
-	* Challenge response based MAC (with symmetric keys also possible)
-	* GenDig -> Generate Digest based on 1 or more keys
-	* DeriveKey -> Derives a key from another one: e.g. for rolling code scheme, 
-	* CheckMac
-	* Cryptocape
-		* [Cryptocape Example implementation](https://learn.sparkfun.com/tutorials/cryptocape-hookup-guide/all)
-		* [Eclet Linux driver](http://cryptotronix.com/2014/05/26/atecc108_eclet_linux_driver/)
-		* [Linux I²C driver](https://github.com/cryptotronix/libcrypti2c/blob/master/crypti2c/i2c.c)
-	* [Atmel ATECC108 driver](http://www.atmel.com/tools/cryptoauthentication_atecc108_development_library.aspx)
-		* The driver implementation lacks descriptive information
-		* Where is the 72bit serial number located and how to read it?
-		* How to hash more data than 32 bytes?
-		* What does it mean locking config zone and locking data zone?
-		* What data is stored in the config zone? What data is stored in the data zone?
-* MAXQ1103 Maxim DeepCover Secure Microcontroller with Rapid Zeroization Technology and Cryptography
-	Full documentation only available under NDA.
-* DS28E35
-	Full documentation only available under NDA.
-
-##Symmetric authentication protocols for control of the garage door
-###Kryptoknight: 2PAP 
-
-	A -> B : ID_A | ID_B | RANDOMNR_A+MSG
-	B <- A : ID_B | ID_A | RANDOMBR_B | HMAC(ID_B, RANDOMNR_A+MSG, RANDOMNR_B)
-	A -> B : ID_A | ID_B | HMAC(RANDOMNR_A, RANDOMNR_B)
-
-	HMAC(X) = SHA(X + SECRETKEY);
-[IBM Kryptoknight](http://books.google.be/books?id=GEz1sYwz494C&lpg=PA167&ots=PPK7nyTvQf&dq=2PAKDP&pg=PA166#v=onepage&q=2PAKDP&f=false
-)
-
-###CHAP
-	A -> B : ID_A | ID_B | HELLO?
-	B <- A : ID_B | ID_A | RANDOMBR_B
-	A -> B : ID_A | ID_B | HMAC(RANDOMNR_B)
-
-I think this is not as secure as 2PAP.
