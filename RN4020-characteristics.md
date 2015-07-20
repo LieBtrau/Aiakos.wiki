@@ -22,7 +22,9 @@ Upgrading can be done by easily by [sending binary files using minicom](http://w
 
 #Setting up MLDP communication
     Central: SR,12000000  
+    Central: R,1  
     Peripheral: SR,12000000
+    Peripheral: R,1  
     Peripheral: A
     Central: F
     Central: X
