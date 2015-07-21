@@ -21,9 +21,9 @@ The RN4020 is default working at 115200 baud, before trying to upgrade, make sur
 Upgrading can be done by easily by [sending binary files using minicom](http://www.dannysung.com/wmain/linux/tips/sending-binary-files-via-minicom/).
 
 #Setting up MLDP communication
-    Central: SR,12000000  
+    Central: SR,1A000000  
     Central: R,1  
-    Peripheral: SR,12000000
+    Peripheral: SR,12000800
     Peripheral: R,1  
     Peripheral: A
     Central: F
@@ -33,3 +33,6 @@ Upgrading can be done by easily by [sending binary files using minicom](http://w
     Peripheral: I
 
 To switch back to CMD mode, toggle pin 8 high and then low again.
+
+#Communication range
+* Setting TX-power to minimum still gives a range of about 3m line of sight.
