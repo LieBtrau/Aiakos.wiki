@@ -1,3 +1,7 @@
+#Bluetooth Secure Simple Pairing
+This uses ECDH to establish a shared secret key between two parties that don't have met before.  Remark that ECDH doesn't provide authentication, so it's vulnerable to man-in-the-middle attacks.  There are three ways to prevent such attacks: using OOB (out of band signals), NC (numerical comparison) and Passkey entry (PE).
+
+
 #Authenticated key agreement protocol
 The implementation is loosely based on the [AVR411 application note from Atmel](http://www.atmel.com/Images/Atmel-2600-AVR411-Secure-Rolling-Code-Algorithm-for-Wireless-Link_Application-Note.pdf).  The application note uses symmetric keys for establishing the local secret key.  In this implementation asymmetric keys will be used to establish the local secret key.
 In the AVR411, setting up the local secret key goes out from the assumption that both devices already share a secret key.
