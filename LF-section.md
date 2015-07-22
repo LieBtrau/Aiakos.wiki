@@ -6,6 +6,7 @@ Using integrated solution, such as ATA5279 was no option because these chips are
 * ATA5279 125KHz antenna driver, boost converter up to 40V, not at digikey, mouser, RS
 * Microchip AN1391 has an example of a discrete driver circuit
 * AS3932 evaluation kit also features a discrete driver
+* DS21986A Microchip
 
 ## Antenna
 The antenna will be exposed to high currents.  There has been opted for a standard solution.
@@ -15,6 +16,7 @@ The antenna will be exposed to high currents.  There has been opted for a standa
 ## 3D LF Wake up receiver
 The mobile unit should be responding to remote commands without the user having to push buttons on it.  Low power communication systems (BluetoothLE etc.) still use too much power (mA's) to keep them listening continously on a single button cell battery.  Passive Keyless Entry (PKE) systems generally use a very low power (uA's) 3D LF wake-up receiver.  A 3D LF receiver is connected to three coils oriented in X, Y and Z direction so that the receiver can capture the magnetic field of the transmitter, no matter how it's oriented.  When the 3D LF receiver detects the desired code sequence, it wakes up the MCU, which can then send a HF-response.
 * AS3933, sensitivity: 80µVRMS, 1.7µA listening mode, available at Digikey, see also AN1391 (2011 version) from Microchip for a schematic.
+* Microchip PIC16F639, cheapest solution, MCU with limited resources
 * AS3932, sensitivity: 100µVRMS, 2.7µA listening mode
 * ATA5282, only 2.8mV sensitivity
 
