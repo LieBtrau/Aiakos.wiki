@@ -35,5 +35,3 @@ The QtCreator BareMetal setup is different for this nucleo board.  Use "usr/shar
 [Screenshot of Kit setup (bot)](https://drive.google.com/open?id=0B5_mAlpV8IjvbTR6YzhMOUt3eFE)  
 [Screenshot of Build Settings](https://drive.google.com/open?id=0B5_mAlpV8IjvU1lhRTVUUTlDcmM)  
 [Screenshot of Run Settings](https://drive.google.com/open?id=0B5_mAlpV8IjveDdES09GbzBKaEE)  
-
-[Libmaple language reference](http://leaflabs.com/docs/libmaple.html)
