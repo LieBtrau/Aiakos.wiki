@@ -57,7 +57,7 @@ If that is not the case, run the openocd command with debugging info enabled and
     :~$ openocd -f interface/stlink-v2-1.cfg -f target/stm32l0.cfg -d  
 
 ### Checking with Telnet
-If you get the above fixed, then open another terminal window and test the following commands.
+If you get the above fixed, while openocd is running, open another terminal window and test the following commands.
 
      :~$ telnet localhost 4444  
      > poll  
@@ -69,7 +69,7 @@ If you get the above fixed, then open another terminal window and test the follo
      > exit  
 
 ### Check with gdb
-Run the gdb version of your toolchain or the one from Fedora.  The following commands should work without generating errors.
+While openocd is running, run the gdb version of your toolchain or the one from Fedora in another terminal window.  The following commands should work without generating errors.
 
     :~$ arm-none-eabi-gdb  
     (gdb) target remote :3333  
