@@ -105,8 +105,8 @@ Tools -> Options -> BareMetal -> Add -> OpenOCD
 The configuration file is the one that you would use in the "-f" argument of OpenOCD.  For the STM32L053 Nucleo, "/usr/share/openocd/scripts/board/stm32l0discovery.cfg" can be used.  
 [Screenshot of "BareMetal" setup](https://drive.google.com/open?id=0B5_mAlpV8IjvS1lVMmEybkdIMXc)
 ###Devices setup
-Tools -> Options -> Devices -> Add -> Bare Metal Device -> Start Wizard -> GDB server provider: OpenOCD  
-[Screenshot of "Devices"-setup](https://drive.google.com/open?id=0B5_mAlpV8IjvQkdaUmdGeG9pYWs&authuser=0)
+Tools -> Options -> Devices -> Add -> Bare Metal Device -> Start Wizard -> GDB server provider: Nucleo_STM32L053    
+[Screenshot of "Devices"-setup](https://drive.google.com/open?id=0B5_mAlpV8IjvSkV5eTNJUzRSeVU)
 ###Kit setup
 Tools -> Options -> Build&Run -> Kits -> Add  
 This step ties all of the above steps together  
