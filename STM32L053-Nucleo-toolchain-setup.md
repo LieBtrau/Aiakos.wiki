@@ -97,7 +97,7 @@ Tools -> Options -> Build&Run -> Compilers -> Add -> GCC
 We use the compiler from the launchpad toolchain, not the one from Fedora.  
 [Screenshot of setting up the compiler](https://drive.google.com/open?id=0B5_mAlpV8IjvbmQ0S0lWSmJGcWM&authuser=0)  
 ###Debugger setup
-Tools -> Options -> Build&Run -> Add  
+Tools -> Options -> Build&Run -> Debuggers -> Add  
 Pay attention here, this is the **gdb from Fedora, not the one from the launchpad toolchain**.  The launchpad toolchain is built in 32bit mode, the gdb of that toolchain want to use 32bit Python.  As we're running on a Fedora 64bit machine, this doesn't work (in a straightforward) way.  
 [Screenshot of "debugger" setup](https://drive.google.com/open?id=0B5_mAlpV8IjvOFVKV3B0ampLWWs&authuser=0)  
 ###BareMetal setup
