@@ -103,7 +103,7 @@ Pay attention here, this is the **gdb from Fedora, not the one from the launchpa
 ###BareMetal setup
 Tools -> Options -> BareMetal -> Add -> OpenOCD  
 The configuration file is the one that you would use in the "-f" argument of OpenOCD.  For the STM32L053 Nucleo, "/usr/share/openocd/scripts/board/stm32l0discovery.cfg" can be used.  
-[Screenshot of "BareMetal" setup](https://drive.google.com/open?id=0B5_mAlpV8IjvSUlYdUlIZXFEVGs&authuser=0)
+[Screenshot of "BareMetal" setup](https://drive.google.com/open?id=0B5_mAlpV8IjvS1lVMmEybkdIMXc)
 ###Devices setup
 Tools -> Options -> Devices -> Add -> Bare Metal Device -> Start Wizard -> GDB server provider: OpenOCD  
 [Screenshot of "Devices"-setup](https://drive.google.com/open?id=0B5_mAlpV8IjvQkdaUmdGeG9pYWs&authuser=0)
