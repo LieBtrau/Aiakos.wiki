@@ -11,7 +11,7 @@ A complete explanation can be found on [libmaple quickstart](http://leaflabs.com
     cp examples/blinky.cpp main.cpp  
 
 The default arm-none-eabi toolchain from Fedora won't work.  You could install the Codesourcery toolchain as adviced by Maplelabs.  I'll continue working with the launchpad toolchain that I used for the STM32L053.
-Edit /support/make/build-rules.mk to point it to the location where you installed the toolchain.
+Edit /support/make/build-rules.mk to make it point to the location where you installed the toolchain:  
 
     CROSS_COMPILE ?= /home/ctack/Programs/gcc-arm-none-eabi-4_9-2015q1/bin/arm-none-eabi-  
 
@@ -23,13 +23,12 @@ Build your project:
 The Nucleo board appears as a USB-stick in your PC.  You can upload your project to the Nucleo board by copying /build/nucleo.bin to the Nucleo "USB-stick".  I think it can't be made any more simple than this.
 
 # Setting up your debug environment
-You can follow the steps as decribed in [STM32L053 Nucleo toolchain setup](STM32L053 Nucleo toolchain setup).  Here only the differences are described.  
+You can follow the steps as decribed in [STM32L053 Nucleo toolchain setup](STM32L053 Nucleo toolchain setup).  Below only the differences with the SMT32L053 setup are described.  
 You can test the openocd connection with:  
 
     openocd -f board/st_nucleo_f103rb.cfg  
 
-The QtCreator BareMetal setup is different for this nucleo board.  Use "usr/share/openocd/scripts/board/st_nucleo_f103rb.cfg" instead of "/usr/share/openocd/scripts/board/stm32l0discovery.cfg"
-
+The QtCreator BareMetal setup is different for this nucleo board.  Use "usr/share/openocd/scripts/board/st_nucleo_f103rb.cfg" instead of "/usr/share/openocd/scripts/board/stm32l0discovery.cfg"  
 [Screenshot of bare metal plugin setup for STM32F103](https://drive.google.com/open?id=0B5_mAlpV8IjvSUlYdUlIZXFEVGs)  
 [Screenshot of Devices Setup](https://drive.google.com/open?id=0B5_mAlpV8IjveGpldV83VTkzNnM)  
 [Screenshot of Kit setup (top)](https://drive.google.com/open?id=0B5_mAlpV8IjvMDZ2UEN1MnJKZXM)  
