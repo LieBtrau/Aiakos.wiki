@@ -14,7 +14,7 @@ Original Nucleo clock setup in Maple library(/libmaple/wirish/boards/nucleo/boar
 >    }  
 >    }  
 
-So according to this setup, the SYSCLK of the STM32 is HSI (internal 8MHz osc) / 2 * 9 = 36MHz.  So it runs only at half speed.
+So according to this setup, the SYSCLK of the STM32 is HSI (internal 8MHz osc) / 2 * 9 = 36MHz.  So it runs only at half speed.  Probably the internal RC-oscillator is not very temperature stable and they want to limit the absolute frequency deviations.
 
 mbed configuration:
 >    RCC_CR: 0x03074d83  
