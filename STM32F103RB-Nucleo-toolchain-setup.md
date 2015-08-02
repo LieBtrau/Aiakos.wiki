@@ -10,15 +10,12 @@ A complete explanation can be found on [libmaple quickstart](http://leaflabs.com
     cd libmaple  
     cp examples/blinky.cpp main.cpp  
 
-The default arm-none-eabi toolchain from Fedora won't work.  You could install the Codesourcery toolchain as adviced by Maplelabs.  I'll continue working with the launchpad toolchain that I used for the STM32L053.
-Edit /support/make/build-rules.mk to make it point to the location where you installed the toolchain:  
-
-    CROSS_COMPILE ?= ~/Programs/gcc-arm-none-eabi-4_9-2015q1/bin/arm-none-eabi-  
+The default arm-none-eabi toolchain from Fedora won't work.  You could install the Codesourcery toolchain as adviced by Maplelabs.  I'll continue working with the launchpad toolchain that I used for the STM32L053.  You'll have to pass the path as a parameter to the makefile.  
 
 # Build and upload your first program
 Build your project:
 
-    make BOARD=nucleo MEMORY_TARGET=jtag    
+    make BOARD=nucleo MEMORY_TARGET=jtag CROSS_COMPILE=~/Programs/gcc-arm-none-eabi-4_9-2015q1/bin/arm-none-eabi-  
 
 The Nucleo board appears as a USB-stick in your PC.  You can upload your project to the Nucleo board by copying /build/nucleo.bin to the Nucleo "USB-stick".  I think it can't be made any more simple than this.
 
