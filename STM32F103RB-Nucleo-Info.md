@@ -21,8 +21,8 @@ mbed configuration:
 >    RCC_CFG: 0x001d040a  
 
 mbed uses the external clock from the the ST-Link V2, without dividing this frequency by two at the PLL entry.
-Corrected source code for the STM32F103RB in the maple library:
-
+Corrected source code for the STM32F103RB in the maple library:  
+**Simply comment out the section from board.cpp that has been quoted above.**
 
 ## Serial communication to PC
 For the virtual COM-port, use Serial2
