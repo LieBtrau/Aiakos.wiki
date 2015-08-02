@@ -3,19 +3,21 @@ The Nucleo boards I received had an older ST-Link firmware which didn't work ver
 Follow the instructions on [this link](https://developer.mbed.org/teams/ST/wiki/Nucleo-Firmware) to update your board.
 
 # Toolchain setup
-A complete explanation can be found on [libmaple quickstart](http://leaflabs.com/docs/libmaple.html).  Here I'll describe what steps I have taken:
+A complete explanation can be found on [libmaple quickstart](http://leaflabs.com/docs/libmaple.html).  Here is a description of the steps to take:
 
     cd ~  
     git clone git://github.com/leaflabs/libmaple.git libmaple  
-    cd libmaple  
-    cp examples/blinky.cpp main.cpp  
+    git clone git://github.com/mbolivar/example-libmaple-project.git example-libmaple-project  
+    cp example-libmaple-project/main.cpp libmaple/  
+    sed -i 's/SerialUSB/Serial2/g' example-libmaple-project/real-main.cpp
 
 The default arm-none-eabi toolchain from Fedora won't work.  You could install the Codesourcery toolchain as adviced by Maplelabs.  I'll continue working with the launchpad toolchain that I used for the STM32L053.  You'll have to pass the path as a parameter to the makefile.  
 
 # Build and upload your first program
 Build your project:
 
-    make BOARD=nucleo MEMORY_TARGET=jtag CROSS_COMPILE=~/Programs/gcc-arm-none-eabi-4_9-2015q1/bin/arm-none-eabi-  
+    cd example-libmaple-project
+    make BOARD=nucleo MEMORY_TARGET=jtag CROSS_COMPILE=~/Programs/gcc-arm-none-eabi-4_9-2015q1/bin/arm-none-eabi- LIB_MAPLE_HOME=~/libmaple
 
 The Nucleo board appears as a USB-stick in your PC.  You can upload your project to the Nucleo board by copying /build/nucleo.bin to the Nucleo "USB-stick".  I think it can't be made any more simple than this.
 
