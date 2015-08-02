@@ -13,7 +13,7 @@ A complete explanation can be found on [libmaple quickstart](http://leaflabs.com
 The default arm-none-eabi toolchain from Fedora won't work.  You could install the Codesourcery toolchain as adviced by Maplelabs.  I'll continue working with the launchpad toolchain that I used for the STM32L053.
 Edit /support/make/build-rules.mk to make it point to the location where you installed the toolchain:  
 
-    CROSS_COMPILE ?= /home/ctack/Programs/gcc-arm-none-eabi-4_9-2015q1/bin/arm-none-eabi-  
+    CROSS_COMPILE ?= ~/Programs/gcc-arm-none-eabi-4_9-2015q1/bin/arm-none-eabi-  
 
 # Build and upload your first program
 Build your project:
