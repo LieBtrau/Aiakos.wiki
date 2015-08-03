@@ -21,8 +21,9 @@ Build your project:
     make BOARD=nucleo MEMORY_TARGET=jtag CROSS_COMPILE=~/Programs/gcc-arm-none-eabi-4_9-2015q1/bin/arm-none-eabi- LIB_MAPLE_HOME=~/libmaple
 
 ### QtCreator build settings
+Copy the make arguments to the build arguments in QtCreator.  **For the build to work, you'll have to set LIB_MAPLE_HOME as absolute path.  So don't use ~/**  
 [Screenshot of Build Settings](https://drive.google.com/open?id=0B5_mAlpV8IjvNHFUQXRKYnNNdTA)  
-**For the build to work, you'll have to set LIB_MAPLE_HOME as absolute path.  So don't use ~/**
+
 
 ### Program the board
 The Nucleo board appears as a USB-stick in your PC.  You can upload your project to the Nucleo board by copying /build/nucleo.bin to the Nucleo "USB-stick".  I think it can't be made any more simple than this.
