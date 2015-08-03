@@ -14,11 +14,17 @@ A complete explanation can be found on [libmaple quickstart](http://leaflabs.com
 The default arm-none-eabi toolchain from Fedora won't work.  You could install the Codesourcery toolchain as adviced by Maplelabs.  I'll continue working with the launchpad toolchain that I used for the STM32L053.  You'll have to pass the path as a parameter to the makefile.  
 
 # Build and upload your first program
+### Command line
 Build your project:
 
     cd example-libmaple-project
     make BOARD=nucleo MEMORY_TARGET=jtag CROSS_COMPILE=~/Programs/gcc-arm-none-eabi-4_9-2015q1/bin/arm-none-eabi- LIB_MAPLE_HOME=~/libmaple
 
+### QtCreator build settings
+[Screenshot of Build Settings](https://drive.google.com/open?id=0B5_mAlpV8IjvNHFUQXRKYnNNdTA)  
+**For the build to work, you'll have to set LIB_MAPLE_HOME as absolute path.  So don't use ~/**
+
+### Program the board
 The Nucleo board appears as a USB-stick in your PC.  You can upload your project to the Nucleo board by copying /build/nucleo.bin to the Nucleo "USB-stick".  I think it can't be made any more simple than this.
 
 # Setting up your debug environment
@@ -32,5 +38,4 @@ The QtCreator BareMetal setup is different for this nucleo board.  Use "usr/shar
 [Screenshot of Devices Setup](https://drive.google.com/open?id=0B5_mAlpV8IjveGpldV83VTkzNnM)  
 [Screenshot of Kit setup (top)](https://drive.google.com/open?id=0B5_mAlpV8IjvMDZ2UEN1MnJKZXM)  
 [Screenshot of Kit setup (bot)](https://drive.google.com/open?id=0B5_mAlpV8IjvbTR6YzhMOUt3eFE)  
-[Screenshot of Build Settings](https://drive.google.com/open?id=0B5_mAlpV8IjvU1lhRTVUUTlDcmM)  
 [Screenshot of Run Settings](https://drive.google.com/open?id=0B5_mAlpV8IjveDdES09GbzBKaEE)  
