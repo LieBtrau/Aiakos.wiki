@@ -3,30 +3,45 @@ The Nucleo boards I received had an older ST-Link firmware which didn't work ver
 Follow the instructions on [this link](https://developer.mbed.org/teams/ST/wiki/Nucleo-Firmware) to update your board.
 
 # Toolchain setup
-A complete explanation can be found on [libmaple quickstart](http://leaflabs.com/docs/libmaple.html).  Here is a description of the steps to take:
+I worked a short time with the libmaple libraries, but found that they are outdated.  The "Arduino_STM32"-project is more up to date with new processor boards such as the Nucleos. 
 
-    cd ~  
-    git clone git://github.com/leaflabs/libmaple.git libmaple  
-    git clone git://github.com/mbolivar/example-libmaple-project.git example-libmaple-project  
-    cp example-libmaple-project/main.cpp libmaple/  
-    sed -i 's/SerialUSB/Serial2/g' example-libmaple-project/real-main.cpp
+1. Download a recent version of the Arduino toolchain from the [Arduino website](https://www.arduino.cc/en/Main/HomePage).  Some Linux versions, like Fedora have a version of Arduino included, but that version is almost always outdated.  Let's assume that you extracted it to ~/Programs.
+2. Clone the Arduino-STM32 package:
 
-The default arm-none-eabi toolchain from Fedora won't work.  You could install the Codesourcery toolchain as adviced by Maplelabs.  I'll continue working with the launchpad toolchain that I used for the STM32L053.  You'll have to pass the path as a parameter to the makefile.  
-
+    cd ~/Programs/arduino-1.6.5/hardware  
+    git clone git@github.com:rogerclarkmelbourne/Arduino_STM32.git  
+   
 # Build and upload your first program
 ### Command line
+Create ~/Arduino/blinky_nucleo/blinky_nucleo.ino with the following contents
+  
+    #line 1 "blinky_nucleo.ino"  
+    #include "Arduino.h"  
+    void setup();  
+    void loop();  
+    #line 1  
+    void setup() {                      
+     pinMode(13, OUTPUT);  
+    }  
+    void loop() {      
+      digitalWrite(13,HIGH);  
+      delay(1000);  
+      digitalWrite(13,LOW);  
+      delay(1000);  
+    }  
+  
 Build your project:
 
-    cd example-libmaple-project
-    make BOARD=nucleo MEMORY_TARGET=jtag CROSS_COMPILE=~/Programs/gcc-arm-none-eabi-4_9-2015q1/bin/arm-none-eabi- LIB_MAPLE_HOME=~/libmaple
+    ~/Programs/arduino-1.6.5/arduino --verify --board Arduino_STM32:STM32F1:nucleo_f103rb --pref build.path=./build ~/Arduino/blinky_nucleo/blinky_nucleo.ino  
 
-### QtCreator build settings
-Copy the make arguments to the build arguments in QtCreator.  **For the build to work, you'll have to set LIB_MAPLE_HOME as absolute path.  So don't use ~/**  
-[Screenshot of Build Settings](https://drive.google.com/open?id=0B5_mAlpV8IjvNHFUQXRKYnNNdTA)  
+This can also easily be set in the QtCreator build settings
 
+Upload the binary to the Nucleo:  
+On my computer, the Nucleo appears as "/run/media/ctack/NODE_F103RB"
 
-### Program the board
-The Nucleo board appears as a USB-stick in your PC.  You can upload your project to the Nucleo board by copying /build/nucleo.bin to the Nucleo "USB-stick".  I think it can't be made any more simple than this.
+    cp ~/Arduino/blinky_nucleo/build/blinky_nucleo.cpp.bin /run/media/ctack/NODE_F103RB  
+
+If you don't need debugging, you could set the above command line up in the run settings of QtCreator.
 
 # Setting up your debug environment
 You can follow the steps as decribed in [STM32L053 Nucleo toolchain setup](STM32L053 Nucleo toolchain setup).  Below only the differences with the SMT32L053 setup are described.  
