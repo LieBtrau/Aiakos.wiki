@@ -43,6 +43,17 @@ On my computer, the Nucleo appears as "/run/media/ctack/NODE_F103RB"
 
 If you don't need debugging, you could set the above command line up in the run settings of QtCreator.
 
+#Working with Arduino libraries
+The above toolchain only wants to build and link libraries when they are in the ~/Arduino/libraries folder.  An extra conditions is that the name of the library must match the folder name.  
+Libraries that you check out from git don't always have that structure.  An elegant workaround is to use symlinks.  
+1. Check your library out to a random folder
+
+    `git clone git@github.com:LieBtrau/arduino-xterm.git ~/git/arduino-xterm`  1. 
+2. Make a symlink to the Arduino library
+
+    `ln -s ~/git/arduino-xterm/Xterm ~/Arduino/libraries`  
+
+
 # Setting up your debug environment
 You can follow the steps as decribed in [STM32L053 Nucleo toolchain setup](STM32L053 Nucleo toolchain setup).  Below only the differences with the SMT32L053 setup are described.  
 You can test the openocd connection with:  
