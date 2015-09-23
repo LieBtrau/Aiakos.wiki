@@ -59,6 +59,7 @@ while HopeRF modules are more used by hobbyists.
 	* Convert the Arduino Uno to 3V3.  Warning: The Arduino 16MHz clock doesn't run stable on 3V3.  A possibility is to lower the clock to 8MHz.  Don't forget to update your makefile with this value too.
 	* Reset line of the module must be HiZ, pull up to reset the module.
 	* Range of this module is comparable with the original Hörmann remote
+
 ###SiLabs EZRadioPRO SI4463 modules
 see AliXpress
 14x17.5mm
