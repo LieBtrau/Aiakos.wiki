@@ -11,6 +11,8 @@ The ECDH algorithm is vulnerable to man-in-the-middle attacks, but the nature of
 Description of how to setup up a common secret key using NFC between two parties that don't know each other.  There's no protection against MITM.
 * [ECMA-386](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-386.pdf)
  * Key agreement: Curve P-192 as specified in FIPS 186-4
+  * Private key = 192bit = 24 bytes
+  * Public key = 2 * 192bit = 48 bytes
 
 # Alternatives
 ##Bluetooth Secure Simple Pairing with OOB pairing based on NFC
