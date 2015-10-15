@@ -9,6 +9,10 @@ The ECDH algorithm is vulnerable to man-in-the-middle attacks, but the nature of
  
 # NFC-SEC-01
 Description of how to setup up a common secret key using NFC between two parties that don't know each other.  There's no protection against MITM.
+* [NFC-SEC Overview](http://ecma-international.org/activities/Communications/tc47-2008-089.pdf)
+* [ECMA-385](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-385.pdf)
+ * Only the Shared Secret Service (SSE) will be set up.
+ * The Secure Channel Service (SCH) with encrypted data transfers is not necessary in this application and will not be implemented.
 * [ECMA-386](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-386.pdf)
  * Key agreement: Curve P-192 as specified in FIPS 186-4
   * Private key = 192bit = 24 bytes
