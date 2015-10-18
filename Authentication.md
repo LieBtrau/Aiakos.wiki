@@ -17,7 +17,8 @@ Description of how to setup up a common secret key using NFC between two parties
  * Key agreement: Curve P-192 as specified in FIPS 186-4
   * Private key = 192bit = 24 bytes
   * Public key = 2 * 192bit = 48 bytes
-
+ * Message Authentication Code (MAC) calculation needs NFCID3 of the target.  That is not supported in the
+MiFare 1K or NT3H1101 tags.
 # Alternatives
 ##Bluetooth Secure Simple Pairing with OOB pairing based on NFC
 This uses ECDH to establish a shared secret key between two parties that don't have met before.  Remark that ECDH doesn't provide authentication, so it's vulnerable to man-in-the-middle attacks.  There are three ways to prevent such attacks: using OOB (out of band signals), NC (numerical comparison) and Passkey entry (PE).
