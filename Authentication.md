@@ -87,6 +87,7 @@ B knows now that A also got Ks
 *[NanoEcc](https://github.com/iSECPartners/nano-ecc)*
  * Very simple implementation
  * Included Arduino example
+ * base on Micro-ECC, but the NanoECC-generated keys are not compatible with Micro-ECC.
  * Generating ECC-keys offline (on computer, not on the target system): code added for that
  * secp256r1 Curve -> 10s for ECDSA sign or verify on Arduino Uno
  * secp192r1 Curve -> 4s for sign ECDSA, 4.6s for verify ECDSA on Arduino Uno
