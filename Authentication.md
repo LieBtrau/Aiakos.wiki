@@ -17,6 +17,7 @@ Description of how to setup up a common secret key using NFC between two parties
  * Key agreement: Curve P-192 as specified in FIPS 186-4
   * Private key = 192bit = 24 bytes
   * Public key = 2 * 192bit = 48 bytes
+  * For generating the nonces, a good random number generator is needed.  The ATSHA204A has one.  The ATECC508A also has one and it includes ECDH calculation.  This could off load the ECDH-task from the slow Arduino MCU.
  * Message Authentication Code (MAC) calculation needs NFCID3 of the target.  That is not supported in the
 MiFare Classic or NT3H1101 tags.
 
