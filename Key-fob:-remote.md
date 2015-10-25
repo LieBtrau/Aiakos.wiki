@@ -8,17 +8,18 @@ The remote has a number of security features to prevent unauthorized access to t
 ## Functionality
 * Normal operation: Sleep until woken by an RF-field, provide authentication info after wake-up
 * Secure pairing with garage controller
+* Push button for manual wake-up and transmission
+* buzzer for audible feedback during pairing and access.
 
 ## Requirements
 * It must be small
 * Preferably using standard protocols so that it's easier to use it later on in other projects and make it talk to COTS hardware.
-* Range should only a be a few meters.
-* Low power.
-* Certified module
+* Long range transceiver module
+* Low power.  Preferably 3V3, not 5V.  AVR needs 5V to run at 16MHz, on 3V3 it can only take 8MHz.
+* Sufficient calculation power to do ECDH in less than a second.  AVR-16MHz takes 4s to do ECDH (to be verified!).  STM32-72MHz does it in 50ms.
 
-## Choice
-These requirements leaded to opting for a Bluetooth low energy module.  With the current "Internet of Things"-hype, they're quite common.  The RN4020 from Microchip is relatively easy to solder and has a simple UART interface.
-* [Bluetooth modules](Bluetooth module)
+## Wireless module choice
+
 
 # Wake-up receiver
 Although the RN4020 is a low power module, it still consumes 2.3mA at 3.3V in central role when no connection 
@@ -42,27 +43,14 @@ For rechargeable batteries, the best energy cost ratio is for AAA: 1.2V * 850mAh
 | CR-2032/BN | 2032 | no | 3V | €0.92 | 2.4KJ | 2.6KJ/€ |
 
 #Processor
-The RN4020 can execute scripts so for some applications additional intelligence is not really needed.  The RN4020 however can not wake itself from sleep.
 ##Requirements
-* Number of pins: 7 for LF wake up receiver, 6 for bluetooth module, 2 for power, 1 for reset
-
-##Options
-Let's limit the options to microcontrollers that I'm familiar with.
-* Atmel AVR family: Arduino compatible, many libraries on the internet, simple to program
- * ATTiny85: not enough pins
- * ATmega328P: probably over specced, but it's a widely used part (on Arduino etc.)
-* ST STL32M0 family: easy to debug, cheap development kit, complex, package (0.5mm pitch) hard to solder on low quality PCB, big package.
+* 3V3 not 5V in order to limit power consumption
+* small module
+* easy to solder by hand (pitch >= 1.27mm)
+* Enough processing power to calculate ECDH in less than a second.
+* supported by Arduino STM32 SDK.
+* SPI peripheral
+* cheap
 
 ##Choice
-ATmega328P:
-* [Adafruit Pro Trinket 3V3](https://www.adafruit.com/products/2010)
-
-###Needed memory
-* symmetric secret key (256bit = 16bytes)
-* private keyring: contains private key of the remote (192bit = 24bytes)
-* public keyring: 
-	* CA's public key, write protected (=2*24bytes)
-	* 1 certificate per verified remotey, signed by CA = 105bytes
-		* unique serial number (72bit = 9bytes)
-		* public key of the remote (2*24bytes)
-		* signature (signs all of the forementioned using the private key of CA)=2*24bytes
+NUCLEO-F303K8: Arduino Nano compatible form factor, STM32F3 MCU, 3V3, embedded ST-Link, 64K flash
