@@ -8,7 +8,7 @@
  * The garage controller must be put in learning mode to pair the key fobs.  This learning mode is enabled by pushing a key on the garage controller.  In learning mode, all long range wireless communication is disabled.  
  * Pairing key fobs to the garage controller is done by means of NFC.  The garage controller and the key fob set up a shared secret key without ever having to send unencrypted key information to each other.  More info can be found on [Authentication](Authentication).  
 * **Question**: How to prevent that someone captures the RF-signal and launches a replay-attack?
-**Answer**: Replay attacks will be circumvented by using a challenge/response principle.  The garage controller sends a challenge to the key fob.  The key fob does some calculation on it using the shared secret key and sends the result back.  The garage controller does the same operation.  When the results match, the requested action will be executed.  
+**Answer**: Replay attacks will be circumvented by using a challenge/response principle.  The protocol used is known as Kryptoknight 2-PAP.  The garage controller sends a challenge to the key fob.  The key fob does some calculation on it using the shared secret key and sends the result back.  The garage controller does the same operation.  When the results match, the requested action will be executed.  
 * **Question**: How to prevent that someone captures the RF-signal and predicts the next valid message?  
 **Answer**:  
  * The challenge sent by the garage controller must be truly random, so the next challenge can't be predicted.  
