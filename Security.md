@@ -1,0 +1,18 @@
+# Issues
+* **Question**: When there's a button mounted on my bike, everyone can push it when my bike is parked outside.  How do I prevent these non-authenticated requests?  
+**Answer**: The bike only has an ability to wake up the key fob.  This wake up range is only about 1m.  When the key fob is out of range nothing happens.  
+* **Question**: How to prevent that someone can open the garage door when he steals the bike and reverse engineers its circuitry?  
+**Answer**: Same answer as previous question.  The bike only has wake up functionality. It doesn't contain security sensitive info such as an access key.  It has no way of direct communication to the garage controller.  
+* **Question**: How to prevent that someone can pair a foreign transmitter to the receiver in the garage and make the receiver think that it's a legitimate device?  
+**Answer**: Pairing can only be done through means of physical access to the garage controller.
+ * The garage controller must be put in learning mode to pair the key fobs.  This learning mode is enabled by pushing a key on the garage controller.  In learning mode, all long range wireless communication is disabled.  
+ * Pairing key fobs to the garage controller is done by means of NFC.  The garage controller and the key fob set up a shared secret key without ever having to send unencrypted key information to each other.  More info can be found on [Authentication](Authentication).  
+* **Question**: How to prevent that someone captures the RF-signal and launches a replay-attack?
+**Answer**: Replay attacks will be circumvented by using a challenge/response principle.  The garage controller sends a challenge to the key fob.  The key fob does some calculation on it using the shared secret key and sends the result back.  The garage controller does the same operation.  When the results match, the requested action will be executed.  
+* **Question**: How to prevent that someone captures the RF-signal and predicts the next valid message?  
+**Answer**:  
+ * The challenge sent by the garage controller must be truly random, so the next challenge can't be predicted.  
+ * The challenge must be sufficiently long, so that it's unlikely a challenge being used twice.  
+
+# Authentication
+[Authentication](Authentication)
