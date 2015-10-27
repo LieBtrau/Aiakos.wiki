@@ -52,4 +52,17 @@ For rechargeable batteries, the best energy cost ratio is for AAA: 1.2V * 850mAh
 * cheap
 
 ##Choice
-NUCLEO-F303K8: Arduino Nano compatible form factor, STM32F3 MCU, 3V3, embedded ST-Link, 64K flash
+* NUCLEO-F103RB:
+ + STM32F1 MCU
+ + 3V3
+ + embedded ST-Link
+ + 128K flash
+ + good STM32duino support
+ - Nucleo-64 form factor: big PCB (70 x 80 mm)
+* NUCLEO-F303K8: 
+ + Nucleo-32 form factor (18.5 x 50.3 mm)
+ + STM32F3 MCU
+ + 3V3
+ + embedded ST-Link
+ + 64K flash
+ - very little STM32duino support
