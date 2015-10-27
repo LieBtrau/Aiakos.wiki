@@ -31,7 +31,7 @@ The RN4020 consumes much less power on 1.8V than on 3.3V.  Some MCU's operate fr
 ## Energy needed
 The fob should work at least a year on a single charge.
 ## Battery options
-For rechargeable batteries, the best energy cost ratio is for AAA: 1.2V * 850mAh / €2.58 = 1.4KJ/€.  The downside is that two of them would be needed, which take up a lot of space.
+For rechargeable batteries, the best energy cost ratio is for AA: 17.1KJ/€.  The downside is that two of them would be needed, which take up a lot of space.
 
 | Option | Size | Rechargeable  | Total voltage  | Cost | Energy | Energy cost ratio |
 |---|---|---|---|---|---|---|
