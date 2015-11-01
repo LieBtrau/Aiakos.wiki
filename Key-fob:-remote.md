@@ -61,7 +61,7 @@ For rechargeable batteries, the best energy cost ratio is for AA: 17.1KJ/€.  T
  - Nucleo-64 form factor: big PCB (70 x 80 mm)
 * NUCLEO-F303K8: 
  + Nucleo-32 form factor (18.5 x 50.3 mm)
- + STM32F3 MCU
+ + STM32F303K8T6 MCU: ![STM32F303 circuit diagram](http://www.st.com/st-web-ui/static/active/en/fragment/product_related/rpn_information/product_circuit_diagram/bd_stm32f303x8_64k.jpg)
  + 3V3
  + embedded ST-Link
  + 64K flash
