@@ -17,7 +17,9 @@
 # Security of the LF communication
 [Relay Station Attack](https://en.wikipedia.org/wiki/Smart_key#Keyless_Go)
 ![Relay Station Attack](https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/RelayStationAttack.jpg/220px-RelayStationAttack.jpg)
-It can't be prevented that someone presses the key on the bike and wakes the key fob if it's within range.  That's no problem.  Once the key fob is awake it will send data to the garage controller.  The garage controller will send data back on the HF-communication channel.  HF-communication between the key fob and the garage controller is vulnerable to a relay station attack.  In order to prevent this, the timeout of the HF-communication must be set very small.  In this way, the relay stations don't have time to decode the message and retransmit it.
+It can't be prevented that someone presses the key on the bike and wakes the key fob if it's within range.  That's no problem.  Once the key fob is awake it will send data to the garage controller.  The garage controller will send data back on the HF-communication channel.  HF-communication between the key fob and the garage controller is vulnerable to a relay station attack.  
+A solution to this problem is the use of distance bounding.  This is a set of protocols in which an attacker can't prove that they are closer than they really are, only further.  It works by measuring the round trip time of the signals and subtracting the processing time from it.  It's important that the processing time is as constant as possible.  Subtracting the processing time from the round trip time leaves us the propagation time.  When the user is within two meter from the car, the propagation time should be maximum 2 * 2m / c = 12ns.  How can we accurately measure that with our simple hardware?
+
 * [Relay Attacks on Passive Keyless Entry and Start Systems in Modern Cars](http://www.isoc.org/isoc/conferences/ndss/11/pdf/2_1.pdf)
 
 # Authentication
