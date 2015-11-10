@@ -14,5 +14,10 @@
  * The challenge sent by the garage controller must be truly random, so the next challenge can't be predicted.  
  * The challenge must be sufficiently long, so that it's unlikely a challenge being used twice.  
 
+# Security of the LF communication
+[Relay Station Attack](https://en.wikipedia.org/wiki/Smart_key#Keyless_Go)
+![Relay Station Attack](https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/RelayStationAttack.jpg/220px-RelayStationAttack.jpg)
+It can't be prevented that someone presses the key on the bike and wakes the key fob if it's within range.  That's no problem.  Once the key fob is awake it will send data to the garage controller.  The garage controller will send data back on the HF-communication channel.  HF-communication between the key fob and the garage controller is vulnerable to a relay station attack.  In order to prevent this, the timeout of the HF-communication must be set very small.  In this way, the relay stations don't have time to decode the message and retransmit it.
+
 # Authentication
 [Authentication](Authentication)
