@@ -14,6 +14,7 @@ Probably created by: [Seeedstudio](http://www.seeedstudio.com/depot/s/nRF24L01%2
 complaints about power integrity for this module.
 I added a 100nF and a 10uF elco on the supply pins of the module.
 * The range is disappointing.  2m outside of my closed garage door the reception is gone.  Inside in the house, the reception is ok downstairs, but on the first floor, when I move away from the stairs, reception is gone quickly.
+* Only use this module for wireless remotes: TV-remote, wireless mouse, wireless keyboard, ...
 * NRF24: 2.4G -> 2.525G in 127 steps of 1MHz
 	* Channel 100: OK
 	* Channel 127 doesn't work
