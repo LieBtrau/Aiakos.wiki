@@ -1,4 +1,12 @@
 ##2.4GHz Modules
+###Bluetooth Low Energy
+* [Bluetooth modules](Bluetooth module)
+* RN4020
+ * UART interface possible through a Microchip proprietary protocol
+ * +7dBm output, -92.5dBm sensitivity
+ * [RN4020 Characteristics](RN4020 Characteristics)
+ * [PebbleBee RN4020 Communication](PebbleBee RN4020 Communication)
+
 ###NRF24L01+
 Probably created by: [Seeedstudio](http://www.seeedstudio.com/depot/s/nRF24L01%252B%2520Module.html?search_in_description=0) and copied by [iteadstudio](http://imall.iteadstudio.com/im120606002.html)
 * Chinese module from Banggood has the SI24R1 chip.  Is this NRF24L01 or NRF24L01+? Appears to be NRF24L01+ because it works also on 250Kbps.
@@ -61,16 +69,15 @@ while HopeRF modules are more used by hobbyists.
 	* Range of this module is comparable with the original Hörmann remote
 
 ###SiLabs EZRadioPRO SI4463 modules
-see AliXpress
-14x17.5mm
-+20dBm TX, -133dBm RX
-http://www.aliexpress.com/item/1pcs-SI4463-Wireless-Module-868MHZ-NRF905-SI443238-CC11101/32339645840.html?spm=2114.01020208.3.28.A4qSLy&ws_ab_test=201407_2,201444_6,201409_3
+* available at [AliXpress](http://www.aliexpress.com/item/1pcs-SI4463-Wireless-Module-868MHZ-NRF905-SI443238-CC11101/32339645840.html?spm=2114.01020208.3.28.A4qSLy&ws_ab_test=201407_2,201444_6,201409_3)
+* 14x17.5mm
+* +20dBm TX, -133dBm RX
 
 ###ST SPSGRF-868 (also -915)
-€10 Digikey
-+11.6dBm TX (+5dBm radiated power), -118dBm RX sensitivity
-FCC, IC, CE certified
-11.5 x 13.5mm
+* Only available in US due to export regulations
+* +11.6dBm TX (+5dBm radiated power), -118dBm RX sensitivity
+* FCC, IC, CE certified
+* 11.5 x 13.5mm
 
 ###HOPERF RFM69HW-868-S2
 * 3V3 operation
