@@ -30,8 +30,11 @@ The use of sleep modes is needed.  The system should only be awake when communic
 The RN4020 consumes much less power on 1.8V than on 3.3V.  Some MCU's operate from 1.8V onwards (e.g. ATTiny).  The LF wake up receiver needs at least 2.4V.  Which leads to choosing a supply voltage around 3V.
 ## Energy needed
 The fob should work at least a year on a single charge.
+## Indicator
+There should be a battery low indicator.  For NiMH batteries the detection point could be around 1.2V/cell.  It depends on the application.  For some high power applications (like my front light), the limit should be at 1.28V/cell.
 ## Battery options
-For rechargeable batteries, the best energy cost ratio is for AA: 17.1KJ/€.  The downside is that two of them would be needed, which take up a lot of space.
+For rechargeable batteries, the best energy cost ratio is for AA: 17.1KJ/€.  The downside is that two of them would be needed, which take up a lot of space.  
+I would opt for non-rechargeable batteries.  This is an application where the power is consumed in little bits over a long period in time.  This is not the strong point of NiMH with its big self discharge.  NiMH is more suitable for bigger loads over shorter periods of time.
 
 | Option | Size | Rechargeable  | Total voltage  | Cost | Energy | Energy cost ratio |
 |---|---|---|---|---|---|---|
