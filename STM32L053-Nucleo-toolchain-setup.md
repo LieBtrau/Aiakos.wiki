@@ -1,6 +1,11 @@
 # Installing toolchain
 Compiling code didn't seem to work with the built-in Fedora gcc (4.9.2), so the [toolchain from Launchpad.net](https://launchpad.net/gcc-arm-embedded) was chosen instead.  From the website you can download pre-compiled libraries (32bit) for Linux or other OS's.
 
+# Arm-none-eabi-gdb
+This one is needed for debugging.  In Fedora it's installed by default, in Ubuntu you have to type:  
+
+    sudo apt-get install gdb-arm-none-eabi
+
 # Getting the libraries and an example project
 * Register yourself to [mbed](https://developer.mbed.org/).
 * Select your board
@@ -27,17 +32,27 @@ This version is 0.9.0-rc1. If you have this version or a later one, then there's
 Otherwise you'll have to compile the package from source
 
 1. Download the source code from [Sourceforge](http://sourceforge.net/projects/openocd/).
-2. Install libusb1
+2. Install libusb1 
+On Fedora:  
 
     :~$ sudo yum install libusb1-devel  
+
+On Ubuntu:
+
+    sudo apt-get install libusb-1.0-0-dev  
 
 3. Configure, build and install 
 
     :~$ ./configure --prefix=/usr --enable-maintainer-mode --enable-stlink  
     :~$ make  
-    :~$ make install  
+    :~$ sudo make install  
+
+4. Check if the installation succeeded
+
+    openocd -v  
 
 ## Creating "plugdev" group and adding the current user
+In Ubuntu this step is not needed.  
 
     :~$ groupadd --force --system plugdev   
     :~$ usermod --append -G plugdev $USERNAME  
