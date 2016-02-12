@@ -74,19 +74,21 @@ while HopeRF modules are more used by hobbyists.
 * 14x17.5mm
 * +20dBm TX, -133dBm RX
 
-###ST SPSGRF-868 (also -915)
-* Only available in US due to export regulations
-* +11.6dBm TX (+5dBm radiated power), -118dBm RX sensitivity
+###ST SPIRIT1 SP1ML-868
+* available at Digikey: €18.21 
+* +11.6dBm TX, sensitivity ?
 * FCC, IC, CE certified
-* 11.5 x 13.5mm
+* 14 x 13.4mm
 
 ###HOPERF RFM69HW-868-S2
+* Available at Digikey: €10.34
 * 3V3 operation
 * sensitivity: -120dBm, Max TX output: 20dBm
 * also available in 433MHz & 915MHz version
 * [RS: €8.3](http://benl.rs-online.com/web/p/telemetry-modules/7931992/)
 * Probably compatible with SX1231 (currently in Hoermann remote)
 * no integrated antenna, no ETSI compliance
+* 19.7 x 16mm
 
 ###TRM-868-EUR
 * sensitivity: -102dBm, Max TX output: +13dBm
