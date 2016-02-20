@@ -57,6 +57,7 @@ Hmm...Maybe 2.4GHz modules are not ideal after all.  Let's try 868MHz modules.  
 * RS: €6.88, Farnell: €7.63, Mouser: €7.92, Digikey: €7.95
 * 915MHz band version of this module: MRF89XAM9A-I/RM (Farnell: €7.63)
 * Output: +12.5dBm, input: -107dBm (OOK, 2kbps)
+* Dimensions: 28 x 18 mm
 * 1uA current consumption in sleep, 5ms to go from sleep to TX/RX
 * More results on Google than HopeRF, but HopeRF has more links to libraries etc.  Maybe Microchip is more popular for professionals, 
 while HopeRF modules are more used by hobbyists.
@@ -69,16 +70,24 @@ while HopeRF modules are more used by hobbyists.
 	* Reset line of the module must be HiZ, pull up to reset the module.
 	* Range of this module is comparable with the original Hörmann remote
 
+###ST SPSGRF-868
+* available at Mouser: €9.88
+* TX +11.6dBm, RX -118dBm
+* FCC, IC, and CE certified solution
+* 11.5 x 13.5mm
+
+###ST SP1ML-868
+* available at Digikey: €16.04
+* +11.6dBm TX, sensitivity ?
+* FCC, IC, CE certified
+* 14 x 13.4mm
+* Actually a SPSGRF-868 with integrated STM32L1 MCU, also has UART interface
+
 ###SiLabs EZRadioPRO SI4463 modules
 * available at [AliXpress](http://www.aliexpress.com/item/1pcs-SI4463-Wireless-Module-868MHZ-NRF905-SI443238-CC11101/32339645840.html?spm=2114.01020208.3.28.A4qSLy&ws_ab_test=201407_2,201444_6,201409_3)
 * 14x17.5mm
 * +20dBm TX, -133dBm RX
-
-###ST SPIRIT1 SP1ML-868
-* available at Digikey: €18.21 
-* +11.6dBm TX, sensitivity ?
-* FCC, IC, CE certified
-* 14 x 13.4mm
+* Helical coil antenna easily detuned by nearby metal objects.
 
 ###HOPERF RFM69HW-868-S2
 * Available at Digikey: €10.34
