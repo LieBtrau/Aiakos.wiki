@@ -10,7 +10,7 @@ Using integrated solution, such as ATA5279 was no option because these chips are
 
 ## Antenna
 According to "RF430F5978EVM User Guide" it's possible to wake up the receiver from a 2m distance using a simple PCB coil on the [mrd2evm LF-generator](http://www.ti.com/tool/mrd2evm).  If that doesn't yield the required range, then a standard coil can be used:
-* Sumida AS705-125A-XH, available at Digikey
+* Sumida AS705-125A-XH, available at Digikey.  Remark that this antenna is already tuned to 125kHz, so no series capacitor is needed in the driver.
 
 # Mobile unit
 ## 3D LF Wake up receiver
