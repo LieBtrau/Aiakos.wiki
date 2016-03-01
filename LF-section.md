@@ -9,7 +9,7 @@ Using integrated solution, such as ATA5279 was no option because these chips are
 * DS21986A Microchip
 
 ## Antenna
-The antenna will be exposed to high currents.  There has been opted for a standard solution.
+According to "RF430F5978EVM User Guide" it's possible to wake up the receiver from a 2m distance using a simple PCB coil on the [mrd2evm LF-generator](http://www.ti.com/tool/mrd2evm).  If that doesn't yield the required range, then a standard coil can be used:
 * Sumida AS705-125A-XH, available at Digikey
 
 # Mobile unit
