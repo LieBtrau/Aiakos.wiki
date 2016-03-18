@@ -3,3 +3,13 @@ Modules in three different ISM bands have been investigated:
 * [2.4GHz Modules](2.4GHz Modules)
 * [868MHz Modules](868MHz Modules)
 * [434MHz Modules](434MHz Modules)
+
+There are also Arduino compatible devices that can be equipped with a wireless module:
+* [Moteino](http://lowpowerlab.com/moteino/#specs)
+  * Can be equipped with HopeRF RFM95 & RFM96 (LoRa), RFM96W, RFM96HW
+  * Lots of programming examples for Arduino (supported by RadioHead library)
+* [Miniwireless](http://www.anarduino.com/miniwireless/)
+  * Comparable to Moteino
+* [panStamp AVR](http://www.panstamp.com/products/wirelessarduino)
+  * Uses TI CC1101 RF interface
+  * 868/915MHz only
