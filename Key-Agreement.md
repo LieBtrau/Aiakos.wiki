@@ -1,8 +1,3 @@
-Two protocols will be described here: 
-* Key agreement protocol : which deals with new key fobs being registered to the system.
-* Authenticated requests : handling requests of key fobs that have been previously registered to the system.
-
-# Key Agreement
 ## Introduction
 A secure way is needed to link a key fob to the garage controller.  The Hörmann remote has this problem tackled by limiting the transmit signal strength of the key fob.  However it's still vulnerable to eavesdropping during the linking phase.  Bluetooth found three ways for authenticating the key fob to the garage controller: passkey entry, numerical comparison and out-of-band signalling.  The first two require a display and/or a keyboard.  These are not available on the key fob.  This leaves us the out-of-band signalling.  Many ways are possible for this:
 * **NFC** : Emerging technology, simply swipe the key fob along the garage door controller.  Many smartphones are now also equipped with NFC.  So for future feature addon, the smartphone could be used as key fob, authenticating it through the NFC interface.
@@ -91,39 +86,3 @@ A encrypts Rb with the secret symmetric key.
 	A -> B : Ks(Rb)    
 
 B knows now that A also got Ks
-
-# Authenticated requests
-Once the shared secret key is set up, requests from the key fob will be handled by using the Kryptoknight 2-PAP protocol.  More information on this can be found [here](http://isi.edu/div7/publication_files/scalability_and_flex.pdf).
-
-### Asymmetric key Algorithm implementation in firmware on AVR microcontrollers.
-* *[NanoEcc](https://github.com/iSECPartners/nano-ecc)*
- * Very simple implementation
- * Included Arduino example
- * base on Micro-ECC, but the NanoECC-generated keys are not compatible with Micro-ECC.
- * Generating ECC-keys offline (on computer, not on the target system): code added for that
- * secp256r1 Curve -> 10s for ECDSA sign or verify on Arduino Uno
- * secp192r1 Curve -> 4s for sign ECDSA, 4.6s for verify ECDSA on Arduino Uno
-* [IETF Securing smart objects](http://tools.ietf.org/html/draft-aks-crypto-sensors-01#section-9)
-* [AVR Cryptolib](https://trac.cryptolib.org/avr-crypto-lib/browser) Documentation is lacking
-* [TinyECC for TinyOS](http://discovery.csc.ncsu.edu/software/TinyECC/)
-* [µNaCl](http://munacl.cryptojedi.org/atmega.shtml)
- * High level API (hides all of the crypto math)
- * Lacks a good RNG.
-* Hardware random number generator (needed to generate symmetric secret keys)
- * The ATSHA204 has a built in hardware random number generator.
- * [Hardware random number generation on AVR](https://code.google.com/p/avr-hardware-random-number-generation/)
- * [Arduino RNG](https://gitorious.org/benediktkr/ardrand/source/db826463ec1bc96e5d073d2957fac1bc137d5b02:)
- * [Quality of RNG on Arduino](http://www.academia.edu/1161820/Ardrand_The_Arduino_as_a_Hardware_Random-Number_Generator)  
-
-* [Relic toolkit](https://github.com/relic-toolkit/relic)
- * Better documentation
- * Build Instructions Relic Toolkit
-
-        >sudo apt-get install gcc-avr avr-libc    
-	unzip relic-master.zip to folder relic-master    
-	mkdir -p relic-build/    
-	cd relic-build    
-	../relic-master/preset/avr-ecc-80k.sh ../relic-master/    
-	make    
-	make doc    
-	sudo make install    
