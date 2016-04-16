@@ -7,3 +7,5 @@ HopeRF has some comparable modules.  Their roadmap is quite complicated.  More i
 * [RS-online: €7.70](http://benl.rs-online.com/web/p/telemetry-modules/7931995/)
 
 For longer range, [LoRa modules](http://www.aliexpress.com/item/2-pcs-LOra-Spreading-High-Sensitivity-XL1276-D01-Wireless-Module-SX1278-SX1276-Wireless-Transceiver-Module/32322666735.html?spm=2114.01010208.3.23.j1DTui&ws_ab_test=searchweb201556_6,searchweb201602_5_10017_10005_10006_10034_10021_507_10022_508_10020_10018_10019,searchweb201603_6&btsid=5b00769e-ad09-4844-a90f-325f65dd11f0) can be used.  For this garage door application, I doubt that such a long range is really useful.  You don't want to open your garage when you can't see it yet.
+
+For firmware implementation of these HopeRF & Semtech modules, the excellent [RadioHead library](http://www.airspayce.com/mikem/arduino/RadioHead/) can be used.
