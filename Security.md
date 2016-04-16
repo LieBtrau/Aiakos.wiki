@@ -23,5 +23,42 @@ A solution to this problem is the use of distance bounding.  This is a set of pr
 **Answer**: There's no easy way.  An extra security measure is needed to wake up the key fob remotely.  When riding the bike, the bike is unlocked and the key sits in the lock.  There's an RFID tag attached to its key chain.  With an RFID reader we can check that the RFID is present before waking up the key fob.  The LF-wake up code for the key fob could be a hashed version of the RFID tag serial number.  In this way, no secret code would have to be stored inside the waking system of the bike.  This system is not completely safe.  The LF-code to wake the key fob is always the same.  Once the attacker manages to record this key code, the additional security of the RFID is gone.
 * [Relay Attacks on Passive Keyless Entry and Start Systems in Modern Cars](http://www.isoc.org/isoc/conferences/ndss/11/pdf/2_1.pdf): 10 different cars tried, all of them could be opened by the relay attack.  If car manufacturers don't have a solution for protecting their valuable assets, how would I find one?
 
-# Authentication
-[Authentication](Authentication)
+Two protocols will be described here: 
+* [Key Agreement](Key Agreement) protocol : which deals with new key fobs being registered to the system.
+* Authenticated requests : handling requests of key fobs that have been previously registered to the system.
+
+# Authenticated requests
+Once the shared secret key is set up, requests from the key fob will be handled by using the Kryptoknight 2-PAP protocol.  More information on this can be found [here](http://isi.edu/div7/publication_files/scalability_and_flex.pdf).
+
+### Asymmetric key Algorithm implementation in firmware on AVR microcontrollers.
+* *[NanoEcc](https://github.com/iSECPartners/nano-ecc)*
+ * Very simple implementation
+ * Included Arduino example
+ * base on Micro-ECC, but the NanoECC-generated keys are not compatible with Micro-ECC.
+ * Generating ECC-keys offline (on computer, not on the target system): code added for that
+ * secp256r1 Curve -> 10s for ECDSA sign or verify on Arduino Uno
+ * secp192r1 Curve -> 4s for sign ECDSA, 4.6s for verify ECDSA on Arduino Uno
+* [IETF Securing smart objects](http://tools.ietf.org/html/draft-aks-crypto-sensors-01#section-9)
+* [AVR Cryptolib](https://trac.cryptolib.org/avr-crypto-lib/browser) Documentation is lacking
+* [TinyECC for TinyOS](http://discovery.csc.ncsu.edu/software/TinyECC/)
+* [µNaCl](http://munacl.cryptojedi.org/atmega.shtml)
+ * High level API (hides all of the crypto math)
+ * Lacks a good RNG.
+* Hardware random number generator (needed to generate symmetric secret keys)
+ * The ATSHA204 has a built in hardware random number generator.
+ * [Hardware random number generation on AVR](https://code.google.com/p/avr-hardware-random-number-generation/)
+ * [Arduino RNG](https://gitorious.org/benediktkr/ardrand/source/db826463ec1bc96e5d073d2957fac1bc137d5b02:)
+ * [Quality of RNG on Arduino](http://www.academia.edu/1161820/Ardrand_The_Arduino_as_a_Hardware_Random-Number_Generator)  
+
+* [Relic toolkit](https://github.com/relic-toolkit/relic)
+ * Better documentation
+ * Build Instructions Relic Toolkit
+
+        >sudo apt-get install gcc-avr avr-libc    
+	unzip relic-master.zip to folder relic-master    
+	mkdir -p relic-build/    
+	cd relic-build    
+	../relic-master/preset/avr-ecc-80k.sh ../relic-master/    
+	make    
+	make doc    
+	sudo make install    
