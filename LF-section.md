@@ -21,7 +21,7 @@ The mobile unit should be responding to remote commands without the user having 
  * available at Digikey
  * see also AN1391 (2011 version) from Microchip for a schematic.
  * Available in TSSOP16: AS3933-BTST
- * The correlator can be disabled, which is not recommended because of the false wake-ups.  On my desk the wake up pin triggers continuously even though there's no real 125KHz coil around.
+ * The correlator can be disabled, which is not recommended because of the false wake-ups.  On my desk the wake up pin triggers continuously with disabled correlator, even though there's no 125KHz coil around.
 * Microchip PIC16F639, cheapest solution, MCU with limited resources
 * AS3932, sensitivity: 100µVRMS, 2.7µA listening mode
 * ATA5282, only 2.8mV sensitivity
