@@ -55,6 +55,8 @@ I would opt for non-rechargeable batteries.  This is an application where the po
 * cheap
 
 ##Choice
+* Arduino Pro Mini
+ + [AliExpress](http://www.aliexpress.com/item/ProMini-ATmega328P-3-3V-Compatible-for-Arduino-Pro-Mini/32525927539.html?spm=2114.01010208.3.2.Vr48FW&ws_ab_test=searchweb201556_8,searchweb201602_5_10037_10017_10021_507_10022_10032_10009_10020_9979_10008_10018_10019,searchweb201603_6&btsid=e0a3c5e0-a7ea-4b17-aa86-3b66f5ab1e0b)
 * NUCLEO-F103RB:
  + STM32F1 MCU
  + 3V3
