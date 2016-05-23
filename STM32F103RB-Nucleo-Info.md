@@ -1,4 +1,4 @@
-# Problems
+# Problems with LibMaple / STM32Duino
 ## Nucleo runs at half speed
 Found out when Nucleo was set to communicate at 115200baud, but PC had to be set to 57600 to make it work.
 * STM32_PCLK1 = 36MHz (for APB1): USART2, USART3, USART4, TIM2, TIM3, TIM4
