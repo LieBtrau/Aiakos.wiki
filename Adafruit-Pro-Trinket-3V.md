@@ -1,4 +1,4 @@
-# Reason
+# Properties
 ProTrinket has several advantages with respect to Arduino Pro Mini, Arduino Micro and Arduino Nano:  
 1. 3V & 5V version  
 2. USB connection for easy programming (No debug functionality :-( )  
@@ -10,3 +10,10 @@ ProTrinket has several advantages with respect to Arduino Pro Mini, Arduino Micr
 # Pinout
 [Adafruit website](https://learn.adafruit.com/introducing-pro-trinket/pinouts)  
 ![Pinout of the ProTrinket 3V](https://cdn-learn.adafruit.com/assets/assets/000/025/646/medium640/adafruit_products_pro5.png?1432753967)
+
+#Command line
+##Uploading code using USB-connection and Arduino toolchain
+> arduino --upload --board adafruit:avr:protrinket3 --pref target_package=adafruit --pref build.path=/home/ctack/build --pref target_platform=avr --pref board=protrinket3 /home/ctack/git/arduino-as3933/examples/test1/test1.ino --pref programmer=arduino:usbtinyisp --verbose
+
+##Uploading code using FTDI-connection and Arduino toolchain
+> arduino --port /dev/ttyUSB0 --upload --board adafruit:avr:protrinket3ftdi --pref target_package=adafruit --pref build.path=/home/ctack/build --pref target_platform=avr --pref board=protrinket3ftdi --pref programmer=arduino:avrispmkii /home/ctack/git/arduino-as3933/examples/test1/test1.ino  --verbose
