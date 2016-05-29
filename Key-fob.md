@@ -22,8 +22,9 @@ The remote has a number of security features to prevent unauthorized access to t
 [Long range wireless](Long range wireless)
 
 # Wake-up receiver
-The use of sleep modes is needed.  The system should only be awake when communication is needed.  Either we use external intelligence to wake it up at predefined intervals -> polling mode.  In this case there would still be a lot of intervals when waking up was not needed.  Interrupt mode is a better option, but requires extra hardware.  The detection of an LF-field could wake up the module.
-* [LF section](LF section): Describes the low frequency functionality to wake up the mobile unit.
+To reduce power consumption, the use of sleep modes is needed.  The system should only be awake when communication is needed.  Two options are possible:
+* Polling mode: wake up at regular intervals and check if startup is needed.  In this case there would still be a lot of intervals when waking up was not needed.  The Bluetooth Low Energy standard is very suitable for this.  Many modules and chipsets are available (TI CC2540, NordicSemi, CSR, ...).  I played some time with the Microchip RN4020, but low power consumption is not a strength of this module.
+* Interrupt mode is another option.  The detection of an LF-field wakes up the module.  A [3D LF wakeup receiver](LF section) can be used.  This method is widely used in automotive industries.  A constant power consumption as low as 10µW can be achieved.
 
 # Battery
 ## Supply voltage
