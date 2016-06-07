@@ -3,8 +3,8 @@
 
 | Operating state  | Current consumption at 3.3V | Current consumption at 1.8V
 |---|---|---|
-| active (no RF command or connection)  |  2.26mA |  |
-| after executing "O" command, SW-pin high  | 3.3uA  |  |
+| idle (no RF command or connection)  |  2.26mA |  |
+| after executing "O" command (enter dormant state), SW-pin high  | 3.3uA  |  |
 | after disconnecting SW-pin  |  1.1uA |  |
 
 Current drops almost accordingly to dropping the voltage to 1.8V.  This won't be tested for now, because the RN4020 won't be powered on 1.8V because:
@@ -36,3 +36,15 @@ To switch back to CMD mode, toggle pin 8 high and then low again.
 
 #Communication range
 * Setting TX-power to minimum still gives a range of about 3m line of sight.
+
+#Deep sleep vs. Dormant
+* Deep sleep
+ * UART communication at 2400bps still possible
+ * Controlled by WAKE_SW
+ * Advertising continues
+ * RAM contents saved
+* Dormant
+ * No communication possible, consumes least power
+ * Controlled by WAKE_HW
+ * How long does it take to go to active mode?
+* [RN4020 power states](http://microchip.wikidot.com/ble:rn4020-power-states)
