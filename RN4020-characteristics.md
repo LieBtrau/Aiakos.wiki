@@ -5,7 +5,7 @@
 |---|---|---|
 | idle (no RF command or connection)  |  2.26mA |  |
 | after executing "O" command (enter dormant state), SW-pin high  | 3.3uA  |  |
-| after disconnecting SW-pin  |  1.1uA |  |
+| after disconnecting SW-pin (needs a 10k pull down)  |  1.1uA |  |
 
 Current drops almost accordingly to dropping the voltage to 1.8V.  This won't be tested for now, because the RN4020 won't be powered on 1.8V because:
 * batteries with a clamp voltage in the range of 1.8V are uncommon
@@ -40,7 +40,7 @@ To switch back to CMD mode, toggle pin 8 high and then low again.
 #Deep sleep vs. Dormant
 * Deep sleep
  * UART communication at 2400bps still possible
- * Controlled by WAKE_SW
+ * Controlled by WAKE_SW (needs a 10k pull down)
  * Advertising continues
  * RAM contents saved
 * Dormant
