@@ -30,20 +30,20 @@ To reduce power consumption, the use of sleep modes is needed.  The system shoul
 ## Supply voltage
 The RN4020 consumes much less power on 1.8V than on 3.3V.  Some MCU's operate from 1.8V onwards (e.g. ATTiny).  The LF wake up receiver needs at least 2.4V.  Which leads to choosing a supply voltage around 3V.
 ## Energy needed
-The fob should work at least a year on a single charge.
+The fob should work at least two years on a single charge.
 ## Indicator
 There should be a battery low indicator.  For NiMH batteries the detection point could be around 1.2V/cell.  It depends on the application.  For some high power applications (like my front light), the limit should be at 1.28V/cell.
 ## Battery options
 For rechargeable batteries, the best energy cost ratio is for AA: 17.1KJ/€.  The downside is that two of them would be needed, which take up a lot of space.  
 I would opt for non-rechargeable batteries.  This is an application where the power is consumed in little bits over a long period in time.  This is not the strong point of NiMH with its big self discharge.  NiMH is more suitable for bigger loads over shorter periods of time.
 
-| Option | Size | Rechargeable  | Total voltage  | Cost | Energy | Energy cost ratio |
-|---|---|---|---|---|---|---|
-| 2x GP85AAAHC | AAA | yes | 2.4V-2.8V | €5.16 | 7.3KJ | 1.4KJ/€ |
-| 2x GP210AAHCB-C4 | AA | yes |  2.4V-2.8V | €9.04 | 20.2KJ | 2.2KJ/€ |
-| 2x Varta V4003 | AAA  | no | 3V | €1.56 |  13.0KJ | 8.3KJ/€ |
-| 2x Varta V4006 | AA | no | 3V | €1.64 | 28.1KJ | 17.1KJ/€ |
-| CR-2032/BN | 2032 | no | 3V | €0.92 | 2.4KJ | 2.6KJ/€ |
+| Option | Size | Rechargeable  | Total voltage  | Cost | Energy | Energy cost ratio | Max. current drain 2 years |
+|---|---|---|---|---|---|---|---|
+| 2x GP85AAAHC | AAA | yes | 2.4V-2.8V | €5.16 | 7.3KJ | 1.4KJ/€ | 37µA |
+| 2x GP210AAHCB-C4 | AA | yes |  2.4V-2.8V | €9.04 | 20.2KJ | 2.2KJ/€ | 107µA |
+| 2x Varta V4003 | AAA  | no | 3V | €1.56 |  13.0KJ | 8.3KJ/€ | 68µA |
+| 2x Varta V4006 | AA | no | 3V | €1.64 | 28.1KJ | 17.1KJ/€ | 148µA |
+| CR-2032/BN | 2032 | no | 3V | €0.92 | 2.4KJ | 2.6KJ/€ | 13µA |
 
 #Processor
 ##Requirements
