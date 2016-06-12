@@ -2,6 +2,7 @@
 * Make hardware setup as on [PebbleBee RN4020 communication](PebbleBee RN4020 communication)
 * Check if pin 12 is high, this indicates that the module is active
 * remove and reconnect the pull-up on pin 7, you should see a lot of CMD END sequences on the UART output  
+* When using the Arduino Due as USB to UART converter, then only connect the Arduino Due TX to the RN4020 after opening the serial port.  There's some pulse on that line after reset that makes the RN4020 command interpreter hang.
 
 # Current consumption
 * Using firmware version 1.20
