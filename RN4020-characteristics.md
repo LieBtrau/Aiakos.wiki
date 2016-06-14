@@ -54,3 +54,19 @@ To switch back to CMD mode, toggle pin 8 high and then low again.
  * Controlled by WAKE_HW
  * How long does it take to go to active mode?
 * [RN4020 power states](http://microchip.wikidot.com/ble:rn4020-power-states)
+
+#Module to module communication
+* Module 1
+```
+    SF,1
+    SS,C0000000   
+    SR,82000000   
+    R,1
+``` 
+* Module 2
+```
+    SF,1   
+    SS,30000000   
+    SR,22000000   
+    R,1   
+```
