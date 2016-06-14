@@ -9,8 +9,8 @@ The TTL-232R-3V3-WE must be in its factory state, so don't write the EEPROM to i
 * _232R.Yellow_ to RN4020.P5
 * RN4020.P7 (SW_WAKE) connected to 3V3
 * Flow control lines:
- * RN4020.14 (CTS-input) must be pulled low by _232R.Green_ to allow data to come into the RN4020.  
- * RN4020.18 (RTS-output) will be held low by module (when sending or not sending data)
+ * _232R.Green_ to RN4020.14 (CTS-input of RN4020) low level to allow data to come into the RN4020.  
+ * _232R.Brown_ to RN4020.18 (RTS-output of RN4020) 
 
 ## Module communication
 
