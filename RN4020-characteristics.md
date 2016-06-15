@@ -78,7 +78,7 @@ Remove pull-up on pin 7 (WAKE_SW) of module 2.  This will bring module 2 to Deep
    F
      001EC01D03EA,0,RN03EA,180D|1809,-21
 ``` 
-Even connection and bonding is still possible
+Even connection and bonding is still possible when peripheral is in deep-sleep mode.
 * Module 1: Central
 ```
    E,0,001EC01D03EA
