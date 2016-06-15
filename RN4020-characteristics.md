@@ -56,17 +56,35 @@ To switch back to CMD mode, toggle pin 8 high and then low again.
 * [RN4020 power states](http://microchip.wikidot.com/ble:rn4020-power-states)
 
 #Module to module communication
-* Module 1
+* Module 1: Central
 ```
-    SF,1
-    SS,C0000000   
-    SR,82000000   
-    R,1
+    SF,1          //partial factory reset
+    SS,C0000000   //set server services
+    SR,82000000   //central + UART flow control
+    R,1           //reset
 ``` 
-* Module 2
+* Module 2: Peripheral
 ```
-    SF,1   
-    SS,30000000   
-    SR,22000000   
-    R,1   
+    SF,1          //partial factory reset
+    SS,30000000   //set server services
+    SR,22000000   //Auto advertise (peripheral) + UART flow control
+    SB,0          //2400baud
+    R,1           //reset
+```
+Set baudrate of device talking to module 2 to 2400baud.  
+Remove pull-up on pin 7 (WAKE_SW) of module 2.  This will bring module 2 to Deep-Sleep.  Auto-advertizing still works in this mode.
+* Module 1: Central
+```
+   F
+     001EC01D03EA,0,RN03EA,180D|1809,-21
+``` 
+Even connection and bonding is still possible
+* Module 1: Central
+```
+   E,0,001EC01D03EA
+     Connected                                                                       
+   B
+     AOK                                                                             
+     Secured                                                                         
+     Bonded  
 ```
