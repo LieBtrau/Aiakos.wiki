@@ -15,7 +15,9 @@
 
 Current drops almost accordingly to dropping the voltage to 1.8V.  This won't be tested for now, because the RN4020 won't be powered on 1.8V because:
 * batteries with a clamp voltage in the range of 1.8V are uncommon
-* the LF-wake up circuitry needs at least 3V, adding a step-down for the RN4020 and/or MCU will not be very efficient.
+* the LF-wake up circuitry needs at least 3V, adding a step-down for the RN4020 and/or MCU will not be very efficient.   
+* With firmware version 1.33 it seems that the current consumption has dropped considerably.  
+The current can only be measured by using a current sense amplifier.  Using a 100K current sense resistor with two channels of your scope, doesn't work well because of the big DC-offset and the limited resolution of a cheap scope.  A digital multimeter doesn't work well either, because it's too slow to measure the current peaks.
 
 # Firmware version
 The modules are delivered with firmware version 1.10.  They need to be updated to make them fully functional.
