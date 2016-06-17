@@ -5,9 +5,8 @@
 * When using the Arduino Due as USB to UART converter, then only connect the Arduino Due TX to the RN4020 after opening the serial port.  There's some pulse on that line after reset that makes the RN4020 command interpreter hang.
 
 # Current consumption
-* Using firmware version 1.20
 
-| Operating state  | Current consumption at 3.3V | Current consumption at 1.8V
+| Operating state  | Current consumption at 3.3V (FW: 1.20) | Current consumption at 3.3V (FW: 1.33)
 |---|---|---|
 | idle (no RF command or connection)  |  2.26mA |  |
 | after executing "O" command (enter dormant state), SW-pin high  | 3.3uA  |  |
