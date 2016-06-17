@@ -16,8 +16,7 @@
 Current drops almost accordingly to dropping the voltage to 1.8V.  This won't be tested for now, because the RN4020 won't be powered on 1.8V because:
 * batteries with a clamp voltage in the range of 1.8V are uncommon
 * the LF-wake up circuitry needs at least 3V, adding a step-down for the RN4020 and/or MCU will not be very efficient.   
-* With firmware version 1.33 it seems that the current consumption has dropped considerably.  
-The current can only be measured by using a current sense amplifier.  Using a 100K current sense resistor with two channels of your scope, doesn't work well because of the big DC-offset and the limited resolution of a cheap scope.  A digital multimeter doesn't work well either, because it's too slow to measure the current peaks.
+* When using FTDI cables for communication, the TX-level of TTL-232R-3V3 cables is well above 3.3V.  It can go even up to 3.45V.  To measure current, pull out the TTL-232R-3V3 from the USB-port.
 
 # Firmware version
 The modules are delivered with firmware version 1.10.  They need to be updated to make them fully functional.
@@ -62,31 +61,42 @@ To switch back to CMD mode, toggle pin 8 high and then low again.
 ```
     SF,1          //partial factory reset
     SS,C0000000   //set server services
-    SR,82000000   //central + UART flow control
+    SR,82480000   //central + UART flow control + enable authentication: Keyboard&Display
     R,1           //reset
 ``` 
 * Module 2: Peripheral
 ```
     SF,1          //partial factory reset
     SS,30000000   //set server services
-    SR,22000000   //Auto advertise (peripheral) + UART flow control
+    SR,02480000   //UART flow control + enable authentication: Keyboard&Display
     SB,0          //2400baud
+    SP,0          //minimum TX-Power
     R,1           //reset
+    A,1388        //start advertisement with interval time of 5000ms 
 ```
 Set baudrate of device talking to module 2 to 2400baud.  
-Remove pull-up on pin 7 (WAKE_SW) of module 2.  This will bring module 2 to Deep-Sleep.  Auto-advertizing still works in this mode.
+Remove pull-up on pin 7 (WAKE_SW) of module 2.  This will bring module 2 to Deep-Sleep.  Advertizing still works in this mode.
 * Module 1: Central
 ```
-   F
+   F                           // only works when not connected and bonded
      001EC01D03EA,0,RN03EA,180D|1809,-21
 ``` 
 Even connection and bonding is still possible when peripheral is in deep-sleep mode.
 * Module 1: Central
 ```
-   E,0,001EC01D03EA
+   E,0,001EC01D03EA            // only works when peripheral is advertizing
      Connected                                                                       
    B
-     AOK                                                                             
+     Peer Passcode:147139      // 30s timeout, after that connection will be closed
      Secured                                                                         
      Bonded  
+```
+When connecting to a device that has been bonded before, the connection will automatically be bonded again.  No need to execute `B,0`
+* Module 2: Peripheral
+```
+     Connected                                                                       
+     Passcode:
+   147139  
+     Secured                                                                
+     Bonded                                                                          
 ```
