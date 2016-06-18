@@ -8,7 +8,8 @@
 
 | Operating state  | Current consumption at 3.3V (FW: 1.20) | Current consumption at 3.3V (FW: 1.33)
 |---|---|---|
-| idle (no RF command or connection)  |  2.26mA |  |
+| idle (no RF command or connection), or starting up with WAKE_SW LOW  |  2.26mA | 2.42mA |
+| making WAKE_SW low after startup | | 89uA|
 | after executing "O" command (enter dormant state), SW-pin high  | 3.3uA  |  |
 | after disconnecting SW-pin (needs a 10k pull down)  |  1.1uA |  |
 
@@ -49,6 +50,7 @@ To switch back to CMD mode, toggle pin 8 high and then low again.
  * Controlled by WAKE_SW (needs a 10k pull down)
  * Advertising continues
  * RAM contents saved
+ * The status of the WAKE_SW pin is not read after reboot.  So to put the module into deep-sleep after reboot, make the WAKE_SW pin high, then force it low.
 * Dormant
  * No communication possible, consumes least power
  * Controlled by WAKE_HW
@@ -74,13 +76,14 @@ To switch back to CMD mode, toggle pin 8 high and then low again.
     A,1388        //start advertisement with interval time of 5000ms 
 ```
 Set baudrate of device talking to module 2 to 2400baud.  
-Remove pull-up on pin 7 (WAKE_SW) of module 2.  This will bring module 2 to Deep-Sleep.  Advertizing still works in this mode.
+Remove pull-up on pin 7 (WAKE_SW) of module 2.  This will bring module 2 to Deep-Sleep.  Advertizing still works when the peripheral is in deep-sleep mode.
 * Module 1: Central
 ```
    F                           // only works when not connected and bonded
      001EC01D03EA,0,RN03EA,180D|1809,-21
 ``` 
-Even connection and bonding is still possible when peripheral is in deep-sleep mode.
+Connection and bonding is not possible when peripheral is in deep sleep mode.
+You'll have to wake up the peripheral first before to continue.
 * Module 1: Central
 ```
    E,0,001EC01D03EA            // only works when peripheral is advertizing
