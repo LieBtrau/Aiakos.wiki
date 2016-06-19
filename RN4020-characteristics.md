@@ -9,14 +9,18 @@
 | Operating state  | Current consumption at 3.3V (FW: 1.20) | Current consumption at 3.3V (FW: 1.33)
 |---|---|---|
 | idle (no RF command or connection), or starting up with WAKE_SW LOW  |  2.26mA | 2.42mA |
-| making WAKE_SW low after startup | | 89uA|
+| making WAKE_SW low after startup (no pull up on UART_RX) | | 89uA|
+| making WAKE_SW low after startup (with pull up on UART_RX)| | 7uA|
 | after executing "O" command (enter dormant state), SW-pin high  | 3.3uA  |  |
 | after disconnecting SW-pin (needs a 10k pull down)  |  1.1uA |  |
 
 Current drops almost accordingly to dropping the voltage to 1.8V.  This won't be tested for now, because the RN4020 won't be powered on 1.8V because:
 * batteries with a clamp voltage in the range of 1.8V are uncommon
 * the LF-wake up circuitry needs at least 3V, adding a step-down for the RN4020 and/or MCU will not be very efficient.   
-* When using FTDI cables for communication, the TX-level of TTL-232R-3V3 cables is well above 3.3V.  It can go even up to 3.45V.  To measure current, pull out the TTL-232R-3V3 from the USB-port.
+* When using FTDI cables for communication, the TX-level of TTL-232R-3V3 cables is well above 3.3V.  It can go even up to 3.45V.  
+ * Pull up the UART_RX of the RN4020 with a 100K resistor.  Connect the anode of a schottkey diode to UART_RX.  Connect the cathode of the schottkey diode to the TX of the TTL-232R cable.
+ * Connect UART_TX of the RN4020 to the source of an BS170.  Connect the gate of the BS170 to VCC of the RN4020.  Connect the drain of the BS170 to the RX pin of the TTL-232R cable.
+* Currents in the uA range can be measured with a precision digital multimeter like the Fluke 8010A.  If you don't have one, you could use a 100ohm sense resistor in the VCC-line.
 
 # Firmware version
 The modules are delivered with firmware version 1.10.  They need to be updated to make them fully functional.
@@ -25,7 +29,7 @@ This can be done:
 * after PCB assembly, test points are needed, MCU-pins of key fob must be in HiZ state.
 
 The RN4020 is default working at 115200 baud, before trying to upgrade, make sure flow control is on and verify that it's working properly.
-Upgrading can be done by easily by [sending binary files using minicom](http://www.dannysung.com/wmain/linux/tips/sending-binary-files-via-minicom/).
+Upgrading can be done by easily by using the Windows tool from Microchip.  Before it could be done with Linux too ([sending binary files using minicom](http://www.dannysung.com/wmain/linux/tips/sending-binary-files-via-minicom/)).  
 
 #Setting up MLDP communication
     Central: SR,1A000000  
@@ -48,7 +52,7 @@ To switch back to CMD mode, toggle pin 8 high and then low again.
 * Deep sleep
  * UART communication at 2400bps still possible
  * Controlled by WAKE_SW (needs a 10k pull down)
- * Advertising continues
+ * Advertising continues, connection not possible
  * RAM contents saved
  * The status of the WAKE_SW pin is not read after reboot.  So to put the module into deep-sleep after reboot, make the WAKE_SW pin high, then force it low.
 * Dormant
