@@ -9,6 +9,8 @@
 | Operating state  | Current consumption at 3.3V (FW: 1.20) | Current consumption at 3.3V (FW: 1.33)
 |---|---|---|
 | idle (no RF command or connection), or starting up with WAKE_SW LOW  |  2.26mA | 2.42mA |
+| valid connection in active mode (default params)| | 2.96mA|
+| valid connection in deep sleep (default params)| | 1.16mA |
 | making WAKE_SW low after startup (no pull up on UART_RX) | | 89uA|
 | making WAKE_SW low after startup (with pull up on UART_RX)| | 7uA|
 | after executing "O" command (enter dormant state), SW-pin high  | 3.3uA  |  |
@@ -52,7 +54,7 @@ To switch back to CMD mode, toggle pin 8 high and then low again.
 * Deep sleep
  * UART communication at 2400bps still possible
  * Controlled by WAKE_SW (needs a 10k pull down)
- * Advertising continues, connection not possible
+ * Advertising continues, connection possible
  * RAM contents saved
  * The status of the WAKE_SW pin is not read after reboot.  So to put the module into deep-sleep after reboot, make the WAKE_SW pin high, then force it low.
 * Dormant
@@ -77,7 +79,7 @@ To switch back to CMD mode, toggle pin 8 high and then low again.
     SB,0          //2400baud
     SP,0          //minimum TX-Power
     R,1           //reset
-    A,1388        //start advertisement with interval time of 5000ms 
+    A,1388        //start advertisement with interval time of 5000ms.  Advertizing will be stopped when a valid connection is broken.
 ```
 Set baudrate of device talking to module 2 to 2400baud.  
 Remove pull-up on pin 7 (WAKE_SW) of module 2.  This will bring module 2 to Deep-Sleep.  Advertizing still works when the peripheral is in deep-sleep mode.
@@ -86,8 +88,7 @@ Remove pull-up on pin 7 (WAKE_SW) of module 2.  This will bring module 2 to Deep
    F                           // only works when not connected and bonded
      001EC01D03EA,0,RN03EA,180D|1809,-21
 ``` 
-Connection and bonding is not possible when peripheral is in deep sleep mode.
-You'll have to wake up the peripheral first before to continue.
+Connection and bonding is possible when peripheral is in deep sleep mode, but it must be advertizing.
 * Module 1: Central
 ```
    E,0,001EC01D03EA            // only works when peripheral is advertizing
