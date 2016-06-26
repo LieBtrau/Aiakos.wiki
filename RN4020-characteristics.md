@@ -11,6 +11,7 @@
 | idle (no RF command or connection), or starting up with WAKE_SW LOW  |  2.26mA | 2.42mA |
 | valid connection in active mode (default params)| | 2.96mA|
 | valid connection in deep sleep (default params)| | 1.16mA |
+| valid connection in deep sleep (1s interval) | | 8u between transmissions |
 | making WAKE_SW low after startup (no pull up on UART_RX) | | 89uA|
 | making WAKE_SW low after startup (with pull up on UART_RX)| | 7uA|
 | after executing "O" command (enter dormant state), SW-pin high  | 3.3uA  |  |
@@ -66,23 +67,31 @@ To switch back to CMD mode, toggle pin 8 high and then low again.
 #Module to module communication
 * Module 1: Central
 ```
-    SF,1          //partial factory reset
-    SS,C0000000   //set server services
-    SR,82480000   //central + UART flow control + enable authentication: Keyboard&Display
-    R,1           //reset
+    SF,1                 //partial factory reset
+    SS,C0000000          //set server services: Device Info (0x180A) + Battery Level (0x180F)
+    SR,82480000          //central + UART flow control + enable authentication: Keyboard&Display
+    //ST,0320,0001,03E8  //Interval 1s, Latency 1, Timeout 10s
+    R,1                  //reset
 ``` 
+A list of BLE services can be found [here](https://developer.bluetooth.org/gatt/services/Pages/ServicesHome.aspx).  Other services than device info and battery level are no longer supported starting from firmware 1.33.  They have to be created manually.  
+Immediate Alert Service (0x1802, Alert Level: write without response)
+Setting the interval to 1s saves a lot of power, but at the expense of great communication delays.  It takes about 22 seconds to make a connection.  In the application of the garage door remote, the standard (short) delays will be used to limit the communication delay.  Connections won't last long and so won't consume too much power.
+ 
 * Module 2: Peripheral
 ```
-    SF,1          //partial factory reset
-    SS,30000000   //set server services
-    SR,02480000   //UART flow control + enable authentication: Keyboard&Display
-    SB,0          //2400baud
-    SP,0          //minimum TX-Power
-    R,1           //reset
-    A,1388        //start advertisement with interval time of 5000ms.  Advertizing will be stopped when a valid connection is broken.
+    SF,1                 //partial factory reset
+    SS,C0000000          //set seorver services: Device Info (0x180A) + Battery Level (0x180F)
+    SR,02480000          //UART flw control + enable authentication: Keyboard&Display
+    SB,0                 //2400baud
+    SP,0                 //minimum TX-Power
+    //ST,0320,0001,03E8  //Interval 1s, Latency 1, Timeout 10s
+    PS,1802              //Create Immediate Alert Service (IAS)
+    PC,1802,04,01        //Set IAS to "write without response", 1byte maximum
+    R,1                  //reset
+    A,1388               //start advertisement with interval time of 5000ms.  
 ```
 Set baudrate of device talking to module 2 to 2400baud.  
-Remove pull-up on pin 7 (WAKE_SW) of module 2.  This will bring module 2 to Deep-Sleep.  Advertizing still works when the peripheral is in deep-sleep mode.
+Remove pull-up on pin 7 (WAKE_SW) of module 2.  This will bring module 2 to Deep-Sleep.  Advertizing still works when the peripheral is in deep-sleep mode.   Advertizing will be stopped when a valid connection is broken.  So advertizing must be restarted manually after the connection has been lost.
 * Module 1: Central
 ```
    F                           // only works when not connected and bonded
@@ -107,3 +116,20 @@ When connecting to a device that has been bonded before, the connection will aut
      Secured                                                                
      Bonded                                                                          
 ```
+* Module 1: Central
+```
+   LC                        //List client services (served by the peripheral)
+    180A                                                                            
+      2A25,000E,02                                                                  
+      2A27,0010,02                                                                  
+      2A26,0012,02                                                                  
+      2A28,0014,02                                                                  
+      2A29,0016,02                                                                  
+      2A24,0018,02                                                                  
+    1802                                                                            
+      1802,001B,04           //IAS                                                       
+    180F                                                                            
+      2A19,001E,02                                                                  
+      2A19,001F,10                                                                  
+    END                                                                             
+   CHW,001B,01               //write 0x01 to the IAS
