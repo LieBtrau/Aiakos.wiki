@@ -17,9 +17,7 @@
 | after executing "O" command (enter dormant state), SW-pin high  | 3.3uA  |  |
 | after disconnecting SW-pin (needs a 10k pull down)  |  1.1uA |  |
 
-Current drops almost accordingly to dropping the voltage to 1.8V.  This won't be tested for now, because the RN4020 won't be powered on 1.8V because:
-* batteries with a clamp voltage in the range of 1.8V are uncommon
-* the LF-wake up circuitry needs at least 3V, adding a step-down for the RN4020 and/or MCU will not be very efficient.   
+Current drops almost accordingly to dropping the voltage to 1.8V.  
 * When using FTDI cables for communication, the TX-level of TTL-232R-3V3 cables is well above 3.3V.  It can go even up to 3.45V.  
  * Pull up the UART_RX of the RN4020 with a 100K resistor.  Connect the anode of a schottkey diode to UART_RX.  Connect the cathode of the schottkey diode to the TX of the TTL-232R cable.
  * Connect UART_TX of the RN4020 to the source of an BS170.  Connect the gate of the BS170 to VCC of the RN4020.  Connect the drain of the BS170 to the RX pin of the TTL-232R cable.
@@ -132,4 +130,10 @@ When connecting to a device that has been bonded before, the connection will aut
       2A19,001E,02                                                                  
       2A19,001F,10                                                                  
     END                                                                             
-   CHW,001B,01               //write 0x01 to the IAS
+   CHW,001B,01               //write 0x01 to the IAS (using the handle)
+   CUWV,1802,01              //write 0x01 to the IAS (using the UUID) (eq. to previous command)
+```
+* Module 2: Peripheral
+```
+   WV,001B,01.  
+```
