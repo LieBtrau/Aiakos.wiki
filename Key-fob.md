@@ -23,8 +23,20 @@ The remote has a number of security features to prevent unauthorized access to t
 
 # Wake-up receiver
 To reduce power consumption, the use of sleep modes is needed.  The system should only be awake when communication is needed.  Two options are possible:
-* Polling mode: wake up at regular intervals and check if startup is needed.  In this case there would still be a lot of intervals when waking up was not needed.  The Bluetooth Low Energy standard is very suitable for this.  Many modules and chipsets are available (TI CC2540, NordicSemi, CSR, ...).  I played some time with the Microchip RN4020, but low power consumption is not a strength of this module.
+* Polling mode: wake up at regular intervals and check if startup is needed.  In this case there would still be a lot of intervals when waking up was not needed.  The Bluetooth Low Energy standard is very suitable for this.  Many modules and chipsets are available (TI CC2540, NordicSemi, CSR, ...).  
+The RN4020 from Microchip is a standalone BTLE-module with a UART interface.  No BT-stack data is needed on the host processor.  It's also relatively easy to solder by hand.
+ * Power consumption can be kept low if the module is kept in deep sleep constantly.  All BT-communication works in this mode, but the UART baudrate is limited to 2400baud.
+ * If the advertisement interval is set to 1-2 seconds, the module will not consume power and still it accepts connections within a matter of seconds.
+ * As the BTLE will only be used to wake up the key fob, it will not be in active ("high" power) mode for a long time.
+ * The RN4020 has a GPIO that becomes high when there's a BTLE-connection.  It can be used to wake up the host processor from power down mode.
+ * The RN4020 can support the "Find Me Profile" so that the key fob can easily be found.
+ * The RN4020 supports authentication, so that only the bounded peer can wake up the key fob, if desired.
 * Interrupt mode is another option.  The detection of an LF-field wakes up the module.  A [3D LF wakeup receiver](LF section) can be used.  This method is widely used in automotive industries.  A constant power consumption as low as 10µW can be achieved.
+ * Power consumption in key fob will be smaller than BTLE.
+ * Wake up from sleep will be faster than BTLE.
+ * Consumes a lot of power on TX-side to generate the LF-field.
+ * Relatively simple hardware without extras.
+ * Takes more PCB space, certainly on the TX-side.
 
 # Battery
 ## Supply voltage
