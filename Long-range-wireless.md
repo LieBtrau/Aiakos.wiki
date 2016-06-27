@@ -4,7 +4,7 @@ Modules in three different ISM bands have been investigated:
 * [868MHz Modules](868MHz Modules)
 * [434MHz Modules](434MHz Modules)
 
-Well I guess some of these modules have enough range.  If it isn't enough for you, you could use LoRa-modules instead.  They're not too expensive will give you plenty (>1km?) of range.
+Well I guess some of these modules have enough range.  If it isn't enough for you, you could use LoRa-modules instead.  They're not too expensive and will give you plenty (>1km?) of range.
 
 There are also Arduino compatible devices that can be equipped with a wireless module:
 * [Moteino](http://lowpowerlab.com/moteino/#specs)
