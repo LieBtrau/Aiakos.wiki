@@ -16,4 +16,4 @@ ProTrinket has several advantages with respect to Arduino Pro Mini, Arduino Micr
 > arduino --upload --board adafruit:avr:protrinket3 --pref target_package=adafruit --pref build.path=/home/ctack/build --pref target_platform=avr --pref board=protrinket3 /home/ctack/git/arduino-as3933/examples/test1/test1.ino --pref programmer=arduino:usbtinyisp --verbose
 
 ##Uploading code using FTDI-connection and Arduino toolchain
-> arduino --port /dev/ttyUSB0 --upload --board adafruit:avr:protrinket3ftdi --pref target_package=adafruit --pref build.path=/home/ctack/build --pref target_platform=avr --pref board=protrinket3ftdi --pref programmer=arduino:avrispmkii /home/ctack/git/arduino-as3933/examples/test1/test1.ino  --verbose
+> arduino --upload --board adafruit:avr:protrinket3ftdi --pref target_package=adafruit --pref build.path=/home/ctack/build --pref target_platform=avr --pref board=protrinket3ftdi  /home/ctack/git/Aiakos/Nucleo/Nucleo.ino --port /dev/ttyUSB0 --verbose
