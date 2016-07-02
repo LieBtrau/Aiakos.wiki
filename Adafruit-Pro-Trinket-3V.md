@@ -13,6 +13,7 @@ ProTrinket has several advantages with respect to Arduino Pro Mini, Arduino Micr
 
 #Command line
 ##Uploading code using USB-connection and Arduino toolchain
+USB Connection can only be used for programming, not for serial debug output.
 > arduino --upload --board adafruit:avr:protrinket3 --pref target_package=adafruit --pref build.path=/home/ctack/build --pref target_platform=avr --pref board=protrinket3 /home/ctack/git/arduino-as3933/examples/test1/test1.ino --pref programmer=arduino:usbtinyisp --verbose
 
 ##Uploading code using FTDI-connection and Arduino toolchain
