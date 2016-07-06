@@ -3,10 +3,10 @@
 Following connections made from TTL-232R-3V3-WE to communicate with RN4020.
 The TTL-232R-3V3-WE must be in its factory state, so don't write the EEPROM to invert RTS or CTS signals.
 
-* _232R.Red_ to 5V to 3V3 converter to RN4020.P23
+* _232R.Red_  3V3 of converter to RN4020.P23
 * _232R.Black_ to RN4020.P1 and RN4020.P24
-* _232R.Orange_ to RN4020.P6
 * _232R.Yellow_ to RN4020.P5
+* _232R.Orange_ to RN4020.P6
 * RN4020.P7 (SW_WAKE) connected to 3V3
 * Flow control lines:
  * _232R.Green_ to RN4020.14 (CTS-input of RN4020) low level to allow data to come into the RN4020.  
