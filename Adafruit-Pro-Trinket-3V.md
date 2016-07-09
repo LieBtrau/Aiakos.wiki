@@ -16,5 +16,10 @@ ProTrinket has several advantages with respect to Arduino Pro Mini, Arduino Micr
 USB Connection can only be used for programming, not for serial debug output.
 > arduino --upload --board adafruit:avr:protrinket3 --pref target_package=adafruit --pref build.path=/home/ctack/build --pref target_platform=avr --pref board=protrinket3 /home/ctack/git/arduino-as3933/examples/test1/test1.ino --pref programmer=arduino:usbtinyisp --verbose
 
+Capture the avrdude command line and use it as the "run" configuration in QtCreator.  This avoids the annoying "recompile" when executing the "arduino --upload" command.
+
 ##Uploading code using FTDI-connection and Arduino toolchain
+Run the following command:
 > arduino --upload --board adafruit:avr:protrinket3ftdi --pref target_package=adafruit --pref build.path=/home/ctack/build --pref target_platform=avr --pref board=protrinket3ftdi  /home/ctack/git/Aiakos/Nucleo/Nucleo.ino --port /dev/ttyUSB0 --verbose
+
+Capture the avrdude command line and use it as the "run" configuration in QtCreator.  This avoids the annoying "recompile" when executing the "arduino --upload" command.
