@@ -72,13 +72,14 @@ To switch back to CMD mode, toggle pin 8 high and then low again.
     R,1                  //reset
 ``` 
 A list of BLE services can be found [here](https://developer.bluetooth.org/gatt/services/Pages/ServicesHome.aspx).  Other services than device info and battery level are no longer supported starting from firmware 1.33.  They have to be created manually.  
-Immediate Alert Service (0x1802, Alert Level: write without response)
+* Immediate Alert Service (0x1802, Alert Level: write without response)  
+
 Setting the interval to 1s saves a lot of power, but at the expense of great communication delays.  It takes about 22 seconds to make a connection.  In the application of the garage door remote, the standard (short) delays will be used to limit the communication delay.  Connections won't last long and so won't consume too much power.
  
 * Module 2: Peripheral
 ```
     SF,1                 //partial factory reset
-    SS,C0000000          //set seorver services: Device Info (0x180A) + Battery Level (0x180F)
+    SS,C0000000          //set server services: Device Info (0x180A) + Battery Level (0x180F)
     SR,02480000          //UART flw control + enable authentication: Keyboard&Display
     SB,0                 //2400baud
     SP,0                 //minimum TX-Power
@@ -92,7 +93,7 @@ Set baudrate of device talking to module 2 to 2400baud.
 Remove pull-up on pin 7 (WAKE_SW) of module 2.  This will bring module 2 to Deep-Sleep.  Advertizing still works when the peripheral is in deep-sleep mode.   Advertizing will be stopped when a valid connection is broken.  So advertizing must be restarted manually after the connection has been lost.
 * Module 1: Central
 ```
-   F                           // only works when not connected and bonded
+   F                           // only works when not connected
      001EC01D03EA,0,RN03EA,180D|1809,-21
 ``` 
 Connection and bonding is possible when peripheral is in deep sleep mode, but it must be advertizing.
@@ -131,7 +132,7 @@ When connecting to a device that has been bonded before, the connection will aut
       2A19,001F,10                                                                  
     END                                                                             
    CHW,001B,01               //write 0x01 to the IAS (using the handle)
-   CUWV,1802,01              //write 0x01 to the IAS (using the UUID) (eq. to previous command)
+   CUWV,1802,01              //write 0x01 to the IAS (using the UUID) (equivalent to previous command)
 ```
 * Module 2: Peripheral
 ```
