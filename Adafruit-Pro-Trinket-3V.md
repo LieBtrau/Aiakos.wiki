@@ -13,13 +13,19 @@ ProTrinket has several advantages with respect to Arduino Pro Mini, Arduino Micr
 
 #Command line
 ##Uploading code using USB-connection and Arduino toolchain
-USB Connection can only be used for programming, not for serial debug output.
+USB Connection can only be used for programming, not for serial debug output.  
+Don't forget to push the reset button before programming.  
+Example:  
 > arduino --upload --board adafruit:avr:protrinket3 --pref target_package=adafruit --pref build.path=/home/ctack/build --pref target_platform=avr --pref board=protrinket3 /home/ctack/git/arduino-as3933/examples/test1/test1.ino --pref programmer=arduino:usbtinyisp --verbose
 
-Capture the avrdude command line and use it as the "run" configuration in QtCreator.  This avoids the annoying "recompile" when executing the "arduino --upload" command.
+Capture the avrdude command line and use it as the "run" configuration in QtCreator.  This avoids the annoying "recompile" when executing the "arduino --upload" command.  
+Example:  
+> avrdude -C/home/ctack/Downloads/arduino-1.6.9/hardware/tools/avr/etc/avrdude.conf -v -patmega328p -cusbtiny -Uflash:w:/home/ctack/build/test1.ino.hex:i 
 
 ##Uploading code using FTDI-connection and Arduino toolchain
-Run the following command:
+Example:  
 > arduino --upload --board adafruit:avr:protrinket3ftdi --pref target_package=adafruit --pref build.path=/home/ctack/build --pref target_platform=avr --pref board=protrinket3ftdi  /home/ctack/git/Aiakos/Nucleo/Nucleo.ino --port /dev/ttyUSB0 --verbose
 
-Capture the avrdude command line and use it as the "run" configuration in QtCreator.  This avoids the annoying "recompile" when executing the "arduino --upload" command.
+Capture the avrdude command line and use it as the "run" configuration in QtCreator.  This avoids the annoying "recompile" when executing the "arduino --upload" command.  
+Example:  
+> avrdude -C/home/ctack/Downloads/arduino-1.6.9/hardware/tools/avr/etc/avrdude.conf -v -patmega328p -carduino -P/dev/ttyUSB1 -b115200 -D -Uflash:w:/home/ctack/build/Nucleo.ino.hex:i 
