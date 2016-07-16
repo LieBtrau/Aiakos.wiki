@@ -29,3 +29,7 @@ Example:
 Capture the avrdude command line and use it as the "run" configuration in QtCreator.  This avoids the annoying "recompile" when executing the "arduino --upload" command.  
 Example:  
 > avrdude -C/home/ctack/Downloads/arduino-1.6.9/hardware/tools/avr/etc/avrdude.conf -v -patmega328p -carduino -P/dev/ttyUSB1 -b115200 -D -Uflash:w:/home/ctack/build/Nucleo.ino.hex:i 
+
+#Library compatibility
+## SoftwareSerial
+Works at 115200baud.  Remember that data can not be sent and received at the same time.  So making a loopback connection from RX to TX in order to test communication will not work.
