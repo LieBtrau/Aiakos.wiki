@@ -142,3 +142,6 @@ When connecting to a device that has been bonded before, the connection will aut
 # Reset
 The RN4020 doesn't have a hardware reset pin.  The module can be reset by powering its power.  The implementation can be done with a PMOS (e.g. DMP2035), with the source connected to 3V3 and a 10uF capacitor nearby.  The drain is connected to the VCC of the module and has a 100nF capacitor nearby.
 The problem with this circuit is that the VCC drops very slowly when not powered.  A better option is to use power the module through a push-pull circuit (e.g. BC857 with BC847).
+
+# UART
+When connecting this module to an Arduino, don't connect it to the "Serial" port that is used for firmware upload.  The ProTrinket 3V runs a serial bootloader after reset.  That one gets confused when the RN4020 starts sending UART data after startup.  It results in unreliable wakeup from reset.
