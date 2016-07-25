@@ -6,6 +6,10 @@ ProTrinket has several advantages with respect to Arduino Pro Mini, Arduino Micr
 4. One side PBA, so can be soldered onto a baseboard  
 5. Same ATMEGA328P as on Arduino Uno  
 6. < $10  
+It also has some drawbacks:  
+1. It works on 12MHz, not 16MHz.  
+2. Serial communication on 115200baud doesn't work reliable (with the RN4020)  
+3. It can take several reset pushes to get into the USB-bootloader mode.  Adafruit suggests a bootloader upgrade.  
 
 # Pinout
 [Adafruit website](https://learn.adafruit.com/introducing-pro-trinket/pinouts)  
