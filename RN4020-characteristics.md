@@ -95,6 +95,7 @@ Remove pull-up on pin 7 (WAKE_SW) of module 2.  This will bring module 2 to Deep
 ```
    F                           // only works when not connected
      001EC01D03EA,0,RN03EA,180D|1809,-21
+   X                           // stop inquiry process / scanning for devices
 ``` 
 Connection and bonding is possible when peripheral is in deep sleep mode, but it must be advertizing.
 * Module 1: Central
