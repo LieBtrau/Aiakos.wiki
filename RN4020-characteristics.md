@@ -127,7 +127,7 @@ When connecting to a device that has been bonded before, the connection will aut
       2A29,0016,02                                                                  
       2A24,0018,02                                                                  
     1802                                                                            
-      1802,001B,04           //IAS                                                       
+      2A06,001B,04           //IAS                                                       
     180F                                                                            
       2A19,001E,02                                                                  
       2A19,001F,10                                                                  
