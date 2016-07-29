@@ -85,7 +85,7 @@ Setting the interval to 1s saves a lot of power, but at the expense of great com
     SP,0                 //minimum TX-Power
     //ST,0320,0001,03E8  //Interval 1s, Latency 1, Timeout 10s
     PS,1802              //Create Immediate Alert Service (IAS)
-    PC,1802,04,01        //Set IAS to "write without response", 1byte maximum
+    PC,2A06,04,01        //Set "Alert Level" characteristic of the IAS to "write without response", 1byte maximum
     R,1                  //reset
     A,1388               //start advertisement with interval time of 5000ms.  
 ```
