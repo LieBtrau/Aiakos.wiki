@@ -118,7 +118,7 @@ When connecting to a device that has been bonded before, the connection will aut
 ```
 * Module 1: Central
 ```
-   LC                        //List client services (served by the peripheral)
+   LC                        //List client services (served by the remote device = the peripheral in this case)
     180A                                                                            
       2A25,000E,02                                                                  
       2A27,0010,02                                                                  
