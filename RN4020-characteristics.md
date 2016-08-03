@@ -80,7 +80,7 @@ Setting the interval to 1s saves a lot of power, but at the expense of great com
 ```
     SF,1                 //partial factory reset
     SS,C0000000          //set server services: Device Info (0x180A) + Battery Level (0x180F)
-    SR,02480000          //UART flw control + enable authentication: Keyboard&Display
+    SR,02480000          //UART flow control + enable authentication: Keyboard&Display
     SB,0                 //2400baud
     SP,0                 //minimum TX-Power
     //ST,0320,0001,03E8  //Interval 1s, Latency 1, Timeout 10s
@@ -146,3 +146,27 @@ The problem with this circuit is that the VCC drops very slowly when not powered
 
 # UART
 When connecting this module to an Arduino, don't connect it to the "Serial" port that is used for firmware upload.  The ProTrinket 3V runs a serial bootloader after reset.  That one gets confused when the RN4020 starts sending UART data after startup.  It results in unreliable wakeup from reset.
+
+# Characteristics
+* Private characteristics are not overwritable.  You have to send the "PZ" command to clear the private characteristics.  Then you can create them again.
+* The UART output is not reliable for checking contents of characteristics.  There's no check on the characteristic length.  The UART simply outputs what the client has sent.
+LS-command on peripheral:  
+```
+F1A879125950479CA5E5B6CC81CD0502                                                
+  855B193883E2488980B7AE58FCD0E6CA,001B,04,05                                   
+END
+```
+SHR,001B on peripheral: Remark that the data length is 5 bytes.  More bytes are output on the UART, but they
+remain zero.  
+```                                 
+12345678910000
+```
+Client (the central): The central updates the characteristic with an illegally long value.  11 bytes would be written instead of 5.  The UART on the peripheral outputs it without problems:   
+```                                                             
+WV,001B,0011223344556677889911.                                                 
+```
+Doing "SHR,001B" on peripheral again: only 5 bytes seem to have been written to the characteristic, but the 11 bytes are printed.  
+```                                                             
+0011223344000000000000                                                          
+```
+* Authentication / encryption:  If you choose both, then none of them will be active.  You have choose between authentication or encryption. See also [RN4020 forum](http://www.microchip.com/forums/m850164.aspx).  Read also the [Guide to Bluetooth Security](http://csrc.nist.gov/publications/nistpubs/800-121-rev1/sp800-121_rev1.pdf) for more in-depth information.
