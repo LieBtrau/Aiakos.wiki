@@ -149,6 +149,7 @@ When connecting this module to an Arduino, don't connect it to the "Serial" port
 
 # Characteristics
 * Private characteristics are not overwritable.  You have to send the "PZ" command to clear the private characteristics.  Then you can create them again.
+* The handle of the (private) characteristic will change when you add a characteristic.  So only query the handles once you've got created all characteristics and have rebooted.
 * The UART output is not reliable for checking contents of characteristics.  There's no check on the characteristic length.  The UART simply outputs what the client has sent.
 LS-command on peripheral:  
 ```
