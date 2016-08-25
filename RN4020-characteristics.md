@@ -94,7 +94,8 @@ Remove pull-up on pin 7 (WAKE_SW) of module 2.  This will bring module 2 to Deep
 * Module 1: Central
 ```
    F                           // only works when not connected
-     001EC01D03EA,0,RN03EA,180D|1809,-21
+     001EC01D03EA,0,RN03EA,180D|1809,-21   //only undirected advertisements are shown here.
+   //If a module thinks it's bonded (and not connected), it will not be shown in the list
    X                           // stop inquiry process / scanning for devices
 ``` 
 Connection and bonding is possible when peripheral is in deep sleep mode, but it must be advertizing.
@@ -112,7 +113,7 @@ When connecting to a device that has been bonded before, the connection will aut
 ```
      Connected                                                                       
      Passcode:
-   147139  
+   147139  //when a wrong passcode is entered, you won't notice this on the peer.  If you want to try another passcode, you'll get an "ERR".  So there's only one chance.  On the Central side, there's no message if a wrong passcode is entered.
      Secured                                                                
      Bonded                                                                          
 ```
@@ -149,8 +150,8 @@ When connecting this module to an Arduino, don't connect it to the "Serial" port
 
 # Characteristics
 * Private characteristics are not overwritable.  You have to send the "PZ" command to clear the private characteristics.  Then you can create them again.
-* The handle of the (private) characteristic will change when you add a characteristic.  So only query the handles once you've got created all characteristics and have rebooted.
-* The UART output is not reliable for checking contents of characteristics.  There's no check on the characteristic length.  The UART simply outputs what the client has sent.
+* The handle of the (private) characteristic will change when you add a characteristic.  So only query the handles once you've created all characteristics and have rebooted.
+* The UART "event" output is not reliable for checking contents of characteristics.  There's no check on the characteristic length.  The UART simply outputs what the client has sent.
 LS-command on peripheral:  
 ```
 F1A879125950479CA5E5B6CC81CD0502                                                
