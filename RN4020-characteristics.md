@@ -172,3 +172,15 @@ Doing "SHR,001B" on peripheral again: only 5 bytes seem to have been written to 
 0011223344000000000000                                                          
 ```
 * Authentication / encryption:  If you choose both, then none of them will be active.  You have choose between authentication or encryption. See also [RN4020 forum](http://www.microchip.com/forums/m850164.aspx).  Read also the [Guide to Bluetooth Security](http://csrc.nist.gov/publications/nistpubs/800-121-rev1/sp800-121_rev1.pdf) for more in-depth information.
+ 
+# Bonding
+* It's possible to create a situation between a peripheral and a central that after a breaking an existing bond, the peripheral still thinks it's bonded (and so only sends directed advertisements), while the central is unbonded and expects undirected advertisements.  Do as follows:  
+ * Connect peripheral and central and bond them
+ * Disconnect 
+ * Unbond the central
+ * Connect again.  Show bonding info using "Q,1".  The central will return "No Bonding".  The peripheral will return the MAC-address of the central.  
+The bonding can be forced by executing a "b" command.  This should always be done when reconnecting with devices that have previously been bonded.  
+* Remark that unbonding is a local operation.  Even if there's an existing connection, the peer will not be notified that the bonding has been broken.
+* When the central breaks the bond, the peripheral can rebond by executing the "b" command.  A peer passcode needs to be filled in.  The central will get a "Bonded" message on the UART.  The peripheral will not be notified at all.  After sending the passcode, it should check bonding by executing "q,1".
+* When the peripheral breaks the bond, the central can **not** rebond by executing the "b" command. Upon trying to rebond, the connection will be closed.
+* When bonded, the "b" command will return "AOK" on central as well as on peripheral.  This is the only way to be sure that the current connection is bonded.
