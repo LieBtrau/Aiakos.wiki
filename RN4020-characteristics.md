@@ -174,7 +174,7 @@ Doing "SHR,001B" on peripheral again: only 5 bytes seem to have been written to 
 * Authentication / encryption:  If you choose both, then none of them will be active.  You have choose between authentication or encryption. See also [RN4020 forum](http://www.microchip.com/forums/m850164.aspx).  Read also the [Guide to Bluetooth Security](http://csrc.nist.gov/publications/nistpubs/800-121-rev1/sp800-121_rev1.pdf) for more in-depth information.
  
 # Bonding
-* It's possible to create a situation between a peripheral and a central that after a breaking an existing bond, the peripheral still thinks it's bonded (and so only sends directed advertisements), while the central is unbonded and expects undirected advertisements.  Do as follows:  
+* It's possible to create a situation between a peripheral and a central in which after breaking an existing bond by the central, the peripheral still thinks it's bonded (and so only sends directed advertisements), while the central is unbonded and expects undirected advertisements.  Do as follows:  
  * Connect peripheral and central and bond them
  * Disconnect 
  * Unbond the central
