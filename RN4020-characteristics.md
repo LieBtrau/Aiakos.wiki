@@ -79,8 +79,9 @@ Setting the interval to 1s saves a lot of power, but at the expense of great com
 * Module 2: Peripheral
 ```
     SF,1                 //partial factory reset
-    SS,C0000000          //set server services: Device Info (0x180A) + Battery Level (0x180F)
-    SR,02480000          //UART flow control + enable authentication: Keyboard&Display
+    SS,C0000001          //set server services: Device Info (0x180A) + Battery Level (0x180F) + private services
+    SR,00480000          //enable authentication: Keyboard&Display
+    //SR,20480000        //+auto advertisement
     SB,0                 //2400baud
     SP,0                 //minimum TX-Power
     //ST,0320,0001,03E8  //Interval 1s, Latency 1, Timeout 10s
