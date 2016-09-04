@@ -84,6 +84,8 @@ Setting the interval to 1s saves a lot of power, but at the expense of great com
     SB,0                 //2400baud
     SP,0                 //minimum TX-Power
     //ST,0320,0001,03E8  //Interval 1s, Latency 1, Timeout 10s
+    PS,F1A879125950479CA5E5B6CC81CD0502                                                
+    PC,855B193883E2488980B7AE58FCD0E6CA,04,05,10                                   
     PS,1802              //Create Immediate Alert Service (IAS)
     PC,2A06,04,01        //Set "Alert Level" characteristic of the IAS to "write without response", 1byte maximum
     R,1                  //reset
