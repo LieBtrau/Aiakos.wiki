@@ -66,3 +66,7 @@ The QtCreator BareMetal setup is different for this nucleo board.  Use "usr/shar
 [Screenshot of Kit setup (top)](https://drive.google.com/open?id=0B5_mAlpV8IjvMDZ2UEN1MnJKZXM)  
 [Screenshot of Kit setup (bot)](https://drive.google.com/open?id=0B5_mAlpV8IjvbTR6YzhMOUt3eFE)  
 [Screenshot of Run Settings](https://drive.google.com/open?id=0B5_mAlpV8IjveDdES09GbzBKaEE)  
+
+## Other
+* [PlatformIO](http://platformio.org/)
+* [System Workbench for SMT32](http://www.st.com/en/development-tools/sw4stm32.html)
