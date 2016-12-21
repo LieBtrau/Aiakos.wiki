@@ -111,7 +111,8 @@ Connection and bonding is possible when peripheral is in deep sleep mode, but it
      Secured                                                                         
      Bonded  
 ```
-When connecting to a device that has been bonded before, the connection will automatically be bonded again.  No need to execute `B,0`
+When connecting to a device that has been bonded before, the connection will automatically be bonded again.  Note that it will not automatically be secured.  You'll need to execute 'b' for that.  See the paragraph on bonding.
+
 * Module 2: Peripheral
 ```
      Connected                                                                       
