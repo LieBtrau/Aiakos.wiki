@@ -145,7 +145,7 @@ When connecting to a device that has been bonded before, the connection will aut
 ```
 
 # Reset
-The RN4020 doesn't have a hardware reset pin.  The module can be reset by powering its power.  The implementation can be done with a PMOS (e.g. DMP2035), with the source connected to 3V3 and a 10uF capacitor nearby.  The drain is connected to the VCC of the module and has a 100nF capacitor nearby.
+The RN4020 doesn't have a hardware reset pin.  The module can be reset by disabling its power.  The implementation can be done with a PMOS (e.g. DMP2035), with the source connected to 3V3 and a 10uF capacitor nearby.  The drain is connected to the VCC of the module and has a 100nF capacitor nearby.
 The problem with this circuit is that the VCC drops very slowly when not powered.  A better option is to use power the module through a push-pull circuit (e.g. BC857 with BC847).
 
 # UART
