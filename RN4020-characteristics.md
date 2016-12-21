@@ -193,7 +193,7 @@ Doing "SHR,001B" on peripheral again: only 5 bytes seem to have been written to 
    * The central will return "No Bonding".
     * The peripheral will return the MAC-address of the central, mistakingly thinking it's still bonded to the central.  
  * The bonding must be forced by executing a "b" command.  This should always be done when reconnecting with devices that have previously been bonded.  
- * The central will display the password, the peripheral will receive the password from its keyboard.
+ * Whoever started the bonding process, the central will display the password, the peripheral will receive the password on its keyboard.
 * If the central has been powered off, bonding will require a passcode again.  Repowering the peripheral doesn't require a new passcode when rebonding.
 * Remark that unbonding is a local operation.  Even if there's an existing connection, the peer will not be notified that the bonding has been broken.
 * When the central breaks the bond, the peripheral can rebond by executing the "b" command.  A peer passcode needs to be filled in.  The central will get a "Bonded" message on the UART.  The peripheral will not be notified at all.  After sending the passcode, it should check bonding by executing "q,1".
