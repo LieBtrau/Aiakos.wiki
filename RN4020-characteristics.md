@@ -176,7 +176,12 @@ Doing "SHR,001B" on peripheral again: only 5 bytes seem to have been written to 
 0011223344000000000000                                                          
 ```
 * Authentication / encryption:  If you choose both, then none of them will be active.  You have choose between authentication or encryption. See also [RN4020 forum](http://www.microchip.com/forums/m850164.aspx).  Read also the [Guide to Bluetooth Security](http://csrc.nist.gov/publications/nistpubs/800-121-rev1/sp800-121_rev1.pdf) for more in-depth information.
- 
+
+# Connecting
+* Connections can only be made to peers that are advertizing.  It doesn't matter if it's a peripheral or a central.
+* Advertizing must be disabled before a device can connect to a peer device.
+* A device can make a connection to its own.  'AOK' is returned, but there's no valid connection.
+
 # Bonding
 * It's possible to create a situation between a peripheral and a central in which after breaking an existing bond by the central, the peripheral still thinks it's bonded (and so only sends directed advertisements), while the central is unbonded and expects undirected advertisements.  Do as follows:  
  * Connect peripheral and central and bond them
@@ -184,11 +189,14 @@ Doing "SHR,001B" on peripheral again: only 5 bytes seem to have been written to 
  * Unbond the central
  * Connect again.  
  * Show bonding info using "Q,1".  
+   * It shows to which peer the device is bonded (even when there's no valid connection).
    * The central will return "No Bonding".
     * The peripheral will return the MAC-address of the central, mistakingly thinking it's still bonded to the central.  
  * The bonding must be forced by executing a "b" command.  This should always be done when reconnecting with devices that have previously been bonded.  
+ * The central will display the password, the peripheral will receive the password from its keyboard.
 * If the central has been powered off, bonding will require a passcode again.  Repowering the peripheral doesn't require a new passcode when rebonding.
 * Remark that unbonding is a local operation.  Even if there's an existing connection, the peer will not be notified that the bonding has been broken.
 * When the central breaks the bond, the peripheral can rebond by executing the "b" command.  A peer passcode needs to be filled in.  The central will get a "Bonded" message on the UART.  The peripheral will not be notified at all.  After sending the passcode, it should check bonding by executing "q,1".
 * When the peripheral breaks the bond, the central can **not** rebond by executing the "b" command. Upon trying to rebond, the connection will be closed.
-* When bonded, the "b" command will return "AOK" on central as well as on peripheral.  This is the only way to be sure that the current connection is bonded.
+* When bonded, the "b" command will return "AOK" on central as well as on peripheral.  This however, doesn't ensure bonding.  Execute "b" again! This is the only way to be sure that the current connection is bonded.
+* When there's an existing bond between devices.  When peripheral and central roles are switched upon next connection, then passcodes must be exchanged again when bonding.
