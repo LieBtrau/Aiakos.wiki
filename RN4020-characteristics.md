@@ -146,8 +146,7 @@ When connecting to a device that has been bonded before, the connection will aut
 ```
 
 # Reset
-The RN4020 doesn't have a hardware reset pin.  The module can be reset by disabling its power.  The implementation can be done with a PMOS (e.g. DMP2035), with the source connected to 3V3 and a 10uF capacitor nearby.  The drain is connected to the VCC of the module and has a 100nF capacitor nearby.
-The problem with this circuit is that the VCC drops very slowly when not powered.  A better option is to use power the module through a push-pull circuit (e.g. BC857 with BC847).
+The RN4020 doesn't have a hardware reset pin.  The module can be reset by disabling its power.   See the [schematic of the improved BLE2 click board](https://drive.google.com/open?id=0B5_mAlpV8IjvNDhhZ1VFa0pTalE).
 
 # UART
 When connecting this module to an Arduino, don't connect it to the "Serial" port that is used for firmware upload.  The ProTrinket 3V runs a serial bootloader after reset.  That one gets confused when the RN4020 starts sending UART data after startup.  It results in unreliable wakeup from reset.
@@ -177,12 +176,16 @@ Doing "SHR,001B" on peripheral again: only 5 bytes seem to have been written to 
 ```
 * Authentication / encryption:  If you choose both, then none of them will be active.  You have choose between authentication or encryption. See also [RN4020 forum](http://www.microchip.com/forums/m850164.aspx).  Read also the [Guide to Bluetooth Security](http://csrc.nist.gov/publications/nistpubs/800-121-rev1/sp800-121_rev1.pdf) for more in-depth information.
 
-# Connecting
-* Connections can only be made to peers that are advertizing.  It doesn't matter if it's a peripheral or a central.
-* Advertizing must be disabled before a device can connect to a peer device.
+# Scanning for devices: "F"
+* Devices that "think" they are bonded (i.e. they return a MAC-address when queried with "Q,1") will not send undirected advertisements and hence are undetectable with a scan.
+* The device that executes the scan should be unbonded, because it will not return the MAC address of the peer device it has been bonded to, even if that peer device itself is unbonded and is sending undirected advertisements.
+
+# Connecting: "E"
+* Connections can only be made to peers that are advertising.  It doesn't matter if it's a peripheral or a central.
+* Advertising must be disabled before a device can connect to a peer device.
 * A device can make a connection to its own.  'AOK' is returned, but there's no valid connection.
 
-# Bonding
+# Bonding: "B"
 * It's possible to create a situation between a peripheral and a central in which after breaking an existing bond by the central, the peripheral still thinks it's bonded (and so only sends directed advertisements), while the central is unbonded and expects undirected advertisements.  Do as follows:  
  * Connect peripheral and central and bond them
  * Disconnect 
