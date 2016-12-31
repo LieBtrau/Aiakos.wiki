@@ -30,7 +30,7 @@ This can be done:
 * after PCB assembly, test points are needed, MCU-pins of key fob must be in HiZ state.
 
 The RN4020 is default working at 115200 baud, before trying to upgrade, make sure flow control is on and verify that it's working properly.
-Upgrading can be done by easily by using the Windows tool from Microchip.  Before it could be done with Linux too ([sending binary files using minicom](http://www.dannysung.com/wmain/linux/tips/sending-binary-files-via-minicom/)).  
+Upgrading can be done easily by using the Windows tool from Microchip.  Before it could be done with Linux too ([sending binary files using minicom](http://www.dannysung.com/wmain/linux/tips/sending-binary-files-via-minicom/)).  
 
 #Setting up MLDP communication
     Central: SR,1A000000  
@@ -177,11 +177,11 @@ Doing "SHR,001B" on peripheral again: only 5 bytes seem to have been written to 
 * Authentication / encryption:  If you choose both, then none of them will be active.  You have choose between authentication or encryption. See also [RN4020 forum](http://www.microchip.com/forums/m850164.aspx).  Read also the [Guide to Bluetooth Security](http://csrc.nist.gov/publications/nistpubs/800-121-rev1/sp800-121_rev1.pdf) for more in-depth information.
 
 # Scanning for devices: "F"
-* Devices that "think" they are bonded (i.e. they return a MAC-address when queried with "Q,1") will not send undirected advertisements and hence are undetectable with a scan.
+* Devices that "think" they are bonded (i.e. they return a MAC-address when queried with "Q,1") will not send undirected advertisements and hence can't be detected with a scan.
 * The device that executes the scan should be unbonded, because it will not return the MAC address of the peer device it has been bonded to, even if that peer device itself is unbonded and is sending undirected advertisements.
 
 # Connecting: "E"
-* Connections can only be made to peers that are advertising.  It doesn't matter if it's a peripheral or a central.
+* Connections can only be made to peers that are advertising, either directed or undirected.
 * Advertising must be disabled before a device can connect to a peer device.
 * A device can make a connection to its own.  'AOK' is returned, but there's no valid connection.
 
