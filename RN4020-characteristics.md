@@ -178,7 +178,9 @@ Doing "SHR,001B" on peripheral again: only 5 bytes seem to have been written to 
 
 # Scanning for devices: "F"
 * Devices that "think" they are bonded (i.e. they return a MAC-address when queried with "Q,1") will not send undirected advertisements and hence can't be detected with a scan.
-* The device that executes the scan should be unbonded, because it will not return the MAC address of the peer device it has been bonded to, even if that peer device itself is unbonded and is sending undirected advertisements.
+* The device that executes the scan should be unbonded, because it will not return the MAC address of the peer device it has been bonded to, even if that peer device itself is unbonded and is sending undirected advertisements.  
+
+Conclusion: Too see all devices, the central must be unbonded.  The peripherals must be unbonded as well and advertizing.
 
 # Connecting: "E"
 * Connections can only be made to peers that are advertising, either directed or undirected.
