@@ -12,6 +12,7 @@ The first two require a display and/or a keyboard.  These are not available on t
 * NFC : Emerging technology, simply swipe the key fob along the garage door controller.  Many smartphones are now also equipped with NFC.  So for future feature addon, the smartphone could be used as key fob, authenticating it through the NFC interface.  The NFC-reader is quite expensive and takes up a lot of space.  Using it only for device pairing is a waste of resources.
 * Wired UART connection: simple implementation, but requires a connector (water ingress in the key fob), and a cable.  So it's quite cumbersome for the customer, but it doesn't take much effort to program.
 * IR: The customer has to align the key fob and the garage door controller (which will be built in the Hörmann unit). 
+The public keys could be exchanged using OOB, prior to authentication.  If the public keys are too long, a hash of the public key can be sent.
 
 # Key Agreement Protocols
 ## NFC-SEC-01
