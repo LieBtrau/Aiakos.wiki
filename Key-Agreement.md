@@ -1,12 +1,19 @@
 ## Introduction
-A secure way is needed to link a key fob to the garage controller.  The Hörmann remote has this problem tackled by limiting the transmit signal strength of the key fob.  However it's still vulnerable to eavesdropping during the linking phase.  Bluetooth found three ways for authenticating the key fob to the garage controller: passkey entry, numerical comparison and out-of-band signalling.  The first two require a display and/or a keyboard.  These are not available on the key fob.  This leaves us the out-of-band signalling.  Many ways are possible for this:
-* **NFC** : Emerging technology, simply swipe the key fob along the garage door controller.  Many smartphones are now also equipped with NFC.  So for future feature addon, the smartphone could be used as key fob, authenticating it through the NFC interface.
-* Wired UART connection: simple implementation, but requires a connector (water ingress in the key fob), and a cable.  So it's quite cumbersome for the customer, but it doesn't take much effort to program.
-* IrDA: The customer has to align the key fob and the garage door controller (which will be built in the Hörmann unit).  No implementation found on Arduino.
+The key fob needs to be securely paired to the garage controller.  The Hörmann remote has this problem tackled by limiting the transmit signal strength of the key fob.  However it's still vulnerable to eavesdropping during the pairing phase.  
+It's more secure to use a proper key agreement protocol such as ECDH.   It allows to setup a shared secret key between the key fob and the garage door controller in a secure way.  So even when someone's eavesdropping during the linking phase, it's nearly impossible to find out the shared secret.
+The ECDH algorithm is vulnerable to man-in-the-middle attacks, because it's not authenticated.  
 
-Using out-of-band signalling such as NFC doesn't prevent eavesdropping, so an extra layer of security is needed.  This will be done using cryptographic operations.  The ECDH algorithm allows to setup a shared secret key between the key fob and the garage door controller in a secure way.  So even when someone's eavesdropping during the linking phase, it's nearly impossible to find out the shared secret.
-The ECDH algorithm is vulnerable to man-in-the-middle attacks, but the nature of NFC with the close proximity of the two communicating devices practically excludes such an attack.
- 
+A standard way to authenticate devices at this phase is to use out of band signalling.  The Bluetooth Consortium found three ways for authenticating a device to a central: 
+* passkey entry
+* numerical comparison
+* out-of-band signalling  
+
+The first two require a display and/or a keyboard.  These are not available on the key fob.  This leaves us the out-of-band signalling.  Many ways are possible for this:
+* NFC : Emerging technology, simply swipe the key fob along the garage door controller.  Many smartphones are now also equipped with NFC.  So for future feature addon, the smartphone could be used as key fob, authenticating it through the NFC interface.  The NFC-reader is quite expensive and takes up a lot of space.  Using it only for device pairing is a waste of resources.
+* Wired UART connection: simple implementation, but requires a connector (water ingress in the key fob), and a cable.  So it's quite cumbersome for the customer, but it doesn't take much effort to program.
+* IR: The customer has to align the key fob and the garage door controller (which will be built in the Hörmann unit). 
+
+# Key Agreement Protocols
 ## NFC-SEC-01
 Description of how to setup up a common secret key using NFC between two parties that have not previously met.  There's no protection against MITM.
 * [NFC-SEC Overview](http://ecma-international.org/activities/Communications/tc47-2008-089.pdf)
@@ -21,8 +28,7 @@ Description of how to setup up a common secret key using NFC between two parties
  * Message Authentication Code (MAC) calculation needs NFCID3 of the target.  That is not supported in the
 MiFare Classic or NT3H1101 tags.
 
-## Alternative key agreement protocols that have been investigated but will not be used
-### Bluetooth Key Agreement
+## Bluetooth Key Agreement
 Bluetooth uses ECDH to establish a shared secret key between two parties that have not met before.  As mentioned previously: ECDH doesn't provide authentication, hence it's vulnerable to man-in-the-middle attacks.  There are three ways to prevent such attacks: 
 * using OOB (out of band signals)
 * NC (numerical comparison) : requires display on keyfob
@@ -37,14 +43,14 @@ The Bluetooth implementation of using NFC to establish a shared secret is quite 
 * [TI implementation](http://www.ti.com/lit/an/sloa169/sloa169.pdf)
 * [Bluetooth core specification V4.0](https://www.bluetooth.org/docman/handlers/downloaddoc.ashx?doc_id=229737)
 
-### Preprogrammed Shared Secret Key
+## Preprogrammed Shared Secret Key
 The [AVR411 application note from Atmel](http://www.atmel.com/Images/Atmel-2600-AVR411-Secure-Rolling-Code-Algorithm-for-Wireless-Link_Application-Note.pdf) uses this form.  The application note uses symmetric keys for establishing the local secret key.  In this implementation asymmetric keys will be used to establish the local secret key.
 In the AVR411, setting up the local secret key goes out from the assumption that both devices already share a secret key.
 How to get that shared secret key in these devices?  If we give all devices the same factory default shared secret key, then the compromise of one device will compromise all the others as well.  This is what's called "low resiliency".
 The shared secret key is only used in setting up the local secret key between two distinct devices.  The Hoermann implementation circumvents this weakness by limiting the radiated power of the remote when setting up the local secret key.  
 The AVR411 application note uses rolling code to prevent replay attacks, but the code scheme is still vulnerable to [jam-and-replay attacks](http://spencerwhyte.blogspot.be/2014/03/delay-attack-jam-intercept-and-replay.html).  In our implementation, the authenticated key agreement scheme explained below will be used to avoid this vulnerability.  The drawback is that the remote as well as the garage door controllers need to be transponder devices (i.e. capable of receiving and transmitting).  More messages will be sent, which will increase current consumption (especially important for the remote).
 
-### Authenticated key agreement protocol
+## Authenticated key agreement protocol
 This describes an elegant way of setting up a shared secret key between two parties, with the help of a third party, the certification authority.  This requires the use of certificates, which generates extra overhead.  Especially the key fob is quite resource constrained.
 
 #### Parties & Objects
