@@ -12,7 +12,7 @@ The first two require a display and/or a keyboard.  These are not available on t
 * NFC : Emerging technology, simply swipe the key fob along the garage door controller.  Many smartphones are now also equipped with NFC.  So for future feature addon, the smartphone could be used as key fob, authenticating it through the NFC interface.  The NFC-reader is quite expensive and takes up a lot of space.  Using it only for device pairing is a waste of resources.
 * Wired UART connection: simple implementation, but requires a connector (water ingress in the key fob), and a cable.  So it's quite cumbersome for the customer, but it doesn't take much effort to program.
 * IR: The customer has to align the key fob and the garage door controller (which will be built in the Hörmann unit). 
-The public keys could be exchanged using OOB, prior to authentication.  If the public keys are too long, a hash of the public key can be sent.
+An alternative is to use the "talking to strangers" approach.  The public keys could be exchanged using OOB, prior to authentication.  If the public keys are too long, a hash of the public key can be sent.
 
 # Key Agreement Protocols
 ## NFC-SEC-01
@@ -45,6 +45,9 @@ The Bluetooth implementation of using NFC to establish a shared secret is quite 
 * [Bluetooth core specification V4.0](https://www.bluetooth.org/docman/handlers/downloaddoc.ashx?doc_id=229737)
 
 ## Preprogrammed Shared Secret Key
+
+This will be used.  The ATMEGA328 simply has too limited RAM resources to fit all the needed functionality.  It was either using another processor and start from scratch, or cutting away some of the functionalities.
+
 The [AVR411 application note from Atmel](http://www.atmel.com/Images/Atmel-2600-AVR411-Secure-Rolling-Code-Algorithm-for-Wireless-Link_Application-Note.pdf) uses this form.  The application note uses symmetric keys for establishing the local secret key.  In this implementation asymmetric keys will be used to establish the local secret key.
 In the AVR411, setting up the local secret key goes out from the assumption that both devices already share a secret key.
 How to get that shared secret key in these devices?  If we give all devices the same factory default shared secret key, then the compromise of one device will compromise all the others as well.  This is what's called "low resiliency".
