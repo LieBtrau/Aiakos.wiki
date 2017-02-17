@@ -77,8 +77,8 @@ Used terms:
    [A Minimal Protocol for Authenticated Key Distribution in Wireless Sensor Networks](http://www98.griffith.edu.au/dspace/bitstream/handle/10072/11508/41316.pdf;sequence=1)
 #### MAP2 (authenticated text exchange)
     A -> B : Na,text1
-    A <- B : MACab(B,A,Na,text1,Nb,text2)
-    A -> B : MACab(A,Nb,text3)
+    A <- B : text2,MACab(B,A,Na,text1,Nb,text2)
+    A -> B : text3,MACab(A,Nb,text3)
 #### AKEP1 (authenticated key exchange)
     A -> B : Na
     A <- B : B,A,Na,Nb,MACa1(B,A,Na,Nb)   
