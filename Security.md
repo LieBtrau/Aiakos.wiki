@@ -38,6 +38,7 @@ Once the shared secret key is set up, requests from the key fob will be handled 
  * Generating ECC-keys offline (on computer, not on the target system): code added for that
  * secp256r1 Curve -> 10s for ECDSA sign or verify on Arduino Uno
  * secp192r1 Curve -> 4s for sign ECDSA, 4.6s for verify ECDSA on Arduino Uno
+* [ArduinoLibs](https://rweather.github.io/arduinolibs/crypto.html)
 * [IETF Securing smart objects](http://tools.ietf.org/html/draft-aks-crypto-sensors-01#section-9)
 * [AVR Cryptolib](https://trac.cryptolib.org/avr-crypto-lib/browser) Documentation is lacking
 * [TinyECC for TinyOS](http://discovery.csc.ncsu.edu/software/TinyECC/)
