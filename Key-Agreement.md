@@ -89,7 +89,7 @@ Used terms:
 [Handbook of applied cryptography](http://cacr.uwaterloo.ca/hac/about/chap12.pdf)
 #### 2PAKDP (authenticated key exchange)
     A -> B : Na
-    B <- A : MACab(Na,Nb,B),Eab(MACab) ^ Nb
+    A <- B : MACab(Na,Nb,B),Eab(MACab) ^ Nb
     A -> B : MACab(Na,Nb)
     where Nb is session key  
 [Scalability and Flexibility in authentication services: The Kryptoknight Approach](http://isi.edu/div7/publication_files/scalability_and_flex.pdf)
