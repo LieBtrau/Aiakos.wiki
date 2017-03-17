@@ -69,6 +69,16 @@ Used terms:
 * MACa2 : message authentication code created with part a2 of secret that is shared with A & B
 * Eab : encryption with key that is shared with A & B
 
+#### Aiakos (authenticated text exchange in this project)
+    A <- B : B
+    A -> B : Na
+    A <- B : Nb | PAYLOAD | MACab( Na | PAYLOAD | Nb | B )
+    Optional : A -> B : MACab(Na | Nb)
+
+The garage controller is party A.  Party B is the key fob.  B sends its ID to A to start the authentication.  When A receives that ID, it can start look in its database for the key that it shares with B.  In the mean time A sends a fresh random nonce Na to B.
+B answers with some payload and a MAC.  In this way, the key fob needs to authenticate before the garage controller needs to send any cryptographic information.  When A receives the MAC, it checks the validity and will then accept the payload.  At this instant the key fob is authenticated to the garage controller.
+If two-way authentication is needed, then the garage controller needs to reply to the third message with a MAC of Na and Nb.
+
 #### MAP1 (authentication protocol)
     A -> B : A,Na
     A <- B : Nb,MACs(B,A,Na,Nb)
