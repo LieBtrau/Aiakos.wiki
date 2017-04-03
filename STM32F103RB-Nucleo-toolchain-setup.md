@@ -6,11 +6,11 @@ Follow the instructions on [this link](https://developer.mbed.org/teams/ST/wiki/
 I worked a short time with the libmaple libraries, but found that they are outdated.  The "Arduino_STM32"-project is more up to date with new processor boards such as the Nucleos. 
 
 1. Download a recent version of the Arduino toolchain from the [Arduino website](https://www.arduino.cc/en/Main/HomePage).  Some Linux versions, like Fedora have a version of Arduino included, but that version is almost always outdated.  Let's assume that you extracted it to ~/Programs.
-2. Clone the Arduino-STM32 package:
+2. Clone the Arduino-STM32 package    
 
-    cd ~/Programs/arduino-1.6.5/hardware  
-    git clone git@github.com:rogerclarkmelbourne/Arduino_STM32.git  
-   
+    `cd ~/Programs/arduino-1.6.5/hardware`  
+    `git clone git@github.com:rogerclarkmelbourne/Arduino_STM32.git`  
+ 
 # Build and upload your first program
 ### Command line
 Create ~/Arduino/blinky_nucleo/blinky_nucleo.ino with the following contents
@@ -43,7 +43,7 @@ On my computer, the Nucleo appears as "/run/media/ctack/NODE_F103RB"
 
 If you don't need debugging, you could set the above command line up in the run settings of QtCreator.
 
-#Working with Arduino libraries
+# Working with Arduino libraries
 The above toolchain only wants to build and link libraries when they are in the ~/Arduino/libraries folder.  An extra conditions is that the name of the library must match the folder name.  
 Libraries that you check out from git don't always have that structure.  An elegant workaround is to use symlinks.  
 1. Check your library out to a random folder
@@ -55,7 +55,7 @@ Libraries that you check out from git don't always have that structure.  An eleg
 
 
 # Setting up your debug environment
-You can follow the steps as decribed in [STM32L053 Nucleo toolchain setup](STM32L053 Nucleo toolchain setup).  Below only the differences with the SMT32L053 setup are described.  
+You can follow the steps as decribed in [STM32L053 Nucleo toolchain setup](STM32L053-Nucleo-toolchain-setup).  Below only the differences with the SMT32L053 setup are described.  
 You can test the openocd connection with:  
 
     openocd -f board/st_nucleo_f103rb.cfg  
