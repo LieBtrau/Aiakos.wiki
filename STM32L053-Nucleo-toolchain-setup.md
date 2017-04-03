@@ -101,41 +101,48 @@ You need at least QtCreator 3.4.0
 * -> Location: Browse to the folder where the project (e.g. some C sources and a makefile) reside
 * The next steps in this process are self-explanatory.
 
-##Enabling the BareMetal plugin
+## Enabling the BareMetal plugin
 Help -> About Plugins... -> Device Support -> BareMetal  
 This is a plugin developed by Tim Sander.  If you want to see that guy in action, watch the [FOSDEM video](http://video.fosdem.org/2015/devroom-embedded/uc_qtcreator.mp4).
 
-##Creating a Kit
-###Compiler setup
+## Creating a Kit
+### Compiler setup
 I don't think this is really necessary, as the compiler path has been defined in the makefile.  
 Tools -> Options -> Build&Run -> Compilers -> Add -> GCC  
 We use the compiler from the launchpad toolchain, not the one from Fedora.  
-[Screenshot of setting up the compiler](https://drive.google.com/open?id=0B5_mAlpV8IjvbmQ0S0lWSmJGcWM&authuser=0)  
-###Debugger setup
+[Screenshot of setting up the compiler](https://drive.google.com/open?id=0B5_mAlpV8IjvbmQ0S0lWSmJGcWM&authuser=0)
+  
+### Debugger setup
 Tools -> Options -> Build&Run -> Debuggers -> Add  
 Pay attention here, this is the **gdb from Fedora, not the one from the launchpad toolchain**.  The launchpad toolchain is built in 32bit mode, the gdb of that toolchain want to use 32bit Python.  As we're running on a Fedora 64bit machine, this doesn't work (in a straightforward) way.  
-[Screenshot of "debugger" setup](https://drive.google.com/open?id=0B5_mAlpV8IjvOFVKV3B0ampLWWs&authuser=0)  
-###BareMetal setup
+[Screenshot of "debugger" setup](https://drive.google.com/open?id=0B5_mAlpV8IjvOFVKV3B0ampLWWs&authuser=0)
+ 
+### BareMetal setup
 Tools -> Options -> BareMetal -> Add -> OpenOCD  
 The configuration file is the one that you would use in the "-f" argument of OpenOCD.  For the STM32L053 Nucleo, "/usr/share/openocd/scripts/board/stm32l0discovery.cfg" can be used.  
 [Screenshot of "BareMetal" setup](https://drive.google.com/open?id=0B5_mAlpV8IjvS1lVMmEybkdIMXc)
-###Devices setup
+
+### Devices setup
 Tools -> Options -> Devices -> Add -> Bare Metal Device -> Start Wizard -> GDB server provider: Nucleo_STM32L053    
 [Screenshot of "Devices"-setup](https://drive.google.com/open?id=0B5_mAlpV8IjvSkV5eTNJUzRSeVU)
-###Kit setup
+
+### Kit setup
 Tools -> Options -> Build&Run -> Kits -> Add  
 This step ties all of the above steps together  
 [Screenshot of "Kit"-setup](https://drive.google.com/open?id=0B5_mAlpV8IjvY3BmdDB0V3p3ak0&authuser=0)
-###Attaching the kit to your project
+
+### Attaching the kit to your project
 Press Ctrl+5 -> Add Kit (or change the current Kit by clicking on the current kit)
-####Build settings
+
+#### Build settings
 [Build settings, top of window](https://drive.google.com/open?id=0B5_mAlpV8IjvSVRFX1M4emZhYU0&authuser=0)  
 [Build settings: bottom of window](https://drive.google.com/open?id=0B5_mAlpV8IjvaTRqTzRwd3NlVnM&authuser=0)  
-####Run settings
+
+#### Run settings
 [Run settings: top of window](https://drive.google.com/open?id=0B5_mAlpV8IjvTk5rTjFLZmpUdVE&authuser=0)  
 [Run settings: bottom of window](https://drive.google.com/open?id=0B5_mAlpV8IjvYkowcmZQblh2bm8&authuser=0)  
 
-#Libraries
+# Libraries
 1. [mbed](https://developer.mbed.org/): code supported also for MCUs of other vendors: examples, GCC support, easiest to use
 2. [STM32CubeL0](http://www.st.com/web/en/catalog/tools/PF260508): Official code from ST: examples (also FreeRTOS), no GCC support
 3. [STM32SnippetsL0](http://www.st.com/web/en/catalog/tools/PF260788): Example Code snippets covering STM32 L0 serie
