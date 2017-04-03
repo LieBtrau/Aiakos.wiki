@@ -15,4 +15,4 @@ Keil MDK-ARM-STM32 | | no | for F0/L0
 STM-Studio-STM32 | | no |
 
 mbed is still the easiest way to a solution, but it's an online tool which doesn't offer debug functionality.  The mbed-project could be downloaded and then debugged using QtCreator.
-AC6 SW4STM32 is a good second option.  Easy to set up.  The configuration for Nucleo and Discovery boards is already present in the IDE.
+AC6 SW4STM32, which is Eclipse-based is a good second option.  Easy to set up.  The configuration for Nucleo and Discovery boards is already present in the IDE.
