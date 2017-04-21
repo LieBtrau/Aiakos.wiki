@@ -34,6 +34,17 @@ The master uses a true random number generator to generate its unique public/pri
 	* public key of the garage controller
 
 # Hardware
+## Stereo jack cable assembly
+* Stereo jack connector: CUI Inc. SJ5-43502PM
+* Wire to board socket: JST XHP-4
+
+| JST XHP-4 | Cable | Stereo jack |
+|-----------|-------|-------------|
+| 1         | Sleeve| 4           |
+| 2         | Sleeve| 3           |
+| 3         | Ring  | 2           |
+| 4         | Tip   | 1           |
+
 ## R0
 * [Schematic](https://drive.google.com/file/d/0B5_mAlpV8IjvNW9jMl9nUWJKeDg/view?usp=sharing)
 * Assembly Drawings:
