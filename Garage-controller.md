@@ -55,3 +55,7 @@ The master uses a true random number generator to generate its unique public/pri
     * [Bottom](https://drive.google.com/open?id=0B5_mAlpV8IjvbkhvUFpsU1Uwem8)
 * [Drill plan](https://drive.google.com/open?id=0B5_mAlpV8IjvT1ZCcUFLQ0UySms)
 * [BoM](https://drive.google.com/open?id=0B5_mAlpV8IjvNzdFdVNRRG1xdEk)
+
+### Current consumption
+#### Before optimization
+24V * 35.2mA = 845mW
