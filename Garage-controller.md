@@ -59,3 +59,6 @@ The master uses a true random number generator to generate its unique public/pri
 ### Current consumption
 #### Before optimization
 24V * 35.2mA = 845mW
+* After DCDC-converter: 8.95V * 72.4mA = 648mW  
+Efficiency DCDC-converter = 77%  
+This corresponds to efficiency values from the datasheet.
