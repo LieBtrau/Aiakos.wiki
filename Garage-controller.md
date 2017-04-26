@@ -62,3 +62,4 @@ The master uses a true random number generator to generate its unique public/pri
 * After DCDC-converter: 8.95V * 72.4mA = 648mW  
 Efficiency DCDC-converter = 77%  
 This corresponds to efficiency values from the datasheet.   There's not much to win here.
+* Throttling down from 84MHz to 21MHz in run mode : 8.95V * 47.9mA = 428mW
