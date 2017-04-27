@@ -69,7 +69,7 @@ Trying to reduce power consumption without changing run mode of the SAM3X:
 * Throttling down to 2.6MHz yielded a current of 31.5mA.  It's too slow for this application.
 * Throttling up to 10.5MHz: 8.95V * 37.8mA = 338mW
 * Keeping IC6 in reset by adding a jumper on pins 5-6 of ICSP1: 8.95V * 34.9mA = 312mW
-* Power LED off : 8.95 * 33.9mA = 303mA
+* Power LED off : 8.95 * 33.9mA = 303mW
 
 Using low power modes:
 * Using wait mode: Current consumption is still 29mA on 8.95V, which is 260mA.  Disappointing...
