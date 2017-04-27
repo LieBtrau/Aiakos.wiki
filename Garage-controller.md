@@ -61,5 +61,15 @@ The master uses a true random number generator to generate its unique public/pri
 24V * 35.2mA = 845mW
 * After DCDC-converter: 8.95V * 72.4mA = 648mW  
 Efficiency DCDC-converter = 77%  
-This corresponds to efficiency values from the datasheet.   There's not much to win here.
+This corresponds to efficiency values from the datasheet.   There's not much to win here.  
+
+Trying to reduce power consumption without changing run mode of the SAM3X:
 * Throttling down from 84MHz to 21MHz in run mode : 8.95V * 47.9mA = 428mW
+* Turning of 13 peripherals: 8.95V * 44.7mA = 400mW
+* Throttling down to 2.6MHz yielded a current of 31.5mA.  It's too slow for this application.
+* Throttling up to 10.5MHz: 8.95V * 37.8mA = 338mW
+* Keeping IC6 in reset by adding a jumper on pins 5-6 of ICSP1: 8.95V * 34.9mA = 312mW
+* Power LED off : 8.95 * 33.9mA = 303mA
+
+Using low power modes:
+* Using wait mode: Current consumption is still 29mA on 8.95V, which is 260mA.  Disappointing...
