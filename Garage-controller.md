@@ -73,3 +73,6 @@ Trying to reduce power consumption without changing run mode of the SAM3X:
 
 Using low power modes:
 * Using wait mode: Current consumption is still 29mA on 8.95V, which is 260mA.  Disappointing...
+* Using backup mode: 14.5mA on 8.95V = 130mW.  Current consumption is acceptable, but when exiting the backup mode, the SAM3X performs a reset.
+
+Measuring current on LoRa module: 11.1mA on 3.3V = 36mW
