@@ -63,7 +63,7 @@ The master uses a true random number generator to generate its unique public/pri
 Efficiency DCDC-converter = 77%  
 This corresponds to efficiency values from the datasheet.   There's not much to win here.  
 
-Trying to reduce power consumption without changing run mode of the SAM3X:
+#### Trying to reduce power consumption without changing run mode of the SAM3X
 * Throttling down from 84MHz to 21MHz in run mode : 8.95V * 47.9mA = 428mW
 * Turning of 13 peripherals: 8.95V * 44.7mA = 400mW
 * Throttling down to 2.6MHz yielded a current of 31.5mA.  It's too slow for this application.
@@ -71,8 +71,12 @@ Trying to reduce power consumption without changing run mode of the SAM3X:
 * Keeping IC6 in reset by adding a jumper on pins 5-6 of ICSP1: 8.95V * 34.9mA = 312mW
 * Power LED off : 8.95 * 33.9mA = 303mW
 
-Using low power modes:
+#### Using low power modes
 * Using wait mode: Current consumption is still 29mA on 8.95V, which is 260mA.  Disappointing...
 * Using backup mode: 14.5mA on 8.95V = 130mW.  Current consumption is acceptable, but when exiting the backup mode, the SAM3X performs a reset.
 
 Measuring current on LoRa module: 11.1mA on 3.3V = 36mW
+
+#### Final solution
+In the setup function, the clock of the unused peripherals is disabled.  During pairing mode, the MCU runs at a full 84MHz, so that intensive asymmetric key operations are executed fast.  During normal operation, when the MCU is waiting for a wireless request to come in, the MCU is throttled down to 2.6MHz.  When a message comes in, the MCU speed is brought up to 84MHz to process the command.  Afterwards the MCU frequency is restored to 2.6MHz.
+Power consumption in idle mode 12.48mA on 24V, which equals 300mW.  On yearly basis, this will consume 9.45MJ, or 2.63kWh.  Assuming a cost of €0.019/kWh, this will cost about €0.05/year.
