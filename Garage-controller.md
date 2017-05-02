@@ -1,3 +1,27 @@
+# Pictures
+## Inside
+The PCB is half-Euro card format: 80x100mm.  That is the maximum that the free version of Eagle will allow you to make.
+<a href="https://github.com/LieBtrau/Aiakos/raw/master/Documentation/Pictures/20170501_215207.jpg">
+  <img src="https://github.com/LieBtrau/Aiakos/blob/master/Documentation/Pictures/20170501_215207.jpg" alt="Internal PCB: top" width="250">
+</a>
+<a href="https://github.com/LieBtrau/Aiakos/raw/master/Documentation/Pictures/20170501_215125.jpg">
+  <img src="https://github.com/LieBtrau/Aiakos/blob/master/Documentation/Pictures/20170501_215125.jpg" alt="Internal PCB: bottom" width="250">
+</a>
+
+## Outside
+A salvaged box for mounting a full Euro card is used to hold the PCB.  A front panel, salvaged from a 19" rack power supply, has now a hole for the antenna and one for the stereo jack.
+
+<a href="https://github.com/LieBtrau/Aiakos/raw/master/Documentation/Pictures/20170501_215628.jpg">
+  <img src="https://github.com/LieBtrau/Aiakos/blob/master/Documentation/Pictures/20170501_215628.jpg" alt="Internal PCB: bottom" height="250">
+</a>
+<a href="https://github.com/LieBtrau/Aiakos/raw/master/Documentation/Pictures/20170501_215646.jpg">
+  <img src="https://github.com/LieBtrau/Aiakos/blob/master/Documentation/Pictures/20170501_215646.jpg" alt="Internal PCB: bottom" height="250">
+</a>
+<a href="https://github.com/LieBtrau/Aiakos/raw/master/Documentation/Pictures/20170501_215820.jpg">
+  <img src="https://github.com/LieBtrau/Aiakos/blob/master/Documentation/Pictures/20170501_215820.jpg" alt="Internal PCB: bottom" height="250">
+</a>
+
+
 # Main application
 
 The unique master device is the root of the security system.  If this device has been compromised, then all other devices will be compromised  too.  So it must be kept safely.  It will be mounted on top of the motor that controls the garage door.
