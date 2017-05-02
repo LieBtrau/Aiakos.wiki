@@ -1,6 +1,7 @@
 # Pictures
 ## Inside
 The PCB is half-Euro card format: 80x100mm.  That is the maximum that the free version of Eagle will allow you to make.
+
 <a href="https://github.com/LieBtrau/Aiakos/raw/master/Documentation/Pictures/20170501_215207.jpg">
   <img src="https://github.com/LieBtrau/Aiakos/blob/master/Documentation/Pictures/20170501_215207.jpg" alt="Internal PCB: top" width="250">
 </a>
