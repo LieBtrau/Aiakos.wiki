@@ -15,8 +15,8 @@ It also has some drawbacks:
 [Adafruit website](https://learn.adafruit.com/introducing-pro-trinket/pinouts)  
 ![Pinout of the ProTrinket 3V](https://cdn-learn.adafruit.com/assets/assets/000/025/646/medium640/adafruit_products_pro5.png?1432753967)
 
-#Command line
-##Uploading code using USB-connection and Arduino toolchain
+# Command line
+## Uploading code using USB-connection and Arduino toolchain
 USB Connection can only be used for programming, not for serial debug output.  
 Don't forget to push the reset button before programming.  
 Example:  
@@ -26,7 +26,7 @@ Capture the avrdude command line and use it as the "run" configuration in QtCrea
 Example:  
 > avrdude -C/home/ctack/Downloads/arduino-1.6.9/hardware/tools/avr/etc/avrdude.conf -v -patmega328p -cusbtiny -Uflash:w:/home/ctack/build/test1.ino.hex:i 
 
-##Uploading code using FTDI-connection and Arduino toolchain
+## Uploading code using FTDI-connection and Arduino toolchain
 Example:  
 > arduino --upload --board adafruit:avr:protrinket3ftdi --pref target_package=adafruit --pref build.path=/home/ctack/build --pref target_platform=avr --pref board=protrinket3ftdi  /home/ctack/git/Aiakos/Nucleo/Nucleo.ino --port /dev/ttyUSB0 --verbose
 
@@ -34,6 +34,6 @@ Capture the avrdude command line and use it as the "run" configuration in QtCrea
 Example:  
 > avrdude -C/home/ctack/Downloads/arduino-1.6.9/hardware/tools/avr/etc/avrdude.conf -v -patmega328p -carduino -P/dev/ttyUSB1 -b115200 -D -Uflash:w:/home/ctack/build/Nucleo.ino.hex:i 
 
-#Library compatibility
+# Library compatibility
 ## SoftwareSerial
 Works at 115200baud.  Remember that data can not be sent and received at the same time.  So making a loopback connection from RX to TX in order to test communication will not work.
