@@ -16,6 +16,9 @@ It also has some drawbacks:
 ![Pinout of the ProTrinket 3V](https://cdn-learn.adafruit.com/assets/assets/000/025/646/medium640/adafruit_products_pro5.png?1432753967)
 
 # Command line
+## Building code
+> arduino --verify --board adafruit:avr:protrinket3 --pref target_package=adafruit --pref build.path=$HOME/build --pref target_platform=avr --pref board=protrinket3 $HOME/git/Aiakos-bike/Aiakos-bike.ino --verbose
+
 ## Uploading code using USB-connection and Arduino toolchain
 USB Connection can only be used for programming, not for serial debug output.  
 Don't forget to push the reset button before programming.  
