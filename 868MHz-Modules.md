@@ -1,4 +1,5 @@
-## 868MHz Modules
+Well, a lot of options here.  I spent some time figuring things out.  If you really want to use an 868MHz module, go for the [HopeRF RFM95W](http://www.hoperf.com/rf_transceiver/lora/RFM95W.html).  It has LoRa-technology, which is really superior to the alternatives mentioned here.  The retail price is about €8 (RS-Online tries to sell these at €23.45!).  You can find cheaper Chinese copies on AliXpress that work well.
+
 ### MRF89XAM8A-I/RM
 * Integrated antenna, conforms to ETSI standard.
 * 3V3 only
@@ -23,6 +24,8 @@ while HopeRF modules are more used by hobbyists.
 * TX +11.6dBm, RX -118dBm
 * FCC, IC, and CE certified solution
 * 11.5 x 13.5mm
+
+### ST SPSGRFC-868
 
 ### ST SP1ML-868
 * available at Digikey: €16.04
