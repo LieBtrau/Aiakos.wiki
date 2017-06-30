@@ -1,5 +1,5 @@
-##868MHz Modules
-###MRF89XAM8A-I/RM
+## 868MHz Modules
+### MRF89XAM8A-I/RM
 * Integrated antenna, conforms to ETSI standard.
 * 3V3 only
 * RS: €6.88, Farnell: €7.63, Mouser: €7.92, Digikey: €7.95
@@ -18,26 +18,26 @@ while HopeRF modules are more used by hobbyists.
 	* Reset line of the module must be HiZ, pull up to reset the module.
 	* Range of this module is comparable with the original Hörmann remote
 
-###ST SPSGRF-868
+### ST SPSGRF-868
 * available at Mouser: €9.88
 * TX +11.6dBm, RX -118dBm
 * FCC, IC, and CE certified solution
 * 11.5 x 13.5mm
 
-###ST SP1ML-868
+### ST SP1ML-868
 * available at Digikey: €16.04
 * +11.6dBm TX, sensitivity ?
 * FCC, IC, CE certified
 * 14 x 13.4mm
 * Actually a SPSGRF-868 with integrated STM32L1 MCU, also has UART interface
 
-###SiLabs EZRadioPRO SI4463 modules
+### SiLabs EZRadioPRO SI4463 modules
 * available at [AliXpress](http://www.aliexpress.com/item/1pcs-SI4463-Wireless-Module-868MHZ-NRF905-SI443238-CC11101/32339645840.html?spm=2114.01020208.3.28.A4qSLy&ws_ab_test=201407_2,201444_6,201409_3)
 * 14x17.5mm
 * +20dBm TX, -133dBm RX
 * Helical coil antenna easily detuned by nearby metal objects.
 
-###HOPERF RFM69HW-868-S2
+### HOPERF RFM69HW-868-S2
 * Available at Digikey: €10.34
 * 3V3 operation
 * sensitivity: -120dBm, Max TX output: 20dBm
@@ -47,7 +47,7 @@ while HopeRF modules are more used by hobbyists.
 * no integrated antenna, no ETSI compliance
 * 19.7 x 16mm
 
-###TRM-868-EUR
+### TRM-868-EUR
 * sensitivity: -102dBm, Max TX output: +13dBm
 * Available at Mouser.be: €28,20 (expensive!)
 * The module with professional 868MHz antenna hung upside down in garage (antenna vertical).
