@@ -48,7 +48,7 @@ The above toolchain only wants to build and link libraries when they are in the 
 Libraries that you check out from git don't always have that structure.  An elegant workaround is to use symlinks.  
 1. Check your library out to a random folder
 
-    `git clone git@github.com:LieBtrau/arduino-xterm.git ~/git/arduino-xterm`  1. 
+    `git clone git@github.com:LieBtrau/arduino-xterm.git ~/git/arduino-xterm`
 2. Make a symlink to the Arduino library
 
     `ln -s ~/git/arduino-xterm/Xterm ~/Arduino/libraries`  
