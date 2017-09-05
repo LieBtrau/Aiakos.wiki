@@ -14,7 +14,7 @@ According to "RF430F5978EVM User Guide" it's possible to wake up the receiver fr
 
 # Mobile unit
 ## 3D LF Wake up receiver
-The mobile unit should be responding to remote commands without the user having to push buttons on it.  Low power communication systems (BluetoothLE etc.) still use too much power (mA's) to keep them listening continously on a single button cell battery.  Passive Keyless Entry (PKE) systems generally use a very low power (uA's) 3D LF wake-up receiver.  A 3D LF receiver is connected to three coils oriented in X, Y and Z direction so that the receiver can capture the magnetic field of the transmitter, no matter how it's oriented.  When the 3D LF receiver detects the desired code sequence, it wakes up the MCU, which can then send a HF-response.
+The mobile unit should be responding to remote commands without the user having to push buttons on it.  Low power communication systems (BluetoothLE etc.) still use too much power (mA's) to keep them listening continously on a single button cell battery.  Passive Keyless Entry (PKE) systems generally use a very low power (uA's) 3D LF wake-up receiver.  A 3D LF receiver is connected to three coils oriented in X, Y and Z direction so that the receiver can capture the magnetic field of the transmitter, no matter how it's oriented.  When the 3D LF receiver detects the desired code sequence, it wakes up the MCU, which can then send a UHF-response.
 It might well be that the sensitivity of the MCP2030 is enough for this application.  We'll only know by trying.
 
 * **AS3933**
