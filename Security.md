@@ -24,7 +24,7 @@ A solution to this problem is the use of distance bounding.  This is a set of pr
 * [Relay Attacks on Passive Keyless Entry and Start Systems in Modern Cars](http://www.isoc.org/isoc/conferences/ndss/11/pdf/2_1.pdf): 10 different cars tried, all of them could be opened by the relay attack.  If car manufacturers don't have a solution for protecting their valuable assets, how would I find one?
 
 Two protocols will be described here: 
-* [Key Agreement](Key Agreement) protocol : which deals with new key fobs being registered to the system.
+* [Key Agreement](Key-Agreement) protocol : which deals with new key fobs being registered to the system.
 * Authenticated requests : handling requests of key fobs that have been previously registered to the system.
 
 # Authenticated requests
@@ -32,28 +32,27 @@ Once the shared secret key is set up, requests from the key fob will be handled 
 
 ### Asymmetric key Algorithm implementation in firmware on AVR microcontrollers.
 * *[NanoEcc](https://github.com/iSECPartners/nano-ecc)*
- * Very simple implementation
- * Included Arduino example
- * base on Micro-ECC, but the NanoECC-generated keys are not compatible with Micro-ECC.
- * Generating ECC-keys offline (on computer, not on the target system): code added for that
- * secp256r1 Curve -> 10s for ECDSA sign or verify on Arduino Uno
- * secp192r1 Curve -> 4s for sign ECDSA, 4.6s for verify ECDSA on Arduino Uno
+    * Very simple implementation
+    * Included Arduino example
+    * based on Micro-ECC, but the NanoECC-generated keys are not compatible with Micro-ECC.
+    * Generating ECC-keys offline (on computer, not on the target system): code added for that
+    * secp256r1 Curve -> 10s for ECDSA sign or verify on Arduino Uno
+    * secp192r1 Curve -> 4s for sign ECDSA, 4.6s for verify ECDSA on Arduino Uno
 * [ArduinoLibs](https://rweather.github.io/arduinolibs/crypto.html)
 * [IETF Securing smart objects](http://tools.ietf.org/html/draft-aks-crypto-sensors-01#section-9)
 * [AVR Cryptolib](https://trac.cryptolib.org/avr-crypto-lib/browser) Documentation is lacking
 * [TinyECC for TinyOS](http://discovery.csc.ncsu.edu/software/TinyECC/)
 * [µNaCl](http://munacl.cryptojedi.org/atmega.shtml)
- * High level API (hides all of the crypto math)
- * Lacks a good RNG.
+    * High level API (hides all of the crypto math)
+    * Lacks a good RNG.
 * Hardware random number generator (needed to generate symmetric secret keys)
- * The ATSHA204 has a built in hardware random number generator.
- * [Hardware random number generation on AVR](https://code.google.com/p/avr-hardware-random-number-generation/)
- * [Arduino RNG](https://gitorious.org/benediktkr/ardrand/source/db826463ec1bc96e5d073d2957fac1bc137d5b02:)
- * [Quality of RNG on Arduino](http://www.academia.edu/1161820/Ardrand_The_Arduino_as_a_Hardware_Random-Number_Generator)  
-
+     * The ATSHA204 has a built in hardware random number generator.
+     * [Hardware random number generation on AVR](https://code.google.com/p/avr-hardware-random-number-generation/)
+     * [Arduino RNG](https://gitorious.org/benediktkr/ardrand/source/db826463ec1bc96e5d073d2957fac1bc137d5b02:)
+     * [Quality of RNG on Arduino](http://www.academia.edu/1161820/Ardrand_The_Arduino_as_a_Hardware_Random-Number_Generator)  
 * [Relic toolkit](https://github.com/relic-toolkit/relic)
- * Better documentation
- * Build Instructions Relic Toolkit
+     * Better documentation
+     * Build Instructions Relic Toolkit
 
         >sudo apt-get install gcc-avr avr-libc    
 	unzip relic-master.zip to folder relic-master    
