@@ -32,9 +32,10 @@
     * Microchip RN4020
     * Used on the [PebbleBee Bluetooth Honey](https://pebblebee.com/product/bluetooth-honey/)
     * module to module communication possible
-    * possible quite some work to port the library to Atmel MCU
+    * quite some work to port the library to Atmel MCU
     * no need to reprogram module firmware, just setup the parameters
     * Available from [Mouser](http://www.mouser.be/ProductDetail/Microchip-Technology/RN4020-V-RM/?qs=sGAEpiMZZMsF1ODjcwEocHyCFP%2fwHEaf%2fRIhh6nv4Qk%3d) and [Digikey](http://www.digikey.com/product-detail/en/RN4020-V%2FRM/RN4020-V%2FRM-ND/4899943)
+    * Module has no reset input
 * Nordic nrf85122
     * Peripheral role only
     * Used on the [Relayr Wunderbar](https://github.com/relayr)
