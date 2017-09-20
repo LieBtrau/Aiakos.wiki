@@ -1,3 +1,13 @@
+For the short range communication, a Bluetooth Low Energy (BLE) connection will be used instead of the 125KHz LF-wakeup receiver mentioned below.  The BLE connection has many advantages over an LF-wakeup system:
+- lower power (no high current transmitter needed)
+- complete system (RX+TX module) is cheaper
+- key fob and bike part can use the same communication modules
+- communication can be authenticated and encrypted
+- modules are smaller
+- can communicate with ubiquitous smartphone and laptops
+
+The info below is maintained here for your reference.
+
 You can find more info [here](http://www.digikey.com/en/articles/techzone/2011/mar/low-frequency-radio-in-active-rfid-systems) about the reasons why an LF-section is desired.
 
 # Base station
