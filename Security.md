@@ -49,7 +49,8 @@ Once the shared secret key is set up, requests from the key fob will be handled 
      * The ATSHA204 has a built in hardware random number generator.
      * [Hardware random number generation on AVR](https://code.google.com/p/avr-hardware-random-number-generation/)
      * [Arduino RNG](https://gitorious.org/benediktkr/ardrand/source/db826463ec1bc96e5d073d2957fac1bc137d5b02:)
-     * [Quality of RNG on Arduino](http://www.academia.edu/1161820/Ardrand_The_Arduino_as_a_Hardware_Random-Number_Generator)  
+     * [Quality of RNG on Arduino](http://www.academia.edu/1161820/Ardrand_The_Arduino_as_a_Hardware_Random-Number_Generator)
+     * [Arduino RNG through clock jitter](https://github.com/pmjdebruijn/Arduino-Entropy-Library)
 * [Relic toolkit](https://github.com/relic-toolkit/relic)
      * Better documentation
      * Build Instructions Relic Toolkit
