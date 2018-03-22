@@ -66,9 +66,9 @@ The master uses a true random number generator to generate its unique public/pri
 | JST XHP-4 | Cable | Stereo jack |
 |-----------|-------|-------------|
 | 1         | Sleeve| 4           |
-| 2         | Sleeve| 3           |
-| 3         | Ring  | 2           |
-| 4         | Tip   | 1           |
+| 2         | Ring2 | 3           |
+| 4!        | Ring1 | 2           |
+| 3!        | Tip   | 1           |
 
 ## R0
 * [Schematic](https://drive.google.com/file/d/0B5_mAlpV8IjvNW9jMl9nUWJKeDg/view?usp=sharing)
