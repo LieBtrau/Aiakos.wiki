@@ -36,6 +36,8 @@
     * no need to reprogram module firmware, just setup the parameters
     * Available from [Mouser](http://www.mouser.be/ProductDetail/Microchip-Technology/RN4020-V-RM/?qs=sGAEpiMZZMsF1ODjcwEocHyCFP%2fwHEaf%2fRIhh6nv4Qk%3d) and [Digikey](http://www.digikey.com/product-detail/en/RN4020-V%2FRM/RN4020-V%2FRM-ND/4899943)
     * Module has no reset input
+* Nordic nrf52832
+    * Seeed module : [Digikey 1597-1434-ND](https://www.digikey.com/product-detail/en/seeed-technology-co-ltd/317030213/1597-1434-ND/6578366)
 * Nordic nrf85122
     * Peripheral role only
     * Used on the [Relayr Wunderbar](https://github.com/relayr)
