@@ -38,6 +38,7 @@
     * Module has no reset input
 * Nordic nrf52832
     * Adafruit Feather nRF52 Bluefruit : includes MCU, which can be debugged.
+        * [debugging with STLINK](https://pcbreflux.blogspot.com/2016/09/nrf52832-first-steps-with-st-link-v2.html)
     * Seeed module : [Digikey 1597-1434-ND](https://www.digikey.com/product-detail/en/seeed-technology-co-ltd/317030213/1597-1434-ND/6578366)
 * Nordic nrf85122
     * Peripheral role only
