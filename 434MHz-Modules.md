@@ -1,4 +1,4 @@
-#RFM69W-433-S2
+# RFM69W-433-S2
 HopeRF has some modules with comparable specs.  Their roadmap is quite complicated.  More info can be found on this [forum](http://forum.anarduino.com/posts/list/5.page) or on the [Moteino website](http://lowpowerlab.com/moteino/#transceivers).
 * TX: +13dBm
 * RX: -120dBm @ 1kbps
